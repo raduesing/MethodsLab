@@ -45,7 +45,7 @@ The lab is organized into six sections that build on one another. Work through t
 | **3 · Statistical Paradoxes** | Why counter-intuitive results are, in fact, plain regression or sampling logic | Regression to the Mean · Attenuation · Berkson · Lord · Simpson · Law of Small Numbers |
 | **4 · Causal Inference** | When association may be read as causation — and the toolkit of modern causal analysis | Causal Foundations · RDD · Difference-in-Differences · Propensity Score Matching |
 | **5 · Test Theory & Measurement** | How psychological constructs are measured and how well | Classical Test Theory · Factor Analysis · Measurement Models · CFA · SEM · MTMM · Reliability (α vs. ω) · IRT · DIF |
-| **6 · Diagnostics & Test Quality** | How accurately an instrument detects what it should — at the level of the individual | Sensitivity/Specificity · Diagnostic Validity · Taylor-Russell · ICC · Diagnostic Intervals · Norm-Score Distortion · Jacobson-Truax · Single Case Designs |
+| **6 · Diagnostics & Test Quality** | How accurately an instrument detects what it should — at the level of the individual | Sensitivity/Specificity · Diagnostic Validity · Taylor-Russell · ICC · Norm Scores · Diagnostic Intervals · Norm-Score Distortion · Jacobson-Truax · Single Case Designs |
 
 ---
 
@@ -122,6 +122,7 @@ Legend: **✓** finished · **◷** planned
 * **✓ Diagnostic Validity** — Construct, criterion, and content validity: validity coefficients, Taylor-Russell tables, utility analysis.
 * **✓ Taylor-Russell Tables** — The selection utility of a test: success rate (PPV) among those selected, as a function of validity, selection ratio, and base rate. Interactive table plus nomogram with a target-cross reticle; bivariate-normal computation. Cross-linked with Range Restriction.
 * **✓ Test Bias** — Cleary model, Meade & Fetzer, adverse impact: three modules, four scenarios. Differential prediction vs. fairness in practice.
+* **✓ Norm Scores** — One normal distribution, all common norm-score scales (z, SS, IQ, T, C, stanine, sten, scaled score, percentile rank) as stacked axes with a red position line; calculator converts any value into every scale.
 * **✓ Diagnostic Intervals** — Confidence, prediction, and tolerance intervals compared: what each one says and which question it answers.
 * **✓ Jacobson-Truax Analysis** — Reliable Change Index & clinical significance: RCI band, cut-off criteria a/b/c/d, five-group classification (analogous to the R package JTRCI) in the pre-post plot. BDI-II and SCL-90 as worked examples.
 * **✓ Single Case Designs** — Baseline description & prediction, AB/ABAB and multiple-baseline designs: visual inspection plus PND, NAP, and Tau-U as quantitative supplements for the N = 1 case.

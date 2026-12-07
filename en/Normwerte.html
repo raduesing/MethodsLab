@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<script>(function(){var t=localStorage.getItem('ml-theme');if(t)document.documentElement.setAttribute('data-theme',t);})()</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Norm Scores — MethodsLab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,400&display=swap');
+:root{
+  --bg:#f0ead8;--paper:#f8f3e8;--ink:#18130e;--ink2:#5a4f42;--ink3:#8a7f72;
+  --a1:#c94a2a;--a2:#2a6e8a;--a3:#5a8a2a;--a4:#7a3a8a;--a5:#b85c00;--a6:#0e7c7b;
+  --grid:#ddd5c5;--panel:#e8e0ce;--border:#c8bfaa;--accent:var(--a2);--topbar-h:54px;
+}
+[data-theme="dark"]{
+  --bg:#0c0f14;--paper:#111520;--ink:#ece6d8;--ink2:#8a8070;--ink3:#857c68;
+  --a1:#e8614a;--a2:#4ab0d8;--a3:#80cb52;--a4:#c87ad8;--a5:#e07830;--a6:#2bc7c4;
+  --grid:#1e242e;--panel:#171d28;--border:#2a3040;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:18px}
+body{background:var(--bg);color:var(--ink);font-family:'Fraunces',Georgia,serif;font-size:1rem;min-height:100vh}
+.gk{font-family:'Fraunces',Georgia,serif;text-transform:none!important}
+#topbar{position:sticky;top:0;z-index:300;background:var(--paper);border-bottom:1px solid var(--grid);
+  padding:.6rem 1.2rem;display:flex;align-items:center;gap:.8rem}
+#topbar h1{font-size:1.05rem;font-weight:300;letter-spacing:-.01em;flex:1}
+#topbar h1 em{color:var(--accent);font-style:italic}
+.tbtn{font-family:'DM Mono',monospace;font-size:.72rem;padding:.28rem .7rem;border:1.5px solid var(--border);
+  background:transparent;cursor:pointer;color:var(--ink2);transition:all .15s;letter-spacing:.04em;text-transform:none}
+.tbtn:hover{background:var(--ink);color:var(--bg)}
+.tbtn-red{border-color:var(--a1)!important;color:var(--a1)!important}
+.tbtn-red:hover{background:var(--a1)!important;color:var(--bg)!important}
+#app{display:grid;grid-template-columns:310px minmax(0,1fr);height:calc(100vh - var(--topbar-h));overflow:hidden}
+#sidebar{overflow-y:scroll;height:100%;background:var(--paper);border-right:1px solid var(--grid);padding:1rem .9rem}
+#sidebar::-webkit-scrollbar{width:5px}
+#sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+#main{overflow-y:scroll;height:100%;padding:1.2rem 1.5rem 3rem;min-width:0}
+.scard{background:var(--panel);border:1px solid var(--grid);padding:.75rem .85rem;margin-bottom:.7rem}
+.scard-title{font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.6rem;padding-bottom:.3rem;border-bottom:1px solid var(--grid)}
+.fld-lbl{font-family:'DM Mono',monospace;font-size:.74rem;color:var(--ink2);display:block;margin-bottom:.22rem}
+.fld{width:100%;font-family:'DM Mono',monospace;font-size:.88rem;padding:.38rem .5rem;border:1.5px solid var(--border);
+  background:var(--bg);color:var(--ink);border-radius:0;outline:none;margin-bottom:.55rem}
+.fld:focus{border-color:var(--accent)}
+select.fld{cursor:pointer;font-size:.72rem;padding:.4rem .3rem}
+input.fld.big{font-size:1.15rem;font-weight:500;color:var(--a1)}
+.fld-note{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--a5);min-height:1em;margin:-.3rem 0 .45rem;line-height:1.4}
+.quick-row{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem;margin-bottom:.6rem}
+.mode-btn{font-family:'DM Mono',monospace;font-size:.72rem;padding:.3rem .2rem;border:1.5px solid var(--border);
+  background:transparent;cursor:pointer;color:var(--ink2);transition:all .15s;text-align:center}
+.mode-btn:hover{border-color:var(--accent);color:var(--accent)}
+.slider-lbl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.2rem}
+.slider-name{font-family:'DM Mono',monospace;font-size:.76rem;color:var(--ink)}
+.slider-val{font-family:'DM Mono',monospace;font-size:.82rem;color:var(--accent);font-weight:500}
+input[type=range]{width:100%;appearance:none;height:3px;background:var(--grid);border-radius:2px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;background:var(--a1);border-radius:50%;cursor:pointer}
+.res-row{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;width:100%;text-align:left;
+  padding:.3rem .45rem;border:0;border-bottom:1px dashed var(--grid);background:transparent;cursor:pointer;
+  font-family:'DM Mono',monospace;font-size:.78rem;color:var(--ink2)}
+.res-row:last-child{border-bottom:none}
+.res-row:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.res-row.act{background:color-mix(in srgb,var(--a1) 14%,transparent);color:var(--ink);box-shadow:inset 3px 0 0 var(--a1)}
+.res-name{flex:1}
+.res-val{font-weight:500;color:var(--ink);text-align:right}
+.res-sub{display:block;font-weight:400;font-size:.66rem;color:var(--ink3)}
+.res-row.act .res-val{color:var(--a1)}
+.sec-h{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink3);margin:1.4rem 0 .6rem;padding-bottom:.3rem;border-bottom:1px solid var(--grid)}
+.circ{font-size:2em;font-weight:600;vertical-align:-.15em;line-height:1;display:inline-block}
+.story-box{background:var(--panel);border:1px solid var(--grid);border-left:3px solid var(--a2);
+  padding:.8rem .95rem;margin-bottom:.85rem;line-height:1.6;font-size:.95rem}
+.story-lbl{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--a2);margin-bottom:.45rem}
+.xlink{display:inline-block;margin-top:.5rem;margin-right:.4rem;font-family:'DM Mono',monospace;font-size:.73rem;
+  padding:.3rem .7rem;border:1.5px solid var(--a4);color:var(--a4);text-decoration:none;transition:all .15s}
+.xlink:hover{background:var(--a4);color:var(--bg)}
+.glo-link{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
+.glo-link:hover{color:var(--a2)}
+.plot-box{background:var(--panel);border:1px solid var(--grid);padding:.7rem .85rem;margin-bottom:.85rem}
+.plot-title{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:.45rem;padding-bottom:.28rem;border-bottom:1px solid var(--grid)}
+#plot-wrap{overflow-x:auto;overflow-y:hidden}
+canvas{display:block;cursor:col-resize;touch-action:pan-y}
+.hint{font-family:'DM Mono',monospace;font-size:.77rem;color:var(--ink3);line-height:1.7;
+  border-top:1px solid var(--grid);padding-top:.35rem;margin-top:.4rem}
+.dtable-wrap{overflow-x:auto;margin-bottom:.85rem}
+.dtable{width:100%;border-collapse:collapse;font-family:'DM Mono',monospace;font-size:.8rem}
+.dtable th{background:var(--panel);border:1px solid var(--grid);padding:.35rem .6rem;
+  color:var(--ink3);font-weight:400;letter-spacing:.05em;text-transform:uppercase;font-size:.7rem;text-align:center}
+.dtable td{border:1px solid var(--grid);padding:.32rem .6rem;text-align:center;color:var(--ink2)}
+.dtable td.l{text-align:left}
+.dtable td.nm{text-align:left;color:var(--ink);font-weight:500;white-space:nowrap}
+.dtable tr:nth-child(even) td{background:color-mix(in srgb,var(--panel) 50%,var(--bg))}
+.dtable tr.zrow-act td{background:color-mix(in srgb,var(--a1) 14%,var(--bg))!important;color:var(--ink)}
+.table-expl{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--ink3);
+  line-height:1.8;margin-bottom:.85rem;border-left:3px solid var(--border);padding:.45rem .75rem;background:var(--panel)}
+.lcard-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.4rem}
+.lcard{background:var(--paper);border:1.5px solid var(--border);padding:.9rem 1rem}
+.lcard-h{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--a2);letter-spacing:.07em;
+  text-transform:uppercase;margin-bottom:.4rem;font-weight:500}
+.lcard-body{font-size:.82rem;line-height:1.75;color:var(--ink2)}
+.lcard-body strong{color:var(--ink)}
+.lcard-body code{font-family:'DM Mono',monospace;font-size:.76rem;color:var(--a2)}
+.help-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;overflow-y:auto}
+.help-overlay.open{display:block}
+.help-box{background:var(--paper);border:1px solid var(--border);margin:2rem auto;
+  max-width:640px;width:93%;padding:1.4rem 1.6rem 1.8rem;box-shadow:0 12px 48px rgba(0,0,0,.4)}
+.help-box-h{font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--a1);margin-bottom:.7rem;padding-bottom:.5rem;border-bottom:1px solid var(--grid)}
+.help-close{float:right;font-family:'DM Mono',monospace;font-size:.78rem;padding:.2rem .6rem;
+  border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--ink2);margin-top:-.2rem}
+.help-close:hover{background:var(--ink);color:var(--bg)}
+.help-sh{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin:1rem 0 .35rem;padding-bottom:.25rem;border-bottom:1px solid var(--grid)}
+.help-sh:first-of-type{margin-top:.1rem}
+.help-p{font-family:'DM Mono',monospace;font-size:.79rem;color:var(--ink2);line-height:1.82;margin-bottom:.5rem}
+.help-formula{display:block;background:var(--bg);border:1px solid var(--grid);padding:.3rem .7rem;
+  font-family:'DM Mono',monospace;font-size:.77rem;color:var(--a2);margin:.35rem 0 .55rem;white-space:pre-wrap}
+.intro-strip{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.5rem 1.2rem;background:var(--panel);border-bottom:1px solid var(--border);
+  font-family:'DM Mono',monospace;font-size:.75rem;color:var(--ink2)}
+.intro-strip .ibtn{font-family:'DM Mono',monospace;font-size:.75rem;padding:.22rem .6rem;
+  border:1.5px solid var(--accent);color:var(--accent);background:transparent;cursor:pointer;
+  transition:all .15s;letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.intro-strip .ibtn:hover{background:var(--accent);color:var(--paper)}
+.intro-box{background:var(--paper);border-bottom:1px solid var(--accent);
+  padding:.85rem 1.2rem;font-family:'DM Mono',monospace;font-size:.75rem;
+  color:var(--ink2);line-height:1.8}
+.intro-box .ib-head{font-size:.82rem;font-weight:500;color:var(--ink);margin-bottom:.4rem;
+  border-bottom:1px solid var(--grid);padding-bottom:.3rem;font-family:'Fraunces',Georgia,serif}
+.intro-box .ib-head.ib-head2{margin-top:.75rem}
+#intro-toggle-btn .tarr{display:inline-block;width:1em;text-align:center}
+@media (max-width:900px){
+  #app{grid-template-columns:1fr;height:auto;overflow:visible}
+  #sidebar,#main{height:auto;overflow:visible}
+  #sidebar{border-right:none;border-bottom:1px solid var(--grid)}
+  .lcard-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <h1>Norm Scores — <em>one normal distribution, many scales</em></h1>
+  <span style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--ink3);white-space:nowrap">Dr. R. Düsing · Osnabrück University</span>
+  <button class="tbtn tbtn-red" onclick="toggleHelp()">? Help</button>
+  <button class="tbtn" id="btn-theme" onclick="toggleTheme()">☀ Light</button>
+</div>
+
+<!-- ══ KONZEPT-TEASER ══════════════════════════════════════════════ -->
+<div class="intro-strip">
+  <div>
+    IQ, T score, stanine, percentile rank — all the same position in the normal distribution, just labelled differently.
+  </div>
+  <button class="ibtn" id="intro-toggle-btn" onclick="toggleIntroDetail()">Explain concept <span class="tarr">▸</span></button>
+</div>
+
+<div id="intro-detail" style="display:none">
+  <div class="intro-box">
+    <div class="ib-head">What is this about?</div>
+    A test result only means something relative to a norm: how far above or below the average of the norm sample is someone? There are many scales for this — <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-z-transformation" target="_blank" rel="noopener" title="The z-transformation converts a value into its distance from the mean in standard deviations.">z scores</a>, <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-iq-wert" target="_blank" rel="noopener" title="Norm scores: standard scales of test norming (z, T, IQ, SS, stanine, sten, C, scaled score, percentile rank).">IQ scores</a>, <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-t-wert" target="_blank" rel="noopener" title="Norm scores: standard scales of test norming (z, T, IQ, SS, stanine, sten, C, scaled score, percentile rank).">T scores</a>, <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-stanine" target="_blank" rel="noopener" title="Norm scores: standard scales of test norming (z, T, IQ, SS, stanine, sten, C, scaled score, percentile rank).">stanines</a>, <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-prozentrang" target="_blank" rel="noopener" title="The percentile rank states what percentage of the norm sample reaches an equal or lower value.">percentile ranks</a> and more. All common <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-normwerte" target="_blank" rel="noopener" title="Norm scores express where a raw score falls relative to the distribution of a norm sample.">norm scores</a> are built on the <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-normalverteilung" target="_blank" rel="noopener" title="The normal distribution is the central continuous probability distribution in statistics, parameterised by its mean μ (location) and standard deviation σ (spread).">normal distribution</a> and differ only in mean and spread (and in whether they are rounded). The tool stacks all scales as separate axes under the same bell curve. A red line through all axes shows: it is always the same position, just labelled with a different number.
+
+    <div class="ib-head ib-head2">How to proceed</div>
+    <strong>1. Norm score calculator</strong> — pick a scale on the left (e.g. T score) and enter your value. Alternatively, click in the chart or drag the line.<br>
+    <strong>2. Chart (<span class="circ">①</span>)</strong> — the red line runs through all axes. Read off which number sits at the same position on the other scales.<br>
+    <strong>3. Scales at a glance (<span class="circ">②</span>)</strong> — mean, spread and conversion formula of each scale.<br>
+    <strong>4. Equivalence table (<span class="circ">③</span>)</strong> — typical positions from −3 to +3 standard deviations at a glance.
+
+    <div class="ib-head ib-head2">What to watch for</div>
+    <strong>The scales are only equivalent if the assumptions hold:</strong> metric data and an (approximately) normally distributed norm sample. If the distribution is skewed, the linear conversion distorts the classification.<br>
+    <strong>The percentile rank is the exception:</strong> it is not linear but 100 · <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-verteilungsfunktion" target="_blank" rel="noopener" title="The distribution function Φ of the standard normal distribution gives, for every z-value, the share of the distribution to its left — i.e. the percentile rank."><span class="gk">Φ</span></a>(z) — values are spread far apart in the middle and packed closely at the edges.<br>
+    <strong>Stanine, sten and C scores are rounded:</strong> they merge ranges of the normal distribution into classes.
+
+    <div class="ib-head ib-head2">Try it out</div>
+    Choose T = 50 and drag the line to the right to T = 60 and then T = 70. Both steps are equally large (one standard deviation) — yet the percentile rank first grows by about 34 points (50 → 84), then by only about 14 (84 → 98). Then choose stanine 5 and watch how many different IQ values fall into that one class.
+
+    <div class="ib-head ib-head2">What next?</div>
+    What happens when the raw scores are not normally distributed at all is shown in <strong>Norming Bias</strong>. How uncertain a single norm score is because of measurement error is shown in <strong>Diagnostic Intervals</strong>.
+  </div>
+</div>
+
+<div id="app">
+
+<!-- ══ SIDEBAR ══════════════════════════════════════════════════════════════ -->
+<div id="sidebar">
+
+  <div class="scard">
+    <div class="scard-title">Norm score calculator</div>
+    <label class="fld-lbl" for="sel-scale">Scale of your value</label>
+    <select class="fld" id="sel-scale"></select>
+    <label class="fld-lbl" for="inp-val">Your value</label>
+    <input class="fld big" type="number" id="inp-val" step="1">
+    <div class="fld-note" id="in-note"></div>
+    <div class="slider-lbl">
+      <span class="slider-name">Position in chart</span>
+      <span class="slider-val" id="sv-z">z = 1.30</span>
+    </div>
+    <input type="range" id="sl-z" min="-4" max="4" step="0.05" value="1.3">
+    <div class="quick-row" style="margin-top:.7rem">
+      <button class="mode-btn" data-z="-2">−2 SD</button>
+      <button class="mode-btn" data-z="-1">−1 SD</button>
+      <button class="mode-btn" data-z="0">Mean</button>
+      <button class="mode-btn" data-z="1">+1 SD</button>
+      <button class="mode-btn" data-z="2">+2 SD</button>
+    </div>
+  </div>
+
+  <div class="scard">
+    <div class="scard-title">Conversion to all scales</div>
+    <div id="res-list"></div>
+  </div>
+
+</div><!-- #sidebar -->
+
+<!-- ══ MAIN ═════════════════════════════════════════════════════════════════ -->
+<div id="main">
+
+  <div class="story-box" style="margin-bottom:.7rem">
+    <div class="story-lbl">📋 Introduction — one result, many names</div>
+    The intelligence test says “IQ = 115”, the personality questionnaire says “T = 60”, the achievement test says “stanine 7” and the test manual says “percentile rank 84”. That sounds like four different results — but it is the same one four times: the person is <strong>one standard deviation above the mean</strong> of the norm sample, i.e. at z = 1. Each of these scales is just a different measuring tape laid along the same normal distribution.
+    <div style="margin-top:.6rem">
+      <a class="xlink" href="Normierungsverzerrung.html" target="_blank">What if the distribution is skewed? → Norming Bias</a>
+      <a class="xlink" href="Diagnostische_Intervalle.html" target="_blank">How certain is a norm score? → Diagnostic Intervals</a>
+    </div>
+  </div>
+
+  <div class="plot-box">
+    <div class="plot-title"><span class="circ">①</span> The normal distribution and all norm score scales — with a shared position</div>
+    <div id="plot-wrap"><canvas id="cv"></canvas></div>
+    <div class="hint">The red line marks the chosen value and runs through all axes. Clicking or dragging in the chart moves it. The blue-tinted area to the left of the line is the share of the norm sample with an equal or lower value, i.e. the percentile rank. Dashed vertical lines: whole standard deviations.</div>
+  </div>
+
+  <div class="sec-h"><span class="circ">②</span> The norm score scales at a glance</div>
+  <div class="dtable-wrap">
+    <table class="dtable">
+      <thead>
+        <tr><th>Scale</th><th>Mean</th><th>SD</th><th>Computed from z</th><th>Range</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="nm"><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-z-transformation" target="_blank" rel="noopener">z score</a></td><td>0</td><td>1</td><td>z = (X − M) / SD</td><td>about −3 … +3</td><td class="l">Basis of all other scales</td></tr>
+        <tr><td class="nm"><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-standardwert" target="_blank" rel="noopener" title="Norm scores: standard scales of test norming (z, T, IQ, SS, stanine, sten, C, scaled score, percentile rank).">Z score / SS</a></td><td>100</td><td>10</td><td>SS = 100 + 10 · z</td><td>about 70 … 130</td><td class="l">Standard scores</td></tr>
+        <tr><td class="nm"><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-iq-wert" target="_blank" rel="noopener" title="Norm scores: standard scales of test norming (z, T, IQ, SS, stanine, sten, C, scaled score, percentile rank).">IQ score</a></td><td>100</td><td>15</td><td>IQ = 100 + 15 · z</td><td>about 55 … 145</td><td class="l">Intelligence tests; some older instruments use SD = 16</td></tr>
+        <tr><td class="nm"><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-t-wert" target="_blank" rel="noopener" title="Norm scores: standard scales of test norming (z, T, IQ, SS, stanine, sten, C, scaled score, percentile rank).">T score</a></td><td>50</td><td>10</td><td>T = 50 + 10 · z</td><td>about 20 … 80</td><td class="l">Personality and symptom questionnaires</td></tr>
+        <tr><td class="nm"><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-c-wert" target="_blank" rel="noopener" title="Norm scores: standard scales of test norming (z, T, IQ, SS, stanine, sten, C, scaled score, percentile rank).">C score</a></td><td>5</td><td>2</td><td>C = 5 + 2 · z, rounded</td><td>0 … 10</td><td class="l">11 levels</td></tr>
+        <tr><td class="nm"><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-stanine" target="_blank" rel="noopener" title="Norm scores: standard scales of test norming (z, T, IQ, SS, stanine, sten, C, scaled score, percentile rank).">Stanine</a></td><td>5</td><td>2</td><td>S = 5 + 2 · z, rounded</td><td>1 … 9</td><td class="l">“standard nine”; class shares 4-7-12-17-20-17-12-7-4 %</td></tr>
+        <tr><td class="nm"><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-sten-wert" target="_blank" rel="noopener" title="Norm scores: standard scales of test norming (z, T, IQ, SS, stanine, sten, C, scaled score, percentile rank).">Sten score</a></td><td>5.5</td><td>2</td><td>Sten = 5.5 + 2 · z, rounded</td><td>1 … 10</td><td class="l">“standard ten”; class boundaries at −2, −1.5, … +2 SD</td></tr>
+        <tr><td class="nm"><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-wertpunkte" target="_blank" rel="noopener" title="Norm scores: standard scales of test norming (z, T, IQ, SS, stanine, sten, C, scaled score, percentile rank).">Scaled score (SC)</a></td><td>10</td><td>3</td><td>SC = 10 + 3 · z, rounded</td><td>1 … 19</td><td class="l">Subtests, e.g. of the Wechsler tests</td></tr>
+        <tr><td class="nm"><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-prozentrang" target="_blank" rel="noopener">Percentile rank</a></td><td>—</td><td>—</td><td>PR = 100 · <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-verteilungsfunktion" target="_blank" rel="noopener" title="The distribution function Φ of the standard normal distribution gives, for every z-value, the share of the distribution to its left — i.e. the percentile rank."><span class="gk">Φ</span></a>(z)</td><td>0 … 100</td><td class="l">non-linear; share of the norm sample with an equal or lower value</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-expl">
+    z = distance from the mean in standard deviations. Every linear scale arises from z via <strong>norm = M + SD · z</strong>. <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-verteilungsfunktion" target="_blank" rel="noopener" title="The distribution function Φ of the standard normal distribution gives, for every z-value, the share of the distribution to its left — i.e. the percentile rank."><span class="gk">Φ</span></a> is the distribution function of the standard normal distribution. “Rounded”: in practice the value is rounded to a whole number and limited to the range of the scale.
+  </div>
+
+  <div class="sec-h"><span class="circ">③</span> Equivalence table — typical positions</div>
+  <div class="dtable-wrap">
+    <table class="dtable" id="eq-table">
+      <thead>
+        <tr><th style="text-transform:none">z</th><th>SS</th><th>IQ</th><th>T</th><th>C</th><th>Stanine</th><th>Sten</th><th>SC</th><th>PR</th></tr>
+      </thead>
+      <tbody id="eq-body"></tbody>
+    </table>
+  </div>
+  <div class="table-expl">
+    Unrounded values; stanine, sten, C score and scaled score are rounded to whole numbers in practice. The row closest to the chosen value is highlighted.
+  </div>
+
+  <div class="sec-h">Concepts</div>
+  <div class="lcard-grid">
+    <div class="lcard">
+      <div class="lcard-h">All scales are linear transformations of z</div>
+      <div class="lcard-body">Every scale arises from z via <code>norm = M + SD · z</code> — only the scale's mean and spread differ. The <strong>shape of the distribution is preserved</strong>; only the labelling of the axis changes. That is why IQ 115, T 60 and SS 110 are the same result, and you can convert freely between them.</div>
+    </div>
+    <div class="lcard">
+      <div class="lcard-h">The percentile rank is different</div>
+      <div class="lcard-body">The percentile rank is not linear: <code>PR = 100 · <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-verteilungsfunktion" target="_blank" rel="noopener" title="The distribution function Φ of the standard normal distribution gives, for every z-value, the share of the distribution to its left — i.e. the percentile rank."><span class="gk">Φ</span></a>(z)</code>. Many people crowd the middle of the distribution, so the PR changes quickly there (z from 0 to 1: from 50 to 84) and hardly at all at the edge (z from 2 to 3: from 97.7 to 99.9). <strong>Equal PR differences therefore do not mean equal performance differences.</strong> Percentile ranks should not be averaged; convert them back to a linear scale first.</div>
+    </div>
+    <div class="lcard">
+      <div class="lcard-h">Rounded scales: stanine, sten, C</div>
+      <div class="lcard-body">These scales merge ranges of the normal distribution into <strong>classes</strong>, each half a standard deviation wide for stanine and C (the outer classes are open). The price is a loss of information: all values within a class count as equal. The advantage: the scale does not pretend to a precision the test does not have because of its measurement error.</div>
+    </div>
+    <div class="lcard">
+      <div class="lcard-h">Assumptions and limits</div>
+      <div class="lcard-body">The conversion only holds for <strong>metric data</strong> and a <strong>normally distributed norm sample</strong>. For skewed distributions (e.g. symptom scales) the linear conversion distorts the classification: <a class="xlink" href="Normierungsverzerrung.html" target="_blank" style="margin-top:0;padding:.15rem .5rem">→ Norming Bias</a> And a norm score is always a <em>point estimate</em> with measurement error: <a class="xlink" href="Diagnostische_Intervalle.html" target="_blank" style="margin-top:0;padding:.15rem .5rem">→ Diagnostic Intervals</a></div>
+    </div>
+  </div>
+
+</div><!-- #main -->
+</div><!-- #app -->
+
+<!-- ══ HELP ══════════════════════════════════════════════════════════════════ -->
+<div class="help-overlay" id="help-overlay" onclick="if(event.target===this)toggleHelp()">
+  <div class="help-box">
+    <div class="help-box-h">Norm Scores — Help &amp; Background
+      <button class="help-close" onclick="toggleHelp()">✕ Close</button>
+    </div>
+    <div class="help-sh">The principle</div>
+    <p class="help-p">A raw score X only becomes interpretable by comparison with a norm sample. The starting point is the z score: the distance of the raw score from the mean of the norm sample, measured in standard deviations.</p>
+    <span class="help-formula">z = (X − M) / SD</span>
+    <p class="help-p">All other norm scores can be derived from it. The linear scales simply fix a different mean M' and a different spread SD':</p>
+    <span class="help-formula">norm = M' + SD' · z</span>
+    <p class="help-p">The shape of the distribution is preserved. If the norm sample is normally distributed, all norm scores are normally distributed too, and any norm score can be computed from any other.</p>
+
+    <div class="help-sh">The scales</div>
+    <span class="help-formula">z score        M = 0     SD = 1
+Z score / SS   M = 100   SD = 10   (standard scores)
+IQ score       M = 100   SD = 15
+T score        M = 50    SD = 10
+C score        M = 5     SD = 2    rounded, 0 … 10
+Stanine        M = 5     SD = 2    rounded, 1 … 9
+Sten score     M = 5.5   SD = 2    rounded, 1 … 10
+Scaled score   M = 10    SD = 3    rounded, 1 … 19</span>
+
+    <div class="help-sh">Percentile rank</div>
+    <p class="help-p">The percentile rank states what percentage of the norm sample reaches an equal or lower value. For normally distributed scores it is the area under the bell curve to the left of the value:</p>
+    <span class="help-formula">PR = 100 · <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-verteilungsfunktion" target="_blank" rel="noopener" title="The distribution function Φ of the standard normal distribution gives, for every z-value, the share of the distribution to its left — i.e. the percentile rank."><span class="gk">Φ</span></a>(z)       z = <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-verteilungsfunktion" target="_blank" rel="noopener" title="The distribution function Φ of the standard normal distribution gives, for every z-value, the share of the distribution to its left — i.e. the percentile rank."><span class="gk">Φ</span></a>⁻¹(PR / 100)</span>
+    <p class="help-p">The conversion is not linear, which is why the percentile rank is the last axis in the chart, with unequal spacing. Key marks: z = 0 → PR 50; z = ±1 → PR 84 and 16; z = ±2 → PR 98 and 2.</p>
+
+    <div class="help-sh">Rounded scales</div>
+    <p class="help-p">Stanine, sten and C score divide the distribution into classes. The norm score is the whole number closest to the linear value, limited to the range of the scale. Class boundaries:</p>
+    <span class="help-formula">Stanine   boundaries at z = −1.75 · −1.25 · −0.75 · −0.25 · 0.25 · 0.75 · 1.25 · 1.75
+Sten      boundaries at z = −2 · −1.5 · −1 · −0.5 · 0 · 0.5 · 1 · 1.5 · 2
+C score   boundaries at z = −2.25 · −1.75 · … · 1.75 · 2.25</span>
+    <p class="help-p">The percentages below the classes in the chart are the shares of the norm sample in each class (for stanine: 4, 7, 12, 17, 20, 17, 12, 7, 4 %).</p>
+
+    <div class="help-sh">Usage</div>
+    <p class="help-p"><strong>Calculator:</strong> choose a scale, enter a value — all other values appear immediately in the list on the left and in the chart. Clicking a row in the list switches the input scale. <strong>Chart:</strong> click or drag to set the position. <strong>Rounding:</strong> if a value is entered in a rounded scale (stanine, sten, C), the tool uses the middle of that class. When you switch the input scale, the position stays unchanged.</p>
+    <p class="help-p"><strong>Limits:</strong> the chart shows z from −4 to +4; inputs outside are limited to this range. The percentile rank can be entered from 0.1 to 99.9.</p>
+
+    <div class="help-sh">References</div>
+    <p class="help-p"><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Referenzen.html#ref-lienert-raatz-1998" target="_blank" rel="noopener">Lienert, G.A. &amp; Raatz, U. (1998)</a>. <em>Testaufbau und Testanalyse</em> (6th ed.). Beltz PVU. [Ch. 7: Norming]<br>
+    Moosbrugger, H. &amp; Kelava, A. (Eds.) (2020). <em>Testtheorie und Fragebogenkonstruktion</em> (3rd ed.). Springer.</p>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════════
+// MATHE: Normalverteilung
+// ══════════════════════════════════════════════════════════════════════
+function erfc(x){
+  const z=Math.abs(x), t=1/(1+0.5*z);
+  const r=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));
+  return x>=0?r:2-r;
+}
+const Phi=z=>0.5*erfc(-z/Math.SQRT2);
+const phi=z=>Math.exp(-0.5*z*z)/Math.sqrt(2*Math.PI);
+function PhiInv(p){
+  const a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00];
+  const b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01];
+  const c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00];
+  const d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];
+  const pl=0.02425; let q,r;
+  if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  q=p-0.5; r=q*q;
+  return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// SKALEN
+// ══════════════════════════════════════════════════════════════════════
+const ZMAX=4;
+const SC=[
+  {id:'z',   name:'z score',      opt:'z score (M = 0, SD = 1)',            mu:0,   sd:1,  dec:2, step:0.1},
+  {id:'sw',  name:'Z score / SS', opt:'Z score / SS (M = 100, SD = 10)',    mu:100, sd:10, dec:1, step:1},
+  {id:'iq',  name:'IQ score',     opt:'IQ score (M = 100, SD = 15)',        mu:100, sd:15, dec:1, step:1},
+  {id:'t',   name:'T score',      opt:'T score (M = 50, SD = 10)',          mu:50,  sd:10, dec:1, step:1},
+  {id:'c',   name:'C score',      opt:'C score (M = 5, SD = 2; 0–10)',      mu:5,   sd:2,  rnd:true, lo:0, hi:10, snap:true, bins:true, step:1},
+  {id:'stan',name:'Stanine',      opt:'Stanine (M = 5, SD = 2; 1–9)',      mu:5,   sd:2,  rnd:true, lo:1, hi:9,  snap:true, bins:true, step:1},
+  {id:'sten',name:'Sten score',   opt:'Sten score (M = 5.5, SD = 2; 1–10)', mu:5.5, sd:2,  rnd:true, lo:1, hi:10, snap:true, bins:true, step:1},
+  {id:'wp',  name:'Scaled score', opt:'Scaled score (M = 10, SD = 3; 1–19)', mu:10,  sd:3,  rnd:true, lo:1, hi:19, step:0.5},
+  {id:'pr',  name:'Percentile rank', opt:'Percentile rank (0.1–99.9)',            pr:true, step:0.1}
+];
+const SCI=Object.fromEntries(SC.map(s=>[s.id,s]));
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const rnd=v=>Math.round(v+1e-9);
+
+function fmt(x,d){
+  let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);
+  if(s==='-0'||/^-0[.,]0+$/.test(s)) s=s.slice(1);
+  return s.replace('-','−');
+}
+function rawVal(s,z){return s.pr?100*Phi(z):s.mu+s.sd*z;}
+function catVal(s,z){return clamp(rnd(s.mu+s.sd*z),s.lo,s.hi);}
+function prStr(z){
+  const p=100*Phi(z);
+  if(p<0.05) return '< 0.1';
+  if(p>99.95) return '> 99.9';
+  return fmt(p,(p<1||p>99)?2:1);
+}
+// {main, sub}: Hauptanzeige und (bei gerundeten Skalen) der ungerundete Wert
+function valStr(s,z){
+  if(s.pr) return {main:prStr(z),sub:''};
+  if(s.rnd) return {main:String(catVal(s,z)),sub:'exact '+fmt(s.mu+s.sd*z,1)};
+  return {main:fmt(s.mu+s.sd*z,s.dec),sub:''};
+}
+function inputToZ(s,v){
+  if(s.pr) return PhiInv(clamp(v,0.1,99.9)/100);
+  if(s.snap) v=clamp(rnd(v),s.lo,s.hi);
+  return (v-s.mu)/s.sd;
+}
+function snapZ(s,z){
+  if(!s.snap) return z;
+  return (catVal(s,z)-s.mu)/s.sd;
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// ZUSTAND
+// ══════════════════════════════════════════════════════════════════════
+const ST={z:1.3, sc:'t'};
+const selEl=document.getElementById('sel-scale');
+const inpEl=document.getElementById('inp-val');
+const slEl=document.getElementById('sl-z');
+const noteEl=document.getElementById('in-note');
+
+SC.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.opt;selEl.appendChild(o);});
+selEl.value=ST.sc;
+
+function inputText(s,z){
+  if(s.pr) return (100*Phi(z)).toFixed(1);
+  if(s.rnd) return String(catVal(s,z));
+  return (s.mu+s.sd*z).toFixed(s.dec>1?2:1).replace(/\.0+$/,'').replace(/(\.\d)0$/,'$1');
+}
+function writeInput(){
+  const s=SCI[ST.sc];
+  inpEl.step=s.step;
+  if(s.pr){inpEl.min=0.1;inpEl.max=99.9;}
+  else{inpEl.min=s.mu-ZMAX*s.sd;inpEl.max=s.mu+ZMAX*s.sd;}
+  inpEl.value=inputText(s,ST.z);
+}
+function buildResults(){
+  const list=document.getElementById('res-list');
+  list.innerHTML=SC.map(s=>{
+    const v=valStr(s,ST.z);
+    return `<button class="res-row${s.id===ST.sc?' act':''}" data-sc="${s.id}"><span class="res-name">${s.name}</span><span class="res-val">${v.main}${v.sub?`<span class="res-sub">${v.sub}</span>`:''}</span></button>`;
+  }).join('');
+  list.querySelectorAll('.res-row').forEach(b=>b.addEventListener('click',()=>{
+    ST.sc=b.dataset.sc; selEl.value=ST.sc; writeInput(); render(false);
+  }));
+}
+function buildEq(){
+  const body=document.getElementById('eq-body');
+  const zs=[-3,-2,-1,0,1,2,3];
+  let near=0,bd=9;
+  zs.forEach((z,i)=>{const d=Math.abs(z-ST.z);if(d<bd){bd=d;near=i;}});
+  body.innerHTML=zs.map((z,i)=>{
+    const row=[fmt(z,0),fmt(100+10*z,0),fmt(100+15*z,0),fmt(50+10*z,0),fmt(5+2*z,0),fmt(5+2*z,0),fmt(5.5+2*z,1),fmt(10+3*z,0),prStr(z)];
+    return `<tr${i===near?' class="zrow-act"':''}>${row.map((t,j)=>`<td${j===0?' class="nm"':''}>${t}</td>`).join('')}</tr>`;
+  }).join('');
+}
+function render(withInput){
+  if(withInput) writeInput();
+  document.getElementById('sv-z').textContent='z = '+fmt(ST.z,2);
+  slEl.value=ST.z;
+  buildResults();
+  buildEq();
+  draw();
+}
+function setZ(z,fromUi){
+  const s=SCI[ST.sc];
+  z=clamp(z,-ZMAX,ZMAX);
+  ST.z=fromUi?snapZ(s,z):z;
+  noteEl.textContent='';
+  render(true);
+}
+
+// Eingaben
+function applyInput(final){
+  const s=SCI[ST.sc];
+  const v=parseFloat(inpEl.value);
+  if(!isFinite(v)){ if(final) writeInput(); return; }
+  let z=inputToZ(s,v), msg='';
+  if(s.pr && (v<0.1||v>99.9)) msg='Percentile rank limited to 0.1 … 99.9.';
+  if(Math.abs(z)>ZMAX){z=clamp(z,-ZMAX,ZMAX); msg='Outside ±4 SD — limited to the displayed range.';}
+  else if(s.snap && !s.pr && (v<s.lo||v>s.hi)) msg='Limited to the range '+s.lo+' … '+s.hi+' begrenzt.';
+  ST.z=z; noteEl.textContent=msg;
+  render(final);
+}
+inpEl.addEventListener('input',()=>applyInput(false));
+inpEl.addEventListener('change',()=>applyInput(true));
+selEl.addEventListener('change',()=>{ST.sc=selEl.value; noteEl.textContent=''; render(true);});
+slEl.addEventListener('input',()=>setZ(parseFloat(slEl.value),true));
+document.querySelectorAll('.quick-row .mode-btn').forEach(b=>b.addEventListener('click',()=>setZ(parseFloat(b.dataset.z),true)));
+
+// ══════════════════════════════════════════════════════════════════════
+// ZEICHNEN
+// ══════════════════════════════════════════════════════════════════════
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+const LAY={W:800,L:132,R:778};
+const xz=z=>LAY.L+(z+ZMAX)/(2*ZMAX)*(LAY.R-LAY.L);
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const MONO='"DM Mono",monospace';
+
+function pill(txt,x0,yc,C,rightEdge){
+  ctx.font='500 11px '+MONO;
+  const w=ctx.measureText(txt).width+10, h=16;
+  let x=x0+7;
+  if(x+w>rightEdge) x=x0-7-w;
+  ctx.fillStyle=C.paper; ctx.strokeStyle=C.a1; ctx.lineWidth=1;
+  ctx.fillRect(x,yc-h/2,w,h); ctx.strokeRect(x+.5,yc-h/2+.5,w-1,h-1);
+  ctx.fillStyle=C.a1; ctx.textAlign='left'; ctx.textBaseline='middle';
+  ctx.fillText(txt,x+5,yc+.5);
+}
+
+function draw(){
+  const wrap=document.getElementById('plot-wrap');
+  const W=Math.max(wrap.clientWidth,660);
+  const dpr=window.devicePixelRatio||1;
+  const TOP=8, DH=212, RH=50, n=SC.length;
+  const H=TOP+DH+n*RH+10;
+  LAY.W=W; LAY.R=W-24;
+  cv.style.width=W+'px'; cv.style.height=H+'px';
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  const C={ink:cssv('--ink'),ink2:cssv('--ink2'),ink3:cssv('--ink3'),grid:cssv('--grid'),panel:cssv('--panel'),
+           border:cssv('--border'),paper:cssv('--paper'),bg:cssv('--bg'),a1:cssv('--a1'),a2:cssv('--a2')};
+  const L=LAY.L, R=LAY.R, z0=ST.z, x0=xz(z0);
+  const y0=TOP+26, yb=TOP+DH-36;               // Kurve: Oberkante, Basislinie
+  const rowTop=i=>TOP+DH+i*RH;
+
+  // Zeilenbänder
+  for(let i=0;i<n;i+=2){ctx.globalAlpha=.55;ctx.fillStyle=C.panel;ctx.fillRect(0,rowTop(i),W,RH);ctx.globalAlpha=1;}
+
+  // SD-Hilfslinien
+  ctx.save(); ctx.setLineDash([2,4]); ctx.strokeStyle=C.border; ctx.lineWidth=1;
+  for(let k=-3;k<=3;k++){const x=xz(k);ctx.beginPath();ctx.moveTo(x,TOP+14);ctx.lineTo(x,H-8);ctx.stroke();}
+  ctx.restore();
+
+  // ── Dichte ──
+  const cy=z=>yb-phi(z)/phi(0)*(yb-y0);
+  ctx.beginPath(); ctx.moveTo(xz(-ZMAX),yb);
+  for(let i=0;i<=240;i++){const z=-ZMAX+2*ZMAX*i/240; if(z>z0)break; ctx.lineTo(xz(z),cy(z));}
+  ctx.lineTo(x0,cy(z0)); ctx.lineTo(x0,yb); ctx.closePath();
+  ctx.globalAlpha=.28; ctx.fillStyle=C.a2; ctx.fill(); ctx.globalAlpha=1;
+  ctx.beginPath();
+  for(let i=0;i<=240;i++){const z=-ZMAX+2*ZMAX*i/240;const x=xz(z);i?ctx.lineTo(x,cy(z)):ctx.moveTo(x,cy(z));}
+  ctx.strokeStyle=C.a2; ctx.lineWidth=2; ctx.stroke();
+  ctx.strokeStyle=C.ink2; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(L,yb+.5); ctx.lineTo(R,yb+.5); ctx.stroke();
+  // Flächenanteile je SD-Bereich
+  ctx.font='11px '+MONO; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle=C.ink2;
+  for(let k=-4;k<4;k++){
+    const p=100*(Phi(k+1)-Phi(k));
+    ctx.fillText(fmt(p,1)+' %',(xz(k)+xz(k+1))/2,yb+16);
+  }
+  // Beschriftung links
+  ctx.textAlign='left'; ctx.fillStyle=C.ink; ctx.font='500 12px '+MONO;
+  ctx.fillText('Normal distribution',10,y0+10);
+  ctx.fillStyle=C.ink3; ctx.font='10px '+MONO;
+  ctx.fillText('Standard normal',10,y0+26);
+  ctx.fillText('Area per SD band',10,yb+16);
+
+  // ── Achsen ──
+  SC.forEach((s,i)=>{
+    const ry=rowTop(i);
+    ctx.textAlign='left'; ctx.textBaseline='middle';
+    ctx.fillStyle=C.ink; ctx.font='500 12px '+MONO; ctx.fillText(s.name,10,ry+24);
+    ctx.fillStyle=C.ink3; ctx.font='10px '+MONO;
+    ctx.fillText(s.pr?'non-linear':'M = '+fmt(s.mu,s.mu%1?1:0)+', SD = '+s.sd,10,ry+39);
+
+    if(s.bins) drawBins(s,ry,C);
+    else if(s.pr) drawPR(s,ry,C);
+    else drawLin(s,ry,C);
+  });
+
+  // ── rote Linie + Marker ──
+  ctx.strokeStyle=C.a1; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x0,TOP+4); ctx.lineTo(x0,H-6); ctx.stroke();
+  SC.forEach((s,i)=>{
+    const ry=rowTop(i), ya=s.bins?ry+29:ry+30;
+    ctx.beginPath(); ctx.arc(x0,ya,4.5,0,2*Math.PI);
+    ctx.fillStyle=C.a1; ctx.fill(); ctx.strokeStyle=C.paper; ctx.lineWidth=1.5; ctx.stroke();
+    const v=valStr(s,z0);
+    const lbl=s.pr?'PR = '+v.main+' %':(s.id==='z'?'z = ':s.id==='sw'?'SS = ':s.id==='iq'?'IQ = ':s.id==='t'?'T = ':s.id==='c'?'C = ':s.id==='stan'?'Stanine = ':s.id==='sten'?'Sten = ':'SC = ')+v.main;
+    pill(lbl,x0,ry+10,C,R+14);
+  });
+  pill('z = '+fmt(z0,2)+'  ·  PR = '+prStr(z0)+' %',x0,TOP+10,C,R+14);
+}
+
+function drawLin(s,ry,C){
+  const ya=ry+30;
+  ctx.strokeStyle=C.ink2; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(LAY.L,ya+.5); ctx.lineTo(LAY.R,ya+.5); ctx.stroke();
+  ctx.fillStyle=C.ink2; ctx.font='11px '+MONO; ctx.textAlign='center'; ctx.textBaseline='middle';
+  for(let k=-8;k<=8;k++){
+    const zz=k/2, x=xz(zz), major=(k%2===0)&&Math.abs(zz)<=3;
+    ctx.beginPath(); ctx.moveTo(x+.5,ya); ctx.lineTo(x+.5,ya+(major?6:3)); ctx.stroke();
+    if(major) ctx.fillText(fmt(s.mu+s.sd*zz,0),x,ya+16);
+  }
+}
+function drawBins(s,ry,C){
+  const yT=ry+20, hB=18, z0=ST.z, act=catVal(s,z0);
+  for(let k=s.lo;k<=s.hi;k++){
+    const zl=k===s.lo?-ZMAX:(k-.5-s.mu)/s.sd, zu=k===s.hi?ZMAX:(k+.5-s.mu)/s.sd;
+    const xa=xz(Math.max(zl,-ZMAX)), xb=xz(Math.min(zu,ZMAX)), w=xb-xa;
+    const isAct=k===act;
+    ctx.globalAlpha=isAct?.3:1; ctx.fillStyle=isAct?C.a1:C.bg; ctx.fillRect(xa,yT,w,hB); ctx.globalAlpha=1;
+    ctx.strokeStyle=isAct?C.a1:C.ink3; ctx.lineWidth=1; ctx.strokeRect(xa+.5,yT+.5,w-1,hB-1);
+    if(w>=14){ctx.fillStyle=isAct?C.a1:C.ink; ctx.font=(isAct?'600 ':'')+'12px '+MONO; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(String(k),(xa+xb)/2,yT+hB/2+.5);}
+    if(w>=30){const p=100*(Phi(Math.min(zu,ZMAX))-Phi(Math.max(zl,-ZMAX)));ctx.fillStyle=C.ink3;ctx.font='9px '+MONO;ctx.textAlign='center';ctx.fillText(fmt(p,p<10?1:0)+' %',(xa+xb)/2,yT+hB+10);}
+  }
+}
+function drawPR(s,ry,C){
+  const ya=ry+30;
+  ctx.strokeStyle=C.ink2; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(LAY.L,ya+.5); ctx.lineTo(LAY.R,ya+.5); ctx.stroke();
+  ctx.fillStyle=C.ink2; ctx.font='11px '+MONO; ctx.textAlign='center'; ctx.textBaseline='middle';
+  let last=-1e9;
+  [0.1,1,2,5,10,16,25,50,75,84,90,95,98,99,99.9].forEach(p=>{
+    const x=xz(PhiInv(p/100));
+    ctx.beginPath(); ctx.moveTo(x+.5,ya); ctx.lineTo(x+.5,ya+6); ctx.stroke();
+    const t=fmt(p,p%1?1:0), w=ctx.measureText(t).width;
+    if(x-w/2>last+4){ctx.fillText(t,x,ya+16); last=x+w/2;}
+  });
+}
+
+// Diagramm anklicken / ziehen
+let dragging=false;
+function evZ(e){
+  const r=cv.getBoundingClientRect(), sx=LAY.W/r.width;
+  const x=(e.clientX-r.left)*sx;
+  return {x, z:clamp((x-LAY.L)/(LAY.R-LAY.L)*2*ZMAX-ZMAX,-ZMAX,ZMAX)};
+}
+cv.addEventListener('pointerdown',e=>{
+  const p=evZ(e); if(p.x<LAY.L-8||p.x>LAY.R+8) return;
+  dragging=true; cv.setPointerCapture(e.pointerId); setZ(p.z,true);
+});
+cv.addEventListener('pointermove',e=>{if(dragging) setZ(evZ(e).z,true);});
+cv.addEventListener('pointerup',()=>{dragging=false;});
+cv.addEventListener('pointercancel',()=>{dragging=false;});
+
+// ══════════════════════════════════════════════════════════════════════
+// THEME / HILFE
+// ══════════════════════════════════════════════════════════════════════
+let introOpen=false;
+function toggleIntroDetail(){
+  introOpen=!introOpen;
+  document.getElementById('intro-detail').style.display=introOpen?'block':'none';
+  document.getElementById('intro-toggle-btn').querySelector('.tarr').textContent=introOpen?'▾':'▸';
+}
+function toggleTheme(){
+  const h=document.documentElement;
+  const dark=h.getAttribute('data-theme')==='dark';
+  h.setAttribute('data-theme',dark?'light':'dark'); localStorage.setItem('ml-theme',dark?'light':'dark');
+  document.getElementById('btn-theme').textContent=dark?'🌙 Dark':'☀ Light';
+  requestAnimationFrame(()=>draw());
+}
+function toggleHelp(){document.getElementById('help-overlay').classList.toggle('open');}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){const h=document.getElementById('help-overlay'); if(h.classList.contains('open')) h.classList.remove('open');}
+});
+
+// ══════════════════════════════════════════════════════════════════════
+// START
+// ══════════════════════════════════════════════════════════════════════
+(function(){
+  if(document.documentElement.getAttribute('data-theme')==='light') document.getElementById('btn-theme').textContent='🌙 Dark';
+})();
+render(true);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>draw());
+window.addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(draw,100);});
+</script>
+</body>
+</html>
