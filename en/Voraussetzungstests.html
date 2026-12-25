@@ -456,7 +456,7 @@ canvas.clk{cursor:pointer}
 
   <div class="sec-h"><span class="circ">④</span> The bottom line</div>
   <div class="two-col" style="margin-bottom:.85rem">
-    <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">The most the test can tell you</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>THAT</strong> there is a problem.</div><div class="lcard-body">And even that only with limitations: at small N it misses the problem, at large N it also reports trivialities (tab 1). As a switch, it easily leads to the wrong procedure (tab 2).</div></div>
+    <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">What an assumption test tells you</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>THAT</strong> there is a problem.</div><div class="lcard-body">And even that only with limitations: at small N it misses the problem, at large N it also reports trivialities (tab 1). As a switch, it easily leads to the wrong procedure (tab 2).</div></div>
     <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">What you need to know</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>WHAT</strong> the problem is.</div><div class="lcard-body">No assumption test will tell you that, whichever one you use. Behind the same p-value there can be six different causes that need six different solutions (tab 3).</div></div>
   </div>
   <div class="verdict ok" style="font-size:1rem"><strong>So be clear about how your data come about instead of blindly following an assumption test.</strong> If you only know <em>that</em> something is wrong, you reach for the emergency exit, such as the U test, and often end up answering a different question. If you know <em>what</em> is wrong, you can model it.</div>
@@ -483,14 +483,14 @@ Welch's t      separate variances, adjusted df
 U test         H₀: both distributions are equal
                (responds to rank order, not means)</span>
     <div class="help-sh">Diagnosis (tab 3)</div>
-    <p class="help-p">The band in the scatter plot shows where 95% of individual values lie according to the model (ignoring the uncertainty of the estimated parameters). For the suitable model, the residual and QQ plots show quantile residuals: each value is converted into a z-value via its modelled distribution. If the model is correct, they follow a standard normal distribution, even for count data. The grey band in the QQ plot is a pointwise 95% range.</p>
+    <p class="help-p">The band in the scatter plot is an approximate <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Range in which a single new observation is expected to fall with a given probability.">prediction interval</a>: it shows where 95% of individual values lie according to the model (ignoring the uncertainty of the estimated parameters). For the suitable model, the residual and QQ plots show quantile residuals: each value is converted into a z-value via its modelled distribution. If the model is correct, they follow a standard normal distribution, even for count data. The grey band in the QQ plot is a pointwise 95% range.</p>
     <div class="help-sh">From picture to remedy</div>
   <div class="dtable-wrap"><table class="dtable">
     <thead><tr><th>What you see</th><th>Possible cause</th><th>What helps</th><th>What does not help</th></tr></thead>
     <tbody>
       <tr><td class="nm">A few points far outside</td><td class="l">Entry errors, a different population or genuine extreme values</td><td class="l">Check the values, then a <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-student-t" target="_blank" rel="noopener">Student-t</a> likelihood or robust estimators</td><td class="l">Deleting outliers without justification</td></tr>
       <tr><td class="nm">Whole numbers, funnel, lower limit 0</td><td class="l">Count data</td><td class="l">Poisson, or negative binomial if the spread is larger</td><td class="l">Correcting only the standard errors</td></tr>
-      <tr><td class="nm">Right-skewed, positive, funnel</td><td class="l">Multiplicative process (times, income)</td><td class="l"><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-log-normal" target="_blank" rel="noopener">Log-normal</a> or gamma with a log link</td><td class="l">Removing long times as outliers, falling back on the U test</td></tr>
+      <tr><td class="nm">Right-skewed, positive, funnel</td><td class="l">Multiplicative process (times, income)</td><td class="l"><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-log-normal" target="_blank" rel="noopener">Log-normal</a> or gamma with a log link</td><td class="l">Removing long times as outliers, taking logs of the data, falling back on the U test</td></tr>
       <tr><td class="nm">Two peaks or stripes</td><td class="l">Overlooked group</td><td class="l">Add the predictor</td><td class="l">A different distribution, transformation</td></tr>
       <tr><td class="nm">Arc in the residuals</td><td class="l">Curved relationship</td><td class="l">Quadratic term, spline</td><td class="l">Bootstrap, robust standard errors</td></tr>
       <tr><td class="nm">Funnel, otherwise symmetric</td><td class="l">Unequal spread</td><td class="l">HC3, Welch or a model for the spread</td><td class="l">Student-t as a substitute for modelling the spread</td></tr>
@@ -672,6 +672,8 @@ function ols(X,y){const f=wls(X,y),df=y.length-X[0].length,s2=y.reduce((s,v,i)=>
 const ppois=(k,m)=>{if(k<0)return 0;let t=Math.exp(-m),s=t;for(let i=1;i<=k;i++){t*=m/i;s+=t;}return Math.min(1,s);};
 const qpois=(p,m)=>{let k=0;while(ppois(k,m)<p&&k<500)k++;return k;};
 const rpois=(R,m)=>{let k=0,p=R.u(),L=Math.exp(-m);while(p>L){p*=R.u();k++;}return k;};
+const pgam=(x,a)=>{if(x<=0)return 0;let t=1/a,s=t;for(let i=1;i<1000&&t>s*1e-13;i++){t*=x/(a+i);s+=t;}return Math.min(1,s*Math.exp(a*Math.log(x)-x-lgam(a)));};
+const qgam=(p,a)=>{let lo=0,hi=a+20*Math.sqrt(a)+20;for(let i=0;i<70;i++){const m=(lo+hi)/2;pgam(m,a)<p?lo=m:hi=m;}return(lo+hi)/2;};
 const safeZ=p=>PhiInv(Math.min(1-1e-9,Math.max(1e-9,p)));
 // Seeds chosen so that Shapiro-Wilk of the linear residuals gives p = .004 in all cases (N = 100)
 const CASES=[
@@ -690,11 +692,13 @@ const CASES=[
   gen:(R,x,i)=>40+4*x+6*R.n()*(i<2?.3:1)-(i<2?24+3*R.u():0),
   fit(d){const X=lin(d.x),nu=4;let w=null,f,s2;for(let i=0;i<200;i++){f=wls(X,d.y,w);const r=d.y.map((v,j)=>v-f.fit[j]);if(!w)s2=r.reduce((a,v)=>a+v*v,0)/r.length;
       w=r.map(v=>(nu+1)/(nu+v*v/s2));s2=r.reduce((a,v,j)=>a+w[j]*v*v,0)/r.length;}
-    const s=Math.sqrt(s2),m=x=>f.b[0]+f.b[1]*x,q=qT(.975,nu),V=inv([[d.x.length,d.x.reduce((a,b)=>a+b)],[d.x.reduce((a,b)=>a+b),d.x.reduce((a,b)=>a+b*b,0)]]),se=Math.sqrt(s2*(nu+3)/(nu+1)*V[1][1]);
+    const s=Math.sqrt(s2),m=x=>f.b[0]+f.b[1]*x,q=qT(.975,nu),I=[[0,0,0],[0,0,0],[0,0,0]];
+    d.y.forEach((v,j)=>{const r=v-f.fit[j],x=d.x[j],k=(nu+1)/(nu*s2+r*r)**2,a=k*(nu*s2-r*r),b=2*k*nu*s2*r,H=[[a,a*x,b],[a*x,a*x*x,b*x],[b,b*x,b*r]];H.forEach((z,p)=>z.forEach((u,q)=>I[p][q]+=u));});
+    const se=Math.sqrt(inv(I)[1][1]);
     return{m,lo:x=>m(x)-q*s,hi:x=>m(x)+q*s,mu:d.x.map(m),z:d.y.map((v,i)=>safeZ(cdfT((v-m(d.x[i]))/s,nu))),eff:`${fmt(f.b[1],2)} per hour [${fmt(f.b[1]-1.96*se,2)}; ${fmt(f.b[1]+1.96*se,2)}]`};},
   cause:'Individual outliers',look:'Almost all points lie inconspicuously around the line. Only two drop far below it.',
   sol:'<strong>Check first, then estimate robustly.</strong> Are they entry errors or abandoned tests? If the values are genuine, a Student-t likelihood gives extreme points less weight. Robust regression or bootstrap intervals are further options.',
-  wrong:'A log transformation would change all 100 values to tame two of them. The remaining points do not need a new distribution shape.',mname:'Student-t model (df = 4)',r:'brm(score ~ studytime, family = student())'},
+  wrong:'A log transformation would change all 100 values to tame two of them. The remaining points do not need a new distribution shape.',mname:'Student-t model',r:'glmmTMB(score ~ studytime, family = t_family())'},
  {id:'quad',seed:669,xl:'Tension (0–10)',yl:'Performance',dec:0,
   story:'One hundred people work on a concentration task. Beforehand, their tension is recorded on a scale from 0 to 10.',
   gen:(R,x)=>76-1.35*(x-5.6)**2+6*R.n(),
@@ -712,7 +716,7 @@ const CASES=[
     return{m,lo:x=>m(x)-1.96*s(x),hi:x=>m(x)+1.96*s(x),mu:d.x.map(m),z:d.y.map((v,i)=>(v-m(d.x[i]))/s(d.x[i])),eff:`${fmt(f.b[1],0)} € per year [${fmt(f.b[1]-1.96*se,0)}; ${fmt(f.b[1]+1.96*se,0)}]`};},
   cause:'Unequal spread',look:'A funnel: on the left the points are close to the line, on the right they are widely scattered, similarly above and below.',
   sol:'<strong>The line is right, the spread is not.</strong> If you only care about the slope, heteroscedasticity-robust standard errors (HC3) are enough. If you also care about predictions or the spread itself, the spread belongs in the model.',
-  wrong:'A Student-t likelihood would take the large deviations on the right for outliers. In fact, the overall spread is larger there.',mname:'Model with varying spread',r:'coeftest(lm(salary ~ years), vcov. = vcovHC, type = "HC3")   # slope only\nbrm(bf(salary ~ years, sigma ~ years))                      # model the spread'},
+  wrong:'A Student-t likelihood would take the large deviations on the right for outliers. In fact, the overall spread is larger there.',mname:'Model with varying spread',r:'# slope only\ncoeftest(lm(salary ~ years), vcov. = vcovHC, type = "HC3")\n# model the spread\nglmmTMB(salary ~ years, dispformula = ~ years)'},
  {id:'group',seed:150225,xl:'Training in hours per week',yl:'Maximum strength in kg',dec:0,
   story:'One hundred gym members state their weekly training time. Then their maximum strength is measured. Some have been training for years, others have only just started.',
   gen:(R,x,i)=>45+2.2*x+(i%10<3?17:0)+4.6*R.n(),
@@ -725,12 +729,13 @@ const CASES=[
  {id:'logn',seed:817,xl:'Difficulty (0–10)',yl:'Reaction time in ms',dec:0,
   story:'One hundred people each solve one task of varying difficulty. Their reaction time is measured in milliseconds.',
   gen:(R,x)=>Math.exp(6.2+.09*x+.27*R.n()),
-  fit(d){const f=ols(lin(d.x),d.y.map(Math.log)),e=x=>f.b[0]+f.b[1]*x,q=qT(.975,f.df);
-    return{m:x=>Math.exp(e(x)),lo:x=>Math.exp(e(x)-1.96*f.s),hi:x=>Math.exp(e(x)+1.96*f.s),mu:d.x.map(x=>Math.exp(e(x))),z:d.y.map((v,i)=>(Math.log(v)-f.fit[i])/f.s),
-      eff:`× ${fmt(Math.exp(f.b[1]),2)} per level [${fmt(Math.exp(f.b[1]-q*f.se[1]),2)}; ${fmt(Math.exp(f.b[1]+q*f.se[1]),2)}]`};},
+  fit(d){const X=lin(d.x),n=d.x.length;let g=d.y.map(Math.log),f;for(let i=0;i<50;i++){f=wls(X,g.map((v,j)=>v+(i?d.y[j]/Math.exp(v)-1:0)));g=f.fit;}
+    const mu=g.map(Math.exp),ph=d.y.reduce((s,v,i)=>s+(v/mu[i]-1)**2,0)/(n-2),a=1/ph,m=x=>Math.exp(f.b[0]+f.b[1]*x),q=qT(.975,n-2)*Math.sqrt(ph*f.V[1][1]),ql=qgam(.025,a)*ph,qh=qgam(.975,a)*ph;
+    return{m,lo:x=>m(x)*ql,hi:x=>m(x)*qh,mu,z:d.y.map((v,i)=>safeZ(pgam(v/mu[i]*a,a))),
+      eff:`× ${fmt(Math.exp(f.b[1]),2)} per level [${fmt(Math.exp(f.b[1]-q),2)}; ${fmt(Math.exp(f.b[1]+q),2)}]`};},
   cause:'Skewed, positive values',look:'Many values just below the line, a few far above it. The spread grows to the right, and times cannot be negative.',
-  sol:'<strong>A distribution for positive, skewed values.</strong> Times often arise multiplicatively: harder tasks take longer by a <em>factor</em>. Log-normal or gamma with a log link describe this. For reaction times, the shifted log-normal and the ex-Gaussian distribution are also options.',
-  wrong:'The slow reactions are not outliers but part of the process. Removing them distorts the result.',mname:'Log-normal model',r:'lm(log(rt) ~ difficulty)'}
+  sol:'<strong>A distribution for positive, skewed values.</strong> Times often arise multiplicatively: harder tasks take longer by a <em>factor</em>. A GLM with a gamma distribution and a log link describes exactly that, and the mean stays in milliseconds. For reaction times, the log-normal, shifted log-normal and ex-Gaussian distributions are also options.',
+  wrong:'The slow reactions are not outliers but part of the process. Removing them distorts the result. Taking the logarithm of the times is no good solution either: the model then describes the mean of log(RT) and no longer the mean reaction time.',mname:'Gamma model',r:'glm(rt ~ difficulty, family = Gamma(link = "log"))'}
 ];
 const CAUSES=['outl','count','logn','group','quad','het'];
 function genCase(k,seed){const cs=CASES[k],R=mkRng(seed),x=[],y=[],g=[];
@@ -758,7 +763,7 @@ function render3(){
    <div class="plot-box"><div class="plot-title">Residuals vs. prediction</div><canvas id="cv-r" style="height:260px"></canvas></div>
    <div class="plot-box"><div class="plot-title">QQ plot of the residuals</div><canvas id="cv-q" style="height:260px"></canvas></div>
   </div>
-  <div class="hint" style="border-top:none;margin:-.5rem 0 .6rem">Coloured band: according to the model, 95% of individual values lie here.${good?' Residuals shown as quantile residuals, standard normal if the model fits.':''}</div>
+  <div class="hint" style="border-top:none;margin:-.5rem 0 .6rem">Coloured band: <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Range in which a single new observation is expected to fall with a given probability.">prediction interval</a>; according to the model, 95% of individual values lie here.${good?' Residuals shown as quantile residuals, standard normal if the model fits.':''}</div>
   <div class="sec-h"><span class="circ">③</span> Your diagnosis: what is the cause?</div>
   <div class="quiz">${CAUSES.map(id=>`<button class="opt${c.ans?(id===c.id?' good':id===c.ans?' bad':''):''}" data-id="${id}" ${c.ans?'disabled style="opacity:'+(id===c.id||id===c.ans?1:.4)+'"':''}>${nm(id)}</button>`).join('')}</div>
   ${c.ans?`<div class="verdict ${c.ans===c.id?'ok':'no'}" style="margin-top:.7rem"><strong>${c.ans===c.id?'Correct':'Not quite. The cause'}: ${c.cause}.</strong> ${c.look}</div>
@@ -766,9 +771,10 @@ function render3(){
   <div class="two-col"><div class="lcard"><div class="lcard-h">Solution</div><div class="lcard-body">${c.sol}<span class="rcode">${c.r}</span></div></div>
   <div class="lcard"><div class="lcard-h" style="color:var(--a1)">Does not help here</div><div class="lcard-body">${c.wrong}</div></div></div>
   <div class="dtable-wrap" style="margin-top:.8rem"><table class="dtable"><thead><tr><th></th><th>Standard model</th><th>${c.mname}</th></tr></thead><tbody>
-   <tr><td class="nm">Relationship [95% CI]</td><td>${M.eff}</td><td>${G.eff}</td></tr>
-   <tr><td class="nm">95% of values at x = 1</td><td>${rng(M,1)}</td><td>${rng(G,1)}</td></tr>
-   <tr><td class="nm">95% of values at x = 9</td><td>${rng(M,9)}</td><td>${rng(G,9)}</td></tr></tbody></table></div>
+   <tr><td class="nm">Relationship [95% confidence interval]</td><td>${M.eff}</td><td>${G.eff}</td></tr>
+   <tr><td class="nm">Prediction interval (95%) at x&nbsp;=&nbsp;1</td><td>${rng(M,1)}</td><td>${rng(G,1)}</td></tr>
+   <tr><td class="nm">Prediction interval (95%) at x&nbsp;=&nbsp;9</td><td>${rng(M,9)}</td><td>${rng(G,9)}</td></tr></tbody></table></div>
+  <div class="table-expl"><strong><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-konfidenzintervall" target="_blank" rel="noopener" title="Range from a method that captures the true parameter value in 95% of repeated samples.">Confidence interval</a>:</strong> How precisely is the relationship estimated? <strong><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Range in which a single new observation is expected to fall with a given probability.">Prediction interval</a>:</strong> Where do 95% of individual people with this x value lie, according to the model? This corresponds to the coloured band in the scatter plot. It is an approximation because the uncertainty of the estimated parameters is not included.</div>
   ${K<5?'<button class="big-btn" id="btn-next">Next case →</button>':''}`:''}`;
   b.querySelectorAll('.quiz .opt').forEach(q=>q.onclick=()=>{c.ans=q.dataset.id;c.mode='good';render3();});
   if(c.ans){$('m-n').onclick=()=>{c.mode='naive';render3();};$('m-g').onclick=()=>{c.mode='good';render3();};if($('btn-next'))$('btn-next').onclick=()=>{K++;render3();$('main').scrollTop=0;};}
