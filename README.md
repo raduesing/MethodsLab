@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Static Badge](https://img.shields.io/badge/Status-Academic_Project-blue)]()
 [![Static Badge](https://img.shields.io/badge/Tech-Vanilla_JS-orange)]()
-[![Static Badge](https://img.shields.io/badge/Tools-51_interactive-green)]()
+[![Static Badge](https://img.shields.io/badge/Tools-54_interactive-green)]()
 [![Static Badge](https://img.shields.io/badge/Version-0.7_beta-lightgrey)]()
 
 ### 🌐 [www.methodslab.uni-osnabrueck.de](https://www.methodslab.uni-osnabrueck.de/)
@@ -41,7 +41,7 @@ The lab is organized into six sections that build on one another. Work through t
 | Section | What you will learn | Key Tools |
 | :--- | :--- | :--- |
 | **1 · Regression & Relationships** | How linear relationships are estimated and decomposed — the foundation for everything else | OLS Regression · Logistic Regression · Partial Correlation · Mediation · Moderation · ANOVA · Multilevel Models |
-| **2 · Inference & Planning** | What a p-value actually claims, how big a sample needs to be, what counts as a meaningful effect, and what missing data does | Significance Tests · Effect Sizes · Power & Sample Size · Missing Data |
+| **2 · Inference & Planning** | What a p-value actually claims, how big a sample needs to be, what counts as a meaningful effect, and what missing data does | Significance Tests · Assumption Tests · Effect Sizes · Power & Sample Size · Missing Data |
 | **3 · Statistical Paradoxes** | Why counter-intuitive results are, in fact, plain regression or sampling logic | Regression to the Mean · Attenuation · Berkson · Lord · Simpson · Law of Small Numbers |
 | **4 · Causal Inference** | When association may be read as causation — and the toolkit of modern causal analysis | Causal Foundations · RDD · Difference-in-Differences · Propensity Score Matching |
 | **5 · Test Theory & Measurement** | How psychological constructs are measured and how well | Classical Test Theory · Factor Analysis · Measurement Models · CFA · SEM · MTMM · Reliability (α vs. ω) · IRT · DIF |
@@ -68,6 +68,7 @@ Legend: **✓** finished · **◷** planned
 *How large must a sample be? What is a meaningful effect? And what happens when data are missing?*
 
 * **✓ Significance Tests** — What a p-value actually claims: repeated draws under H₀ make the definition tangible, the "dance of the p-values" shows its instability. Five classic misinterpretations corrected.
+* **✓ Assumption Tests** — Why Shapiro-Wilk and Levene fail twice (missing harmful violations at small N, flagging trivial ones at large N) and never reveal *what* the problem is: preliminary tests as a switch, six datasets with the same p-value but different causes, and three questions about the data-generating process that lead to a suitable likelihood.
 * **✓ Effect Sizes** — Cohen's d, r, η², f, OR/RR: conversions, visualizations, confidence intervals.
 * **✓ Effect Size Calculator** — Exact computation on your own data: CSV upload, d_z/d_rm/d_av, Student's t vs. Welch's t side by side, Hedges/Nakagawa/Bonett corrections, confidence intervals via Bonett, Rosenthal, and the noncentral t-distribution.
 * **✓ Power & Sample Size** — Four-curve family, H₀/H₁ distributions, n×d heatmap, sensitivity curve, MDES, SESOI. α, β, d, n fully interactive.
