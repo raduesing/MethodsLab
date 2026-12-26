@@ -11,7 +11,7 @@
 
 ### 🌐 [www.methodslab.uni-osnabrueck.de](https://www.methodslab.uni-osnabrueck.de/)
 
-**A suite of 51 interactive tools that build statistical intuition from the ground up — from OLS and logistic regression, ANOVA and multilevel models, through the counter-intuitive paradoxes that trip up even seasoned researchers, into modern causal inference, psychometrics (classical test theory, factor analysis, CFA/SEM, reliability, IRT), and clinical diagnostics. Everything runs entirely in the browser. No code, no server, no data ever leaves your machine.**
+**A suite of 55 interactive tools that build statistical intuition from the ground up — from OLS and logistic regression, ANOVA and multilevel models, through the counter-intuitive paradoxes that trip up even seasoned researchers, into modern causal inference, psychometrics (classical test theory, factor analysis, CFA/SEM, reliability, IRT), and clinical diagnostics. Everything runs entirely in the browser. No code, no server, no data ever leaves your machine.**
 
 [ [Learning Path](#-the-learning-path) ] • [ [Ecosystem](#-the-ecosystem) ] • [ [Philosophy](#-scientific-philosophy) ] • [ [Usage](#-getting-started) ] • [ [Sister Project](#-sister-project--bayes-thinking-lab) ]
 
@@ -42,7 +42,7 @@ The lab is organized into six sections that build on one another. Work through t
 | :--- | :--- | :--- |
 | **1 · Regression & Relationships** | How linear relationships are estimated and decomposed — the foundation for everything else | OLS Regression · Logistic Regression · Partial Correlation · Mediation · Moderation · ANOVA · Multilevel Models |
 | **2 · Inference & Planning** | What a p-value actually claims, how big a sample needs to be, what counts as a meaningful effect, and what missing data does | Significance Tests · Assumption Tests · Effect Sizes · Power & Sample Size · Missing Data |
-| **3 · Statistical Paradoxes** | Why counter-intuitive results are, in fact, plain regression or sampling logic | Regression to the Mean · Attenuation · Berkson · Lord · Simpson · Law of Small Numbers |
+| **3 · Statistical Paradoxes** | Why counter-intuitive results are, in fact, plain regression or sampling logic | Regression to the Mean · Attenuation · Berkson · Lord · Simpson · U Test Paradox · Law of Small Numbers |
 | **4 · Causal Inference** | When association may be read as causation — and the toolkit of modern causal analysis | Causal Foundations · RDD · Difference-in-Differences · Propensity Score Matching |
 | **5 · Test Theory & Measurement** | How psychological constructs are measured and how well | Classical Test Theory · Factor Analysis · Measurement Models · CFA · SEM · MTMM · Reliability (α vs. ω) · IRT · DIF |
 | **6 · Diagnostics & Test Quality** | How accurately an instrument detects what it should — at the level of the individual | Sensitivity/Specificity · Diagnostic Validity · Taylor-Russell · ICC · Norm Scores · Diagnostic Intervals · Norm-Score Distortion · Jacobson-Truax · Single Case Designs |
@@ -75,7 +75,7 @@ Legend: **✓** finished · **◷** planned
 * **✓ Missing Data** — MCAR, MAR, MNAR: understand the mechanisms, compare four imputation strategies, traffic-light grid for bias and efficiency.
 
 ### 3 · Statistical Paradoxes
-*Counter-intuitive effects that trap even experienced researchers. All of them rest on regression logic — which is why this section comes after the foundations.*
+*Counter-intuitive effects that trap even experienced researchers. Almost all of them rest on regression logic — which is why this section comes after the foundations.*
 
 * **✓ Regression to the Mean** — Blood-pressure example, r-slider, bidirectional selection. Why "bad" extreme values look better the second time.
 * **✓ Measurement-Error Attenuation** — Intelligence & school achievement: disattenuation, learning cards on N-instability and reliability choice.
@@ -85,6 +85,7 @@ Legend: **✓** finished · **◷** planned
 * **✓ Simpson's Paradox** — An aggregate (pooled) trend reverses on disaggregation: within- vs. pooled regression, confounding slider, reversal & amplification scenarios. Cross-link to the multilevel tool.
 * **✓ Range Restriction** — How selection on the predictor X attenuates the correlation (variance restriction). Scatter full vs. restricted, dispersion bars, the Thorndike r(u) relationship, Case-II correction. The slope stays, r shrinks. Cross-linked with Berkson and Taylor-Russell.
 * **✓ Lindley's Paradox** — p < .05 yet the Bayes factor supports H₀: the frequentist–Bayes conflict. Lindley mode, z-distribution H₀ vs. H₁, divergence over n. Synergy with the Bayes Thinking Lab.
+* **✓ The U Test Paradox** — The U test recommends the cheaper programme, yet the budget is exceeded: it counts *how often* one group wins, not *by how much*. When the mean is needed and when the median, a data set in which the t-test and U test are both significant in opposite directions, three therapies that beat each other in a circle, and models that keep the original question. Cross-linked with Assumption Tests.
 * **✓ Will Rogers Phenomenon** — When the Okies left Oklahoma for California, the average IQ of both states rose. Reclassification raises the mean of both groups at once, while the overall mean stays put — animated. Also: stage migration.
 * **✓ Data Dredging & the Streetlight Paradox** — Search a large dataset for significance and you will find spurious hits by chance. Multiple comparisons, P(≥1)=1−(1−α)ᵐ, Bonferroni, HARKing headlines, plus stepwise regression (Freedman) — spuriously significant predictors, R² inflation.
 * **✓ Inspection Paradox** — You land by chance in above-average-length intervals (buses, clinical cohorts, survival data). Length-biased sampling: the experienced gap = E[L²]/E[L] ≥ E[L].

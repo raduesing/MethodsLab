@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<script>(function(){var t=localStorage.getItem('ml-theme');if(t)document.documentElement.setAttribute('data-theme',t);})()</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Das U-Test-Paradoxon — MethodsLab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,400&display=swap');
+:root{
+  --bg:#f0ead8;--paper:#f8f3e8;--ink:#18130e;--ink2:#5a4f42;--ink3:#8a7f72;
+  --a1:#c94a2a;--a2:#2a6e8a;--a3:#5a8a2a;--a4:#7a3a8a;--a5:#b85c00;--a6:#0e7c7b;
+  --grid:#ddd5c5;--panel:#e8e0ce;--border:#c8bfaa;--accent:var(--a2);--topbar-h:54px;
+}
+[data-theme="dark"]{
+  --bg:#0c0f14;--paper:#111520;--ink:#ece6d8;--ink2:#8a8070;--ink3:#857c68;
+  --a1:#e8614a;--a2:#4ab0d8;--a3:#80cb52;--a4:#c87ad8;--a5:#e07830;--a6:#2bc7c4;
+  --grid:#1e242e;--panel:#171d28;--border:#2a3040;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:18px}
+body{background:var(--bg);color:var(--ink);font-family:'Fraunces',Georgia,serif;font-size:1rem;min-height:100vh}
+.gk{font-family:'Fraunces',Georgia,serif;text-transform:none!important}
+#topbar{position:sticky;top:0;z-index:300;background:var(--paper);border-bottom:1px solid var(--grid);
+  padding:.6rem 1.2rem;display:flex;align-items:center;gap:.8rem}
+#topbar h1{font-size:1.05rem;font-weight:300;letter-spacing:-.01em;flex:1}
+#topbar h1 em{color:var(--accent);font-style:italic}
+.tbtn{font-family:'DM Mono',monospace;font-size:.72rem;padding:.28rem .7rem;border:1.5px solid var(--border);
+  background:transparent;cursor:pointer;color:var(--ink2);transition:all .15s;letter-spacing:.04em;text-transform:none}
+.tbtn:hover{background:var(--ink);color:var(--bg)}
+.tbtn-red{border-color:var(--a1)!important;color:var(--a1)!important}
+.tbtn-red:hover{background:var(--a1)!important;color:var(--bg)!important}
+#app{display:grid;grid-template-columns:310px minmax(0,1fr);height:calc(100vh - var(--topbar-h));overflow:hidden}
+#sidebar{overflow-y:scroll;height:100%;background:var(--paper);border-right:1px solid var(--grid);padding:1rem .9rem}
+#sidebar::-webkit-scrollbar{width:5px}
+#sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+#main{overflow-y:scroll;height:100%;padding:1.2rem 1.5rem 3rem;min-width:0}
+.scard{background:var(--panel);border:1px solid var(--grid);padding:.75rem .85rem;margin-bottom:.7rem}
+.scard-title{font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.6rem;padding-bottom:.3rem;border-bottom:1px solid var(--grid)}
+.fld-lbl{font-family:'DM Mono',monospace;font-size:.74rem;color:var(--ink2);display:block;margin-bottom:.22rem}
+.fld{width:100%;font-family:'DM Mono',monospace;font-size:.88rem;padding:.38rem .5rem;border:1.5px solid var(--border);
+  background:var(--bg);color:var(--ink);border-radius:0;outline:none;margin-bottom:.55rem}
+.fld:focus{border-color:var(--accent)}
+select.fld{cursor:pointer;font-size:.72rem;padding:.4rem .3rem}
+input.fld.big{font-size:1.15rem;font-weight:500;color:var(--a1)}
+.fld-note{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--a5);min-height:1em;margin:-.3rem 0 .45rem;line-height:1.4}
+.quick-row{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem;margin-bottom:.6rem}
+.mode-btn{font-family:'DM Mono',monospace;font-size:.72rem;padding:.3rem .2rem;border:1.5px solid var(--border);
+  background:transparent;cursor:pointer;color:var(--ink2);transition:all .15s;text-align:center}
+.mode-btn:hover{border-color:var(--accent);color:var(--accent)}
+.slider-lbl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.2rem}
+.slider-name{font-family:'DM Mono',monospace;font-size:.76rem;color:var(--ink)}
+.slider-val{font-family:'DM Mono',monospace;font-size:.82rem;color:var(--accent);font-weight:500}
+input[type=range]{width:100%;appearance:none;height:3px;background:var(--grid);border-radius:2px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;background:var(--a1);border-radius:50%;cursor:pointer}
+.res-row{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;width:100%;text-align:left;
+  padding:.3rem .45rem;border:0;border-bottom:1px dashed var(--grid);background:transparent;cursor:pointer;
+  font-family:'DM Mono',monospace;font-size:.78rem;color:var(--ink2)}
+.res-row:last-child{border-bottom:none}
+.res-row:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.res-row.act{background:color-mix(in srgb,var(--a1) 14%,transparent);color:var(--ink);box-shadow:inset 3px 0 0 var(--a1)}
+.res-name{flex:1}
+.res-val{font-weight:500;color:var(--ink);text-align:right}
+.res-sub{display:block;font-weight:400;font-size:.66rem;color:var(--ink3)}
+.res-row.act .res-val{color:var(--a1)}
+.sec-h{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink3);margin:1.4rem 0 .6rem;padding-bottom:.3rem;border-bottom:1px solid var(--grid)}
+.circ{font-size:2em;font-weight:600;vertical-align:-.15em;line-height:1;display:inline-block}
+.story-box{background:var(--panel);border:1px solid var(--grid);border-left:3px solid var(--a2);
+  padding:.8rem .95rem;margin-bottom:.85rem;line-height:1.6;font-size:.95rem}
+.story-lbl{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--a2);margin-bottom:.45rem}
+.xlink{display:inline-block;margin-top:.5rem;margin-right:.4rem;font-family:'DM Mono',monospace;font-size:.73rem;
+  padding:.3rem .7rem;border:1.5px solid var(--a4);color:var(--a4);text-decoration:none;transition:all .15s}
+.xlink:hover{background:var(--a4);color:var(--bg)}
+.glo-link{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
+.glo-link:hover{color:var(--a2)}
+.plot-box{background:var(--panel);border:1px solid var(--grid);padding:.7rem .85rem;margin-bottom:.85rem}
+.plot-title{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:.45rem;padding-bottom:.28rem;border-bottom:1px solid var(--grid)}
+#plot-wrap{overflow-x:auto;overflow-y:hidden}
+canvas{display:block;cursor:col-resize;touch-action:pan-y}
+.hint{font-family:'DM Mono',monospace;font-size:.77rem;color:var(--ink3);line-height:1.7;
+  border-top:1px solid var(--grid);padding-top:.35rem;margin-top:.4rem}
+.dtable-wrap{overflow-x:auto;margin-bottom:.85rem}
+.dtable{width:100%;border-collapse:collapse;font-family:'DM Mono',monospace;font-size:.8rem}
+.dtable th{background:var(--panel);border:1px solid var(--grid);padding:.35rem .6rem;
+  color:var(--ink3);font-weight:400;letter-spacing:.05em;text-transform:uppercase;font-size:.7rem;text-align:center}
+.dtable td{border:1px solid var(--grid);padding:.32rem .6rem;text-align:center;color:var(--ink2)}
+.dtable td.l{text-align:left}
+.dtable td.nm{text-align:left;color:var(--ink);font-weight:500;white-space:nowrap}
+.dtable tr:nth-child(even) td{background:color-mix(in srgb,var(--panel) 50%,var(--bg))}
+.dtable tr.zrow-act td{background:color-mix(in srgb,var(--a1) 14%,var(--bg))!important;color:var(--ink)}
+.table-expl{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--ink3);
+  line-height:1.8;margin-bottom:.85rem;border-left:3px solid var(--border);padding:.45rem .75rem;background:var(--panel)}
+.lcard-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.4rem}
+.lcard{background:var(--paper);border:1.5px solid var(--border);padding:.9rem 1rem}
+.lcard-h{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--a2);letter-spacing:.07em;
+  text-transform:uppercase;margin-bottom:.4rem;font-weight:500}
+.lcard-body{font-size:.82rem;line-height:1.75;color:var(--ink2)}
+.lcard-body strong{color:var(--ink)}
+.lcard-body code{font-family:'DM Mono',monospace;font-size:.76rem;color:var(--a2)}
+.help-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;overflow-y:auto}
+.help-overlay.open{display:block}
+.help-box{background:var(--paper);border:1px solid var(--border);margin:2rem auto;
+  max-width:640px;width:93%;padding:1.4rem 1.6rem 1.8rem;box-shadow:0 12px 48px rgba(0,0,0,.4)}
+.help-box-h{font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--a1);margin-bottom:.7rem;padding-bottom:.5rem;border-bottom:1px solid var(--grid)}
+.help-close{float:right;font-family:'DM Mono',monospace;font-size:.78rem;padding:.2rem .6rem;
+  border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--ink2);margin-top:-.2rem}
+.help-close:hover{background:var(--ink);color:var(--bg)}
+.help-sh{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin:1rem 0 .35rem;padding-bottom:.25rem;border-bottom:1px solid var(--grid)}
+.help-sh:first-of-type{margin-top:.1rem}
+.help-p{font-family:'DM Mono',monospace;font-size:.79rem;color:var(--ink2);line-height:1.82;margin-bottom:.5rem}
+.help-formula{display:block;background:var(--bg);border:1px solid var(--grid);padding:.3rem .7rem;
+  font-family:'DM Mono',monospace;font-size:.77rem;color:var(--a2);margin:.35rem 0 .55rem;white-space:pre-wrap}
+.intro-strip{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.5rem 1.2rem;background:var(--panel);border-bottom:1px solid var(--border);
+  font-family:'DM Mono',monospace;font-size:.75rem;color:var(--ink2)}
+.intro-strip .ibtn{font-family:'DM Mono',monospace;font-size:.75rem;padding:.22rem .6rem;
+  border:1.5px solid var(--accent);color:var(--accent);background:transparent;cursor:pointer;
+  transition:all .15s;letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.intro-strip .ibtn:hover{background:var(--accent);color:var(--paper)}
+.intro-box{background:var(--paper);border-bottom:1px solid var(--accent);
+  padding:.85rem 1.2rem;font-family:'DM Mono',monospace;font-size:.75rem;
+  color:var(--ink2);line-height:1.8}
+.intro-box .ib-head{font-size:.82rem;font-weight:500;color:var(--ink);margin-bottom:.4rem;
+  border-bottom:1px solid var(--grid);padding-bottom:.3rem;font-family:'Fraunces',Georgia,serif}
+.intro-box .ib-head.ib-head2{margin-top:.75rem}
+#intro-toggle-btn .tarr{display:inline-block;width:1em;text-align:center}
+/* ── Tool-spezifisch ── */
+body{height:100vh;display:flex;flex-direction:column}
+#topbar,.intro-strip,#tab-bar-wrap{flex-shrink:0}
+#intro-detail{flex-shrink:0;max-height:52vh;overflow-y:auto}
+#app{flex:1;min-height:0;height:auto;grid-template-columns:300px minmax(0,1fr)}
+#tab-bar-wrap{background:var(--paper);border-bottom:1px solid var(--border);padding:.5rem 1.2rem}
+#tab-bar{display:flex;gap:.5rem;overflow-x:auto}
+.mod-tab{background:var(--panel);border:1.5px solid var(--border);font-family:'DM Mono',monospace;color:var(--ink3);
+  padding:.35rem .7rem;cursor:pointer;white-space:nowrap;text-align:left;transition:all .15s;display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+.mod-tab:hover{border-color:var(--a2)}
+.tab-num{font-size:1.5rem;line-height:1;color:var(--ink3)}
+.tab-title{display:block;font-family:'Fraunces',Georgia,serif;font-size:.86rem;font-weight:600;color:var(--ink2);line-height:1.2}
+.tab-sub{display:block;font-size:.62rem;color:var(--ink3);line-height:1.25}
+.mod-tab.active{border-color:var(--a2);background:color-mix(in srgb,var(--a2) 14%,var(--panel))}
+.mod-tab.active .tab-num,.mod-tab.active .tab-title{color:var(--a2)}
+.mod-panel,.side-panel{display:none}
+.mod-panel.active,.side-panel.active{display:block}
+canvas{cursor:default;touch-action:auto;width:100%}
+canvas.clk{cursor:pointer}
+.btn-col{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.3rem}
+.opt{font-family:'DM Mono',monospace;font-size:.76rem;padding:.36rem .55rem;border:1.5px solid var(--border);background:transparent;
+  cursor:pointer;color:var(--ink2);text-align:left;transition:all .15s;line-height:1.35}
+.opt:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.opt.act{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink)}
+.opt:disabled{opacity:.38;cursor:not-allowed}
+.opt.good{border-color:var(--a3);color:var(--a3)}
+.opt.bad{border-color:var(--a1);color:var(--a1)}
+.sb-note{font-size:.8rem;line-height:1.6;color:var(--ink2)}
+.sb-note strong{color:var(--ink)}
+.srow{margin-bottom:.7rem}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem}
+.three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.leg{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-family:'DM Mono',monospace;font-size:.74rem;color:var(--ink2);margin:.1rem 0 .4rem}
+.leg i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:.35rem}
+.lead{font-size:.95rem;line-height:1.65;color:var(--ink2);margin-bottom:.75rem;max-width:62rem}
+.lead strong{color:var(--ink)}
+.lcard-grid .lcard:last-child:nth-child(odd){grid-column:1/-1}
+#other td.ok{color:var(--a3);font-weight:500}
+#other td.no{color:var(--a1);font-weight:500}
+.verdict{background:var(--panel);border:1px solid var(--grid);border-left:3px solid var(--a5);padding:.75rem .95rem;margin-bottom:.85rem;font-size:.92rem;line-height:1.6}
+.verdict.ok{border-left-color:var(--a3)}
+.verdict.no{border-left-color:var(--a1)}
+.statline{font-family:'DM Mono',monospace;font-size:.82rem;color:var(--ink2);line-height:1.7}
+.statline b{color:var(--ink);font-weight:500}
+.case-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem;margin-bottom:.85rem}
+.case{background:var(--panel);border:1.5px solid var(--border);padding:.55rem .6rem;cursor:pointer;text-align:left;font-family:'DM Mono',monospace;
+  font-size:.76rem;line-height:1.55;color:var(--ink2);transition:all .15s;display:flex;flex-direction:column;justify-content:flex-start}
+.case:hover{border-color:var(--a2)}
+.case.act{border-color:var(--a2);background:color-mix(in srgb,var(--a2) 14%,var(--panel))}
+.case .cn{display:block;font-family:'Fraunces',Georgia,serif;font-size:1rem;color:var(--ink)}
+.case .cs{display:block;font-size:.68rem;color:var(--ink3);min-height:2.1em;line-height:1.4;margin-top:.15rem}
+.case .cs.done{color:var(--a3)}
+.big-btn{font-family:'DM Mono',monospace;font-size:.84rem;padding:.5rem 1rem;border:1.5px solid var(--a2);color:var(--a2);background:transparent;cursor:pointer;transition:all .15s;margin-top:.55rem}
+.big-btn:hover,.big-btn.act{background:var(--a2);color:var(--paper)}
+.seg{display:flex;gap:.4rem;margin:.2rem 0 .7rem;flex-wrap:wrap}
+.seg .opt{font-size:.8rem}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:.5rem 0 .2rem}
+.rcode{display:block;background:var(--bg);border:1px solid var(--grid);padding:.35rem .7rem;font-family:'DM Mono',monospace;font-size:.78rem;color:var(--a2);margin:.35rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.dtable td{font-size:.78rem;line-height:1.5}
+.dtable td.nm{white-space:normal}
+.dtable td.r{color:var(--a2);min-width:11rem}
+.quote{font-style:italic;font-size:.98rem;line-height:1.6;border-left:3px solid var(--a4);padding:.3rem .9rem;margin:.2rem 0 1rem;color:var(--ink2)}
+.quote span{display:block;font-style:normal;font-family:'DM Mono',monospace;font-size:.72rem;color:var(--ink3)}
+@media (max-width:1150px){.case-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.three-col{grid-template-columns:1fr}}
+@media (max-width:900px){
+  body{height:auto;display:block}
+  #app{grid-template-columns:minmax(0,1fr);overflow:visible}
+  #sidebar,#main{height:auto;overflow:visible}
+  #sidebar{border-right:none;border-bottom:1px solid var(--grid)}
+  #intro-detail{max-height:none}
+  .lcard-grid,.two-col,.quiz{grid-template-columns:minmax(0,1fr)}
+  #topbar{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <h1>Das U-Test-Paradoxon — <em>die Antwort auf eine andere Frage</em></h1>
+  <span style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--ink3);white-space:nowrap">Dr. R. Düsing · Universität Osnabrück</span>
+  <button class="tbtn tbtn-red" onclick="toggleHelp()">? Hilfe</button>
+  <button class="tbtn" id="btn-theme" onclick="toggleTheme()">☀ Light</button>
+</div>
+
+<div class="intro-strip">
+  <div>Der U-Test gilt als t-Test ohne Voraussetzungen. Er ist aber ein Test für eine andere Frage.</div>
+  <button class="ibtn" id="intro-toggle-btn" onclick="toggleIntroDetail()">Konzept erklären <span class="tarr">▸</span></button>
+</div>
+<div id="intro-detail" style="display:none">
+  <div class="intro-box">
+    <div class="ib-head">Worum geht es hier?</div>
+    „Die Daten sind nicht normalverteilt, also nehmen wir den U-Test.“ Dieser Schritt wirkt wie ein Wechsel des Werkzeugs. Tatsächlich wechselt die <strong>Forschungsfrage</strong>: Der t-Test vergleicht Mittelwerte, der U-Test zählt, wie oft ein Wert aus der einen Gruppe über einem aus der anderen liegt. Beides kann zu entgegengesetzten Schlüssen führen.
+    <div class="ib-head ib-head2">So gehst du vor</div>
+    <strong><span class="circ">①</span> Welche Frage?</strong> — was der U-Test zählt und wann das zu Mittelwert und Median passt.<br>
+    <strong><span class="circ">②</span> Verkehrte Vorzeichen</strong> — wann du den Mittelwert brauchst, wann den Median, und warum der U-Test in die Irre führen kann.<br>
+    <strong><span class="circ">③</span> Schere, Stein, Papier</strong> — A schlägt B, B schlägt C, C schlägt A.<br>
+    <strong><span class="circ">④</span> Was stattdessen?</strong> — die Frage behalten und das Modell anpassen.
+    <div class="ib-head ib-head2">Worauf achten?</div>
+    Der U-Test rechnet nicht falsch. Er wird falsch eingesetzt, wenn eigentlich Mittelwerte gefragt sind.
+  </div>
+</div>
+
+<div id="tab-bar-wrap"><div id="tab-bar">
+  <button class="mod-tab active" data-tab="1"><span class="tab-num">①</span><span><span class="tab-title">Welche Frage?</span><span class="tab-sub">Was der U-Test zählt</span></span></button>
+  <button class="mod-tab" data-tab="2"><span class="tab-num">②</span><span><span class="tab-title">Verkehrte Vorzeichen</span><span class="tab-sub">Summe oder typische Person?</span></span></button>
+  <button class="mod-tab" data-tab="3"><span class="tab-num">③</span><span><span class="tab-title">Schere, Stein, Papier</span><span class="tab-sub">Drei Therapien ohne Sieger</span></span></button>
+  <button class="mod-tab" data-tab="4"><span class="tab-num">④</span><span><span class="tab-title">Was stattdessen?</span><span class="tab-sub">Frage behalten, Modell anpassen</span></span></button>
+</div></div>
+
+<div id="app">
+<div id="sidebar">
+  <div class="side-panel active" id="side1">
+    <div class="scard">
+      <div class="scard-title">Wie unterscheiden sich A und B?</div>
+      <div class="btn-col" id="sc-btns"></div>
+    </div>
+    <div class="scard">
+      <div class="scard-title">Der Gedankengang</div>
+      <div class="sb-note"><strong>1.</strong> Der U-Test zählt gewonnene Paarvergleiche.<br><strong>2.</strong> Nur bei reiner Verschiebung passt das zu Mittelwert und Median.</div>
+    </div>
+  </div>
+  <div class="side-panel" id="side2">
+    <div class="scard">
+      <div class="scard-title"><span class="circ" style="font-size:1.5em">②</span> Programm B</div>
+      <div class="slider-lbl"><span class="slider-name">Teuerste 5 % ab</span><span class="slider-val" id="s-val"></span></div>
+      <input type="range" id="sl-s" min="0" max="9" step="1" value="0" aria-label="Kosten der teuersten Fälle in Programm B">
+      <div class="sb-note" style="margin-top:.6rem">Nach rechts werden die teuren Einzelfälle teurer. Der Median von B bleibt dabei gleich.</div>
+    </div>
+    <div class="scard">
+      <div class="scard-title">Der Gedankengang</div>
+      <div class="sb-note"><strong>1.</strong> Das Mittel beantwortet die Frage nach der Summe, der Median die nach der typischen Person.<br><strong>2.</strong> Der U-Test beantwortet keine von beiden.<br><strong>3.</strong> Im Extremfall widersprechen sich die Tests.</div>
+    </div>
+  </div>
+  <div class="side-panel" id="side3">
+    <div class="scard">
+      <div class="scard-title">Wer gegen wen?</div>
+      <div class="btn-col" id="pair-btns"></div>
+    </div>
+    <div class="scard">
+      <div class="scard-title">Der Gedankengang</div>
+      <div class="sb-note"><strong>1.</strong> Jeder Paarvergleich hat einen klaren Sieger.<br><strong>2.</strong> Zusammen ergeben sie einen Kreis.<br><strong>3.</strong> Mittelwerte lassen sich dagegen immer ordnen.</div>
+    </div>
+  </div>
+  <div class="side-panel" id="side4">
+    <div class="scard">
+      <div class="scard-title">Der Gedankengang</div>
+      <div class="sb-note"><strong>1.</strong> Zuerst die Frage festlegen.<br><strong>2.</strong> Dann das Modell wählen, das zu den Daten passt.<br><strong>3.</strong> Die Frage nicht wechseln, nur weil die Daten schief sind.</div>
+    </div>
+  </div>
+</div>
+
+<div id="main">
+
+<!-- ═══ 1 ═══ -->
+<div class="mod-panel active" id="mod1">
+  <div class="story-box">
+    <div class="story-lbl">📋 Der übliche Ausweg</div>
+    Zwei Gruppen schreiben einen Test, und du willst wissen, um wie viele Punkte sie sich <strong>im Mittel</strong> unterscheiden. Die Punkte sind schief verteilt, also rät das Lehrbuch zum <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-mann-whitney" target="_blank" rel="noopener">U-Test</a>. Beantwortet er deine Frage?
+  </div>
+
+  <div class="sec-h"><span class="circ">①</span> Was der U-Test zählt</div>
+  <p class="lead">Der U-Test vergleicht jede Person aus A mit jeder Person aus B und zählt, wie oft B gewinnt. Ein kleines Beispiel mit je vier Personen. In den Zellen steht, wer das Paar gewinnt:</p>
+  <div class="two-col">
+    <div class="dtable-wrap"><table class="dtable" id="duel"></table></div>
+    <div class="verdict" style="align-self:start"><strong>B gewinnt 12 von 16 Vergleichen, also 75 %.</strong> Dieser Anteil, geschrieben P(B &gt; A), ist die Größe, auf die der U-Test reagiert. Bei 50 % steht es unentschieden.<br>Ob B mit einem oder mit zehn Punkten Vorsprung gewinnt, zählt nicht. Ein Mittelwert oder Median kommt nirgends vor.</div>
+  </div>
+
+  <div class="sec-h"><span class="circ">②</span> Dieselben Daten, drei Fragen</div>
+  <p class="lead">Wähle in der Leiste, wie sich die Gruppen unterscheiden. <strong>Achte darauf, ob die drei Antworten in der Tabelle zusammenpassen.</strong></p>
+  <div class="plot-box">
+    <div class="leg"><span><i style="background:var(--a2)"></i>Gruppe A</span><span><i style="background:var(--a5)"></i>Gruppe B</span><span>● Mittelwert</span><span>▏Median</span></div>
+    <canvas id="cv-sc" style="height:300px"></canvas>
+  </div>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Frage</th><th>Antwort</th><th>Test</th><th>Signifikant bei 100 pro Gruppe</th></tr></thead>
+    <tbody id="sc-table"></tbody></table></div>
+  <div class="verdict" id="verdict1"></div>
+
+  <div class="sec-h">Konzepte</div>
+  <div class="lcard-grid">
+    <div class="lcard"><div class="lcard-h">Testet er nicht Mediane?</div><div class="lcard-body">Nur wenn beide Verteilungen dieselbe Form haben und lediglich verschoben sind. Dann verschiebt sich aber auch der Mittelwert <strong>um denselben Betrag</strong>, und der t-Test prüft denselben Unterschied. Viele Programme schreiben trotzdem Mediane neben den p-Wert des U-Tests.</div></div>
+    <div class="lcard"><div class="lcard-h">Hat er wenigstens keine Voraussetzungen?</div><div class="lcard-body">Doch. Liegen beide Gruppen genau gleich, streut aber die kleinere stärker, wird der U-Test in <strong>13 %</strong> statt 5 % der Studien signifikant. Welch bleibt bei 5 %. Seine Stärke zeigt der U-Test bei reiner Verschiebung: Dort findet er den Unterschied öfter als Welch (98 statt 81 %). <a class="xlink" href="Voraussetzungstests.html" target="_blank" style="margin-top:.4rem;padding:.15rem .5rem">→ Voraussetzungstests</a></div></div>
+  </div>
+</div>
+
+<!-- ═══ 2 ═══ -->
+<div class="mod-panel" id="mod2">
+  <div class="story-box">
+    <div class="story-lbl">📋 Eine Behandlung, zwei Fragen</div>
+    Eine Behandlung kostet meist wenig, bei Komplikationen aber sehr viel. Zwei Personen interessieren sich für die Kosten. Die <strong>Klinikleitung</strong> fragt: „Wie viel Geld brauchen wir insgesamt?“ Eine <strong>Person, die selbst zahlt</strong>, fragt: „Womit muss ich ungefähr rechnen?“ Beide brauchen einen anderen Kennwert.
+  </div>
+
+  <div class="sec-h"><span class="circ">①</span> Mittelwert oder Median?</div>
+  <p class="lead">Ein kleines Beispiel: Die Behandlung von fünf Personen kostet 8, 10, 12, 15 und 105 Tausend Euro (T€).</p>
+  <div class="two-col">
+    <div class="plot-box"><div class="plot-title">Klinikleitung: Reicht das Geld?</div><canvas id="cv-mean" style="height:250px"></canvas></div>
+    <div class="plot-box"><div class="plot-title">Einzelne Person: Was ist typisch?</div><canvas id="cv-med" style="height:250px"></canvas></div>
+  </div>
+  <div class="two-col" style="margin-bottom:.85rem">
+    <div class="lcard"><div class="lcard-h">Für die Summe: das arithmetische Mittel</div><div class="lcard-body"><strong>Mittelwert × Anzahl = Gesamtkosten.</strong> Das leistet nur das arithmetische Mittel. Die teure Person <em>muss</em> mitzählen, denn auch ihre Rechnung muss bezahlt werden.</div></div>
+    <div class="lcard"><div class="lcard-h">Für die typische Person: der Median</div><div class="lcard-body"><strong>Die Hälfte zahlt höchstens so viel, die Hälfte mindestens so viel.</strong> Wie teuer der teuerste Fall ist, spielt keine Rolle. Vor ihm warnt der Median deshalb auch nicht.</div></div>
+  </div>
+
+  <div class="sec-h"><span class="circ">②</span> Zwei Programme im Vergleich</div>
+  <p class="lead">Zu Beginn ist Programm B in jeder Hinsicht günstiger als A. Was passiert, wenn bei B einzelne Fälle sehr teuer werden? <strong>Schiebe den Regler in der Leiste nach rechts und beobachte, was sich in den drei Karten ändert.</strong></p>
+  <div class="plot-box">
+    <div class="leg"><span><i style="background:var(--a2)"></i>Programm A</span><span><i style="background:var(--a5)"></i>Programm B</span><span>● Mittelwert</span><span>▏Median</span></div>
+    <canvas id="cv-cost" style="height:260px"></canvas>
+  </div>
+  <div class="three-col" id="cost-cards" style="margin-bottom:.85rem"></div>
+  <div class="verdict" id="verdict2"></div>
+
+  <div class="sec-h"><span class="circ">③</span> Der Extremfall in einem Datensatz</div>
+  <p class="lead">Dieses Beispiel ist <strong>bewusst konstruiert</strong>. In Gruppe 1 haben 80 von 100 Personen denselben niedrigen Wert, 20 haben sehr hohe. Die meisten Personen in Gruppe 2 liegen knapp über dem niedrigen Wert.</p>
+  <div class="plot-box">
+    <div class="leg"><span>○ Person</span><span style="color:var(--a1)">● Mittelwert</span><span style="color:var(--a3)">▏Median</span></div>
+    <canvas id="cv-ext" style="height:190px"></canvas>
+  </div>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Gruppe 2 − Gruppe 1</th><th>Differenz</th><th>Test</th><th>p-Wert</th></tr></thead>
+    <tbody>
+      <tr><td class="nm">Mittelwert</td><td><strong style="color:var(--a1)">−10,35</strong></td><td>Welch-t-Test</td><td>&lt; .001</td></tr>
+      <tr><td class="nm">Median</td><td><strong style="color:var(--a3)">+0,73</strong></td><td>–</td><td>–</td></tr>
+      <tr><td class="nm">Paarvergleiche</td><td><strong style="color:var(--a3)">62 % für Gruppe 2</strong></td><td>U-Test</td><td>.002</td></tr>
+    </tbody></table></div>
+  <div class="verdict no"><strong>Beide Tests sind signifikant und widersprechen sich.</strong> Das ist kein Rechenfehler, sie beantworten verschiedene Fragen. Deshalb muss vor der Analyse feststehen, welche Frage gestellt wird.</div>
+
+  <div class="sec-h">Konzepte</div>
+  <div class="lcard-grid">
+    <div class="lcard"><div class="lcard-h">Mittelwert, wenn die Summe zählt</div><div class="lcard-body">Budget einer Klinik, Fehltage in einem Betrieb, Bettenbedarf einer Station, Stromverbrauch einer Stadt. Überall gilt: <strong>Durchschnitt × Anzahl = Gesamtbedarf</strong>. Schiefe Daten ändern daran nichts, sie machen das Mittel nur unsicherer zu schätzen.</div></div>
+    <div class="lcard"><div class="lcard-h">Median, wenn die typische Person zählt</div><div class="lcard-body">Übliches Einkommen, übliche Miete, übliche Wartezeit. Einzelne Extremwerte sollen das Bild hier nicht bestimmen. Wer nach dem Median fragt, sollte ihn auch <strong>direkt vergleichen</strong> (Tab 4), denn der U-Test tut das nicht (Tab 1).</div></div>
+  </div>
+</div>
+
+<!-- ═══ 3 ═══ -->
+<div class="mod-panel" id="mod3">
+  <div class="story-box">
+    <div class="story-lbl">📋 Welche Therapie ist die beste?</div>
+    Drei Therapien werden verglichen. Gemessen wird die Verbesserung in Punkten, mehr ist besser. <strong>A</strong> hilft allen gleich gut. <strong>B</strong> hilft den meisten etwas und einigen sehr. <strong>C</strong> hilft vielen gut und einigen kaum.
+  </div>
+
+  <div class="sec-h"><span class="circ">①</span> Drei Duelle, drei Sieger</div>
+  <p class="lead">Jeder Punkt steht für eine von zehn typischen Personen. Wähle in der Leiste ein Duell. Gezählt wird wie beim U-Test: <strong>Wer gewinnt die meisten Paarvergleiche?</strong></p>
+  <div class="two-col">
+    <div class="plot-box"><div class="plot-title">Verbesserung pro Person</div><canvas id="cv-ppl" style="height:320px"></canvas></div>
+    <div class="plot-box"><div class="plot-title">Wer schlägt wen?</div><canvas id="cv-tri" style="height:320px"></canvas></div>
+  </div>
+  <div class="verdict" id="verdict3"></div>
+
+  <div class="sec-h"><span class="circ">②</span> Und welche Therapie empfiehlst du?</div>
+  <div class="two-col" style="margin-bottom:.85rem">
+    <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">Nach dem U-Test</div><div style="font-size:1.2rem;line-height:1.4;margin-bottom:.35rem">A schlägt B schlägt C schlägt A …</div><div class="lcard-body">Zu jeder Therapie gibt es eine, die „signifikant besser“ ist. Mehr Daten helfen nicht, im Gegenteil: Bei 100 Personen pro Gruppe sind in 28 % der Studien alle drei U-Tests signifikant, bei 200 schon in <strong>75 %</strong>.</div></div>
+    <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">Nach dem Mittelwert</div><div style="font-size:1.2rem;line-height:1.4;margin-bottom:.35rem">B (3,2) vor A (3,0) vor C (2,8)</div><div class="lcard-body">Ein Kreis ist unmöglich, denn <strong>Zahlen lassen sich immer ordnen</strong>. Ob die Unterschiede groß genug sind, um wichtig zu sein, ist eine andere Frage. Die Reihenfolge ist aber eindeutig.</div></div>
+  </div>
+  <div class="verdict no"><strong>„Gewinnt öfter“ ist keine Eigenschaft einer Therapie, sondern immer nur eines Paares.</strong> Das Phänomen ist als Efrons Würfel bekannt. In echten Daten sind solche Kreise vermutlich selten. Sie zeigen aber, dass P(B &gt; A) nicht misst, wie gut eine Therapie ist.</div>
+</div>
+
+<!-- ═══ 4 ═══ -->
+<div class="mod-panel" id="mod4">
+  <div class="story-box">
+    <div class="story-lbl">📋 Schiefe Daten, und jetzt?</div>
+    Das Problem war nie der Mittelwert, sondern ein Modell, das nicht zu den Daten passt. Die Lösung ist also ein <strong>passenderes Modell</strong> und nicht eine andere Frage.
+  </div>
+
+  <div class="sec-h"><span class="circ">①</span> Erst die Frage, dann das Verfahren</div>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Was willst du wissen?</th><th>Daten</th><th>Passendes Verfahren</th><th>In R</th></tr></thead>
+    <tbody>
+      <tr><td class="nm" rowspan="4">Mittelwert:<br>Wie viel im Durchschnitt, wie viel insgesamt?</td><td class="l">Mäßig schief, N nicht zu klein</td><td class="l">Welch-t-Test, <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-bootstrap" target="_blank" rel="noopener">Bootstrap</a>-Intervall</td><td class="l r">t.test(y ~ gruppe)</td></tr>
+      <tr><td class="l">Kosten, Zeiten</td><td class="l">Gamma-GLM</td><td class="l r">glm(y ~ gruppe, family = Gamma(link = "log"))</td></tr>
+      <tr><td class="l">Anzahlen</td><td class="l">Negativ-Binomial-Modell</td><td class="l r">glmmTMB(y ~ gruppe, family = nbinom2)</td></tr>
+      <tr><td class="l">Symmetrisch mit einzelnen Ausreißern</td><td class="l">Student-t-Likelihood</td><td class="l r">glmmTMB(y ~ gruppe, family = t_family())</td></tr>
+      <tr><td class="nm">Median:<br>Was gilt für eine typische Person?</td><td class="l">Beliebige Messwerte</td><td class="l">Quantilregression</td><td class="l r">quantreg::rq(y ~ gruppe, tau = .5)</td></tr>
+      <tr><td class="nm">Antwortstufen:<br>Wie verschieben sich Ratings?</td><td class="l">Einzelne Ratings, etwa 1 bis 5</td><td class="l">Ordinales Modell</td><td class="l r">ordinal::clm(factor(y) ~ gruppe)</td></tr>
+    </tbody></table></div>
+  <div class="verdict"><strong>Und wenn du wirklich wissen willst, wie oft B über A liegt?</strong> Dann berichte genau diesen Anteil als <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-cles" target="_blank" rel="noopener">Effektgröße</a> mit Intervall und nicht nur den p-Wert des U-Tests.</div>
+
+  <div class="sec-h">Konzepte</div>
+  <div class="lcard-grid">
+    <div class="lcard"><div class="lcard-h">Bootstrap und Permutation sind keine Rangtests</div><div class="lcard-body">Alle drei heißen „nichtparametrisch“. Bootstrap und Permutation können aber die <strong>Mittelwertsdifferenz als Kennwert behalten</strong> und ändern nur den Weg zum Intervall oder p-Wert. Rangtests ersetzen die Werte selbst und damit die Frage.</div></div>
+    <div class="lcard"><div class="lcard-h">Das Modell muss passen</div><div class="lcard-body">Im extremsten Kostenbeispiel aus Tab 2 liegt der Fehler 1. Art von Welch bei 200 Personen pro Gruppe noch bei etwa 10 %, und auch ein Gamma-Modell passt nicht gut. <strong>Kein Verfahren erspart den Blick auf die Daten</strong>, auch kein Vortest: <a class="glo-link" href="Voraussetzungstests.html" target="_blank">Voraussetzungstests</a>.</div></div>
+  </div>
+
+  <div class="sec-h"><span class="circ">②</span> Die Quintessenz</div>
+  <div class="two-col" style="margin-bottom:.85rem">
+    <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">Was du wissen wolltest</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>UM WIE VIEL</strong> unterscheiden sich die Gruppen im Mittel?</div><div class="lcard-body">Eine Antwort in Punkten, Minuten oder Euro.</div></div>
+    <div class="lcard" style="border-top:3px solid var(--a4)"><div class="lcard-h" style="color:var(--a4)">Was dir der U-Test sagt</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>WIE OFT</strong> gewinnt die eine Gruppe gegen die andere?</div><div class="lcard-body">Das kann in die Gegenrichtung zeigen (Tab 2) und bei drei Gruppen im Kreis laufen (Tab 3).</div></div>
+  </div>
+  <div class="verdict ok" style="font-size:1rem"><strong>Der U-Test ist kein t-Test ohne Voraussetzungen, sondern die Antwort auf eine andere Frage.</strong> Leg zuerst fest, was du wissen willst. Passen die Daten nicht zum Modell, wechsle das Modell und nicht die Frage.</div>
+</div>
+
+</div></div>
+
+<div class="help-overlay" id="help-overlay" onclick="if(event.target===this)toggleHelp()">
+  <div class="help-box">
+    <div class="help-box-h">Das U-Test-Paradoxon — Hilfe &amp; Hintergrund <button class="help-close" onclick="toggleHelp()">✕ Schließen</button></div>
+    <div class="help-sh">Die Kernaussage</div>
+    <p class="help-p">Der U-Test ersetzt Werte durch Ränge und damit die Frage nach Mittelwerten durch die Frage nach gewonnenen Paarvergleichen.</p>
+    <div class="help-sh">Namen und Formel</div>
+    <p class="help-p">Mann-Whitney-U-Test und Wilcoxon-Rangsummentest sind derselbe Test. Gleichstände zählen als halber Sieg.</p>
+    <span class="help-formula">U = Zahl der Paare mit B &gt; A  (+ ½ pro Gleichstand)
+P(B &gt; A) ≈ U / (n₁ · n₂)
+H₀: beide Verteilungen sind gleich</span>
+    <div class="help-sh">Die Verteilungen (Tab 1)</div>
+    <p class="help-p">Gruppe A folgt immer derselben rechtsschiefen Verteilung (40 Punkte plus exponentialverteilter Anteil mit Mittelwert 10). Gruppe B ist entweder um 4 Punkte verschoben, am Median gespiegelt oder normalverteilt mit demselben Mittelwert und derselben Standardabweichung. 5000 simulierte Studien pro Fall. Lernkarte zu den Voraussetzungen: normalverteilte Gruppen mit 20 und 60 Personen, die kleinere streut dreimal so stark (8000 Studien).</p>
+    <div class="help-sh">Das Kostenbeispiel (Tab 2)</div>
+    <p class="help-p">Beide Programme haben log-normalverteilte Kosten. Der Median liegt bei 20,1 (A) und 13,5 (B) Tausend Euro. Der Regler verändert nur die Streuung von B. Die Anteile signifikanter Studien beruhen auf 3000 Simulationen mit 200 Personen pro Gruppe.</p>
+    <div class="help-sh">Der Extremfall (Tab 2)</div>
+    <p class="help-p">Je 100 Personen. Gruppe 1: 80-mal der Wert −1 und 20 Werte zwischen 0 und 100. Gruppe 2: 90 Werte um −0,5 und 10 Werte zwischen 0 und 5. Zieht man die Daten neu, sind die Vorzeichen praktisch immer gegenläufig, und in etwa der Hälfte der Fälle sind beide Tests signifikant.</p>
+    <div class="help-sh">Die drei Therapien (Tab 3)</div>
+    <p class="help-p">Für die Anteile signifikanter Studien kommt zu den Punktwerten ein Messrauschen mit SD 0,3 hinzu. 4000 simulierte Studien pro Gruppengröße.</p>
+    <div class="help-sh">Verwandte Rangtests</div>
+    <p class="help-p">Der Wilcoxon-Vorzeichen-Rang-Test und der Kruskal-Wallis-Test arbeiten ebenfalls mit Rängen. Auch sie prüfen im Allgemeinen weder Mittelwerte noch Mediane.</p>
+    <div class="help-sh">Literatur</div>
+    <p class="help-p">Brown, B. M. &amp; Hettmansperger, T. P. (2002). Kruskal–Wallis, multiple comparisons and Efron dice. <em>Australian &amp; New Zealand Journal of Statistics, 44</em>(4), 427–438.<br>
+    Divine, G. W., Norton, H. J., Barón, A. E. &amp; Juarez-Colunga, E. (2018). The Wilcoxon–Mann–Whitney procedure fails as a test of medians. <em>The American Statistician, 72</em>, 278–286.<br>
+    Fagerland, M. W. &amp; Sandvik, L. (2009). The Wilcoxon–Mann–Whitney test under scrutiny. <em>Statistics in Medicine, 28</em>, 1487–1497.<br>
+    Fay, M. P. &amp; Proschan, M. A. (2010). Wilcoxon-Mann-Whitney or t-test? On assumptions for hypothesis tests and multiple interpretations of decision rules. <em>Statistics Surveys, 4</em>, 1–39.<br>
+    Hart, A. (2001). Mann-Whitney test is not just a test of medians: differences in spread can be important. <em>BMJ, 323</em>, 391–393.</p>
+  </div>
+</div>
+<script>
+// ══ MATHE ═══════════════════════════════════════════════════════════
+const $=id=>document.getElementById(id);
+function erfc(x){const z=Math.abs(x),t=1/(1+0.5*z);
+  const r=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));
+  return x>=0?r:2-r;}
+const Phi=z=>0.5*erfc(-z/Math.SQRT2), phi=z=>Math.exp(-0.5*z*z)/Math.sqrt(2*Math.PI);
+function PhiInv(p){
+  const a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00];
+  const b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01];
+  const c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00];
+  const d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];
+  const pl=0.02425;let q,r;
+  if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  q=p-0.5;r=q*q;
+  return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}
+function lgam(x){const g=[676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  if(x<0.5) return Math.log(Math.PI/Math.sin(Math.PI*x))-lgam(1-x);
+  x-=1;let a=0.99999999999980993;for(let i=0;i<8;i++)a+=g[i]/(x+i+1);
+  const t=x+7.5;return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a);}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function mkRng(seed){const u0=mulberry(seed),u=()=>{let v;do{v=u0();}while(v===0);return v;};let sp=null;
+  const n=()=>{if(sp!==null){const s=sp;sp=null;return s;}const r=Math.sqrt(-2*Math.log(u())),t=2*Math.PI*u();sp=r*Math.sin(t);return r*Math.cos(t);};
+  const g=k=>{ // Gamma(k,1), Marsaglia & Tsang
+    if(k<1)return g(k+1)*Math.pow(u(),1/k);
+    const d=k-1/3,c=1/Math.sqrt(9*d);for(;;){let x,v;do{x=n();v=1+c*x;}while(v<=0);v=v*v*v;if(Math.log(u())<0.5*x*x+d-d*v+d*Math.log(v))return d*v;}};
+  return{u,n,g};}
+// ══ FORMAT / CANVAS ═════════════════════════════════════════════════
+const DEC=',';
+const fmt=(x,d)=>{let s=x.toFixed(d);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return s.replace('.',DEC).replace('-','−');};
+const pct=(p,d=0)=>fmt(100*p,d)+' %';
+const pStr=p=>p<.001?'p < .001':'p = '+p.toFixed(3).slice(p<1?1:0);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const MONO='"DM Mono",monospace';let C={};
+function readC(){['ink','ink2','ink3','grid','panel','border','paper','bg','a1','a2','a3','a4','a5','a6'].forEach(k=>C[k]=css('--'+k));}
+function setup(id){const cv=$(id),W=cv.clientWidth,H=cv.clientHeight,d=window.devicePixelRatio||1;if(!W)return null;
+  cv.width=Math.round(W*d);cv.height=Math.round(H*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);return{c,W,H};}
+function txt(c,s,x,y,col,al='left',f='11px '){c.fillStyle=col;c.font=f+MONO;c.textAlign=al;c.textBaseline='middle';c.fillText(s,x,y);}
+function line(c,pts,col,w=2,dash=[]){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash);c.stroke();c.setLineDash([]);}
+function dot(c,x,y,r,col,al=1){c.globalAlpha=al;c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=col;c.fill();c.globalAlpha=1;}
+function area(c,up,lo,col,al){c.beginPath();up.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));[...lo].reverse().forEach(p=>c.lineTo(p[0],p[1]));c.closePath();c.globalAlpha=al;c.fillStyle=col;c.fill();c.globalAlpha=1;}
+function clipTo(c,x,y,w,h,f){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();f();c.restore();}
+
+// ══ TAB 1 ═══════════════════════════════════════════════════════════
+(()=>{const A=[3,5,6,8],B=[4,7,9,10];
+  $('duel').innerHTML='<thead><tr><th>B \\ A</th>'+A.map(a=>`<th>${a}</th>`).join('')+'<th>Siege für B</th></tr></thead><tbody>'+B.map(b=>`<tr><td class="nm" style="text-align:center">${b}</td>`+A.map(a=>b>a?'<td style="color:var(--a5);font-weight:500">B</td>':'<td style="color:var(--a2)">A</td>').join('')+`<td><strong>${A.filter(a=>b>a).length}</strong></td></tr>`).join('')+'</tbody>';})();
+const M0=40+10*Math.log(2),dA=x=>x<40?0:Math.exp(-(x-40)/10)/10;
+// win = P(B > A); u, w: Anteil signifikanter Studien (U-Test, Welch) bei n = 100 pro Gruppe
+const SC={
+ shift:{n:'Nur verschoben',ex:'gleiche Form, B liegt 4 Punkte höher',f:x=>dA(x-4),mean:54,med:M0+4,win:.665,u:.984,w:.806,
+  t:'<strong>Alle drei Antworten passen zusammen.</strong> Nur in diesem Fall darf man vom U-Test auf Mittelwert und Median schließen. Beide unterscheiden sich dann um denselben Betrag, hier 4 Punkte.',c:'ok'},
+ mean:{n:'Gleiche Mittelwerte',ex:'A schief, B symmetrisch',f:x=>phi((x-50)/10)/10,mean:50,med:50,win:.538,u:.163,w:.053,
+  t:'<strong>Im Mittel gibt es keinen Unterschied, trotzdem schlägt der U-Test zu oft an.</strong> Mit wachsendem N wird es schlimmer: Bei 200 pro Gruppe sind es schon 26 % der Studien. Wer daraus einen Mittelwertsunterschied macht, liegt falsch.',c:'no'},
+ med:{n:'Gleiche Mediane',ex:'A rechtsschief, B linksschief',f:x=>dA(2*M0-x),mean:2*M0-50,med:M0,win:.404,u:.662,w:.998,
+  t:'<strong>Die Mediane sind gleich, trotzdem wird der U-Test in zwei von drei Studien signifikant.</strong> Er ist also auch kein Mediantest. Der deutliche Unterschied der Mittelwerte bleibt dabei unerwähnt.',c:'no'}
+};
+let sk='shift';
+const sgn=(x,d)=>(Math.abs(x)<.5*10**-d?'':x>0?'+':'')+fmt(x,d);
+function ridge(c,f,base,h,X,a,b,mx,col,mean,med,n=500){const xs=Array.from({length:n+1},(_,i)=>a+(b-a)*i/n),up=xs.map(x=>[X(x),base-f(x)/mx*h]);
+  area(c,up,xs.map(x=>[X(x),base]),col,.28);line(c,up,col,2);line(c,[[X(a),base],[X(b),base]],C.ink3,1);
+  line(c,[[X(med),base],[X(med),base-Math.max(20,f(med)/mx*h)]],C.ink,2);dot(c,X(mean),base,5.5,C.ink);}
+function draw1(){
+  const d=SC[sk],s=setup('cv-sc');if(s){const{c,W,H}=s,L=30,R=W-14,a=15,b=90,X=v=>L+(v-a)/(b-a)*(R-L),h=(H-60)/2-6;
+    for(let v=20;v<=90;v+=10){line(c,[[X(v),6],[X(v),H-32]],C.grid,1);txt(c,v,X(v),H-22,C.ink3,'center');}txt(c,'Punkte im Test',(L+R)/2,H-7,C.ink3,'center');
+    const b1=12+h,b2=b1+h+16;txt(c,'A',6,b1-12,C.a2,'left','500 14px ');txt(c,'B',6,b2-12,C.a5,'left','500 14px ');
+    ridge(c,dA,b1,h,X,a,b,.1,C.a2,50,M0);ridge(c,d.f,b2,h,X,a,b,.1,C.a5,d.mean,d.med);}
+  const dm=d.mean-50,dd=d.med-M0;
+  $('sc-table').innerHTML=`<tr><td class="nm">Unterscheiden sich die Mittelwerte?</td><td>${sgn(dm,1)} Punkte</td><td>Welch-t-Test</td><td>${pct(d.w)}</td></tr><tr><td class="nm">Unterscheiden sich die Mediane?</td><td>${sgn(dd,1)} Punkte</td><td>–</td><td>–</td></tr><tr><td class="nm">Wie oft liegt B über A?</td><td>${pct(d.win)} der Paare</td><td>U-Test</td><td><strong style="color:var(--a4)">${pct(d.u)}</strong></td></tr>`;
+  $('verdict1').className='verdict '+d.c;$('verdict1').innerHTML=d.t;
+  document.querySelectorAll('#sc-btns .opt').forEach(b=>b.classList.toggle('act',b.dataset.k===sk));}
+function mkBtns(host,o,cb){Object.keys(o).forEach(k=>{const b=document.createElement('button');b.className='opt';b.dataset.k=k;b.innerHTML=`<strong style="font-weight:500">${o[k].n}</strong><br><span style="font-size:.9em;color:var(--ink3)">${o[k].ex}</span>`;b.onclick=()=>cb(k);$(host).appendChild(b);});}
+mkBtns('sc-btns',SC,k=>{sk=k;draw1();});
+
+// ══ TAB 2 ═══════════════════════════════════════════════════════════
+// Kosten log-normal: A = LN(3; 0,4), B = LN(2,6; s). [s, U-Test sign. für B günstiger, Welch sign. B günstiger, Welch sign. B teurer, beide sign. und gegenläufig], n = 200 pro Gruppe
+const COST=[[.4,1,1,0,0],[.5,1,1,0,0],[.6,1,.999,0,0],[.7,1,.954,0,0],[.8,1,.639,0,0],[.9,1,.219,0,0],[1,.999,.042,.014,.013],[1.1,.993,.003,.119,.113],[1.2,.986,0,.383,.369],[1.3,.976,0,.654,.63]];
+let ci=0;const mA=Math.exp(3.08),dLN=(x,m,s)=>x<=0?0:phi((Math.log(x)-m)/s)/(x*s);
+function draw2(){
+  const [s,u,wg,wt,both]=COST[ci],mB=Math.exp(2.6+s*s/2),win=Phi(.4/Math.sqrt(.16+s*s)),q=setup('cv-cost');
+  $('sl-s').value=ci;$('s-val').textContent=fmt(Math.exp(2.6+1.6449*s),0)+' T€';
+  if(q){const{c,W,H}=q,L=30,R=W-14,b=80,X=v=>L+v/b*(R-L),h=(H-60)/2-6;
+    for(let v=0;v<=80;v+=10){line(c,[[X(v),6],[X(v),H-32]],C.grid,1);txt(c,v,X(v),H-22,C.ink3,'center');}txt(c,'Kosten pro Person in Tausend Euro',(L+R)/2,H-7,C.ink3,'center');
+    const b1=12+h,b2=b1+h+16;txt(c,'A',6,b1-12,C.a2,'left','500 14px ');txt(c,'B',6,b2-12,C.a5,'left','500 14px ');
+    ridge(c,x=>dLN(x,3,.4),b1,h,X,0,b,.09,C.a2,mA,Math.exp(3));ridge(c,x=>dLN(x,2.6,s),b2,h,X,0,b,.09,C.a5,mB,Math.exp(2.6));}
+  const card=(t,v,good,sub)=>`<div class="lcard" style="border-top:3px solid var(--${good?'a3':'a1'})"><div class="lcard-h" style="color:var(--${good?'a3':'a1'})">${t}</div><div style="font-size:1.3rem;margin-bottom:.25rem">${v}</div><div class="lcard-body">${sub}</div></div>`,dM=mB-mA,g=dM<0;
+  $('cost-cards').innerHTML=card('Klinikleitung: Mittelwert',`B ${fmt(Math.abs(dM),1)} T€ ${g?'günstiger':'teurer'}`,g,`Welch-t-Test: „B ist ${g?'günstiger':'teurer'}“ in ${pct(g?wg:wt)} der Studien signifikant.`)
+   +card('Einzelne Person: Median',`B ${fmt(Math.exp(3)-Math.exp(2.6),1)} T€ günstiger`,true,'Für die typische Person ändert der Regler nichts.')
+   +card('U-Test: Paarvergleiche',`B in ${pct(win)} günstiger`,true,`„B ist günstiger“ in ${pct(u)} der Studien signifikant.`);
+  const v=$('verdict2'),mio=Math.abs(dM);
+  v.className='verdict '+(g?(mB>19?'':'ok'):'no');
+  v.innerHTML=g?(mB>19?`<strong>Der Vorteil von B schmilzt.</strong> Im Mittel spart B nur noch ${fmt(mio,1)} T€ pro Person. Am Urteil des U-Tests ändert das fast nichts.`:`<strong>Alle sind sich einig:</strong> B ist günstiger, für die typische Person ebenso wie für das Budget.`)
+   :`<strong>Der U-Test empfiehlt B, das Budget wird überzogen.</strong> Bei 1000 Personen kostet B rund ${fmt(mio,1)} Millionen Euro <strong>mehr</strong> als A. ${both>.1?`In ${pct(both)} der Studien sind sogar beide Tests signifikant, und zwar in entgegengesetzter Richtung.`:'Der U-Test bemerkt davon nichts, weil er nur zählt, wer günstiger ist, und nicht, um wie viel.'}`;
+  drawFive();drawExt();}
+const FIVE=[8,10,12,15,105];
+function drawFive(){
+  let s=setup('cv-mean');
+  if(s){const{c,W,H}=s,L=4,k=(W-8)/150,h=34,step=(H-6)/3;
+    const row=(i,name,vals,col,al)=>{const y=i*step+26;let x=L;
+      txt(c,name,L,y-13,C.ink,'left','500 12px ');
+      vals.forEach(v=>{c.globalAlpha=al;c.fillStyle=col;c.fillRect(x+1,y,v*k-2,h);c.globalAlpha=1;txt(c,v,x+v*k/2,y+h/2,C.ink,'center','500 12px ');x+=v*k;});
+      return{x,y};};
+    row(0,'Rechnungen: 150 T€',FIVE,C.a5,.5);
+    row(1,'Plan mit Mittelwert: 150 T€',[30,30,30,30,30],C.a2,.45);
+    const e=row(2,'Plan mit Median: 60 T€',[12,12,12,12,12],C.a2,.45);
+    c.globalAlpha=.14;c.fillStyle=C.a1;c.fillRect(e.x+1,e.y,90*k-2,h);c.globalAlpha=1;
+    c.strokeStyle=C.a1;c.lineWidth=1.5;c.setLineDash([5,4]);c.strokeRect(e.x+2,e.y+1,90*k-4,h-2);c.setLineDash([]);
+    txt(c,'90 T€ fehlen',e.x+45*k,e.y+h/2,C.a1,'center','500 14px ');}
+  s=setup('cv-med');
+  if(s){const{c,W,H}=s,cw=W/5,top=66,X=i=>cw*(i+.5);
+    const man=(x,col,al)=>{c.globalAlpha=al;c.fillStyle=col;c.beginPath();c.arc(x,top+13,13,0,7);c.fill();
+      c.beginPath();c.moveTo(x-21,top+88);c.lineTo(x-21,top+50);c.arc(x,top+50,21,Math.PI,0);c.lineTo(x+21,top+88);c.closePath();c.fill();c.globalAlpha=1;};
+    c.globalAlpha=.14;c.fillStyle=C.a5;c.fillRect(X(2)-cw*.46,top-14,cw*.92,150);c.globalAlpha=1;
+    txt(c,'typische Person',X(2),top-46,C.a5,'center','500 13px ');txt(c,'Median: 12 T€',X(2),top-28,C.a5,'center','500 13px ');
+    FIVE.forEach((v,i)=>{const m=i===2;man(X(i),m?C.a5:C.ink3,m?1:.5);txt(c,v+' T€',X(i),top+112,m?C.a5:C.ink,'center',m?(cw<70?'500 13px ':'500 16px '):(cw<70?'12px ':'13px '));});
+    [[0,1,cw<70?'2 weniger':'2 zahlen weniger'],[3,4,cw<70?'2 mehr':'2 zahlen mehr']].forEach(([a,b,t])=>{const y=top+142;
+      line(c,[[X(a)-cw*.36,y-6],[X(a)-cw*.36,y],[X(b)+cw*.36,y],[X(b)+cw*.36,y-6]],C.ink3,1.2);txt(c,t,(X(a)+X(b))/2,y+16,C.ink2,'center','12px ');});}
+}
+$('sl-s').oninput=e=>{ci=+e.target.value;draw2();};
+const G1=[...Array(80).fill(-1),28.76,78.83,40.9,88.3,94.05,4.56,52.81,89.24,55.14,45.66,95.68,45.33,67.76,57.26,10.29,89.98,24.61,4.21,32.79,95.45];
+const G2=[.72,-.14,-.1,-.39,-1.06,1.29,0,-2.47,.2,-.97,-1.57,-.72,-1.53,-1.23,-1.13,-2.19,.34,-.35,-1.64,.75,-.07,-.8,.4,.38,.32,.19,.05,-.56,-.81,-.88,-1.19,-.71,-1.77,1.67,.71,-1.62,-.9,-.97,.28,-.58,-.25,-.53,-.54,.87,-.73,1.02,-2.05,.08,-.38,-.28,-.12,-1,-.83,-1.52,-1.57,-.2,-.05,-.45,.42,1.55,-.99,-2.81,.51,-1.21,-1.19,.53,-.78,-1.72,-.32,-.64,-.49,-.11,-.87,.14,-.72,-.17,.6,-.06,-.83,.65,.49,.05,-.26,-1.13,.86,-1.1,1.69,1.03,-.74,-1.53,1.19,4.81,3.01,2.58,2.01,4.4,1.82,1.44,.85,.86];
+function drawExt(){const s=setup('cv-ext');if(!s)return;const{c,W,H}=s,L=84,R=W-14,X=v=>L+(v+6)/106*(R-L),r=mulberry(5);
+  for(let v=0;v<=100;v+=20){line(c,[[X(v),6],[X(v),H-32]],C.grid,1);txt(c,v,X(v),H-22,C.ink3,'center');}txt(c,'Wert',(L+R)/2,H-7,C.ink3,'center');
+  [[G1,'Gruppe 1',(H-32)*.27,C.a2,10.22,-1],[G2,'Gruppe 2',(H-32)*.75,C.a5,-.14,-.27]].forEach(([g,n,y,col,m,md])=>{txt(c,n,6,y,col,'left','500 12px ');g.forEach(v=>dot(c,X(v),y+(r()-.5)*42,3,col,.5));
+    line(c,[[X(md),y-30],[X(md),y+30]],C.a3,3);dot(c,X(m),y,6.5,C.a1);});}
+
+// ══ TAB 3 ═══════════════════════════════════════════════════════════
+const TH={A:Array(10).fill(3),B:[2,2,2,2,2,2,5,5,5,5],C:[4,4,4,4,4,4,1,1,1,1]};
+const PR={AB:{n:'A gegen B',ex:'Duell 1',w:'A',l:'B',t:'A liefert immer 3 Punkte. 6 von 10 Personen in B kommen nur auf 2.'},BC:{n:'B gegen C',ex:'Duell 2',w:'B',l:'C',t:'Die 5er aus B gewinnen immer, das sind 40 %. Die 2er gewinnen gegen die 1er aus C, das sind weitere 60 % × 40 % = 24 %.'},CA:{n:'C gegen A',ex:'Duell 3',w:'C',l:'A',t:'6 von 10 Personen in C kommen auf 4 Punkte, A liefert immer nur 3.'}};
+const wr=(x,y)=>{let k=0;TH[x].forEach(a=>TH[y].forEach(b=>k+=a>b));return k/100;};
+let pk='AB';const seen=new Set(['AB']);
+function draw3(){
+  const p=PR[pk],col={A:C.a2,B:C.a5,C:C.a4},s=setup('cv-ppl');
+  if(s){const{c,W,H}=s,L=34,R=W-8,T=12,B=H-34,Y=v=>B-(v-.5)/5*(B-T),cw=(R-L)/3;
+    for(let v=1;v<=5;v++){line(c,[[L,Y(v)],[R,Y(v)]],C.grid,1);txt(c,v,L-10,Y(v),C.ink3,'right');}
+    ['A','B','C'].forEach((k,j)=>{const on=k===p.w||k===p.l,cx=L+cw*(j+.5),by={};TH[k].forEach(v=>by[v]=(by[v]||0)+1);const st=Math.min(15,(cw-12)/5);
+      Object.keys(by).forEach(v=>{const n=by[v];for(let i=0;i<n;i++){const row=Math.floor(i/5),nr=Math.min(5,n-row*5),rows=Math.ceil(n/5);dot(c,cx+(i%5-(nr-1)/2)*st,Y(+v)+(row-(rows-1)/2)*st,5.5,col[k],on?1:.18);}});
+      txt(c,'Therapie '+k,cx,B+16,on?col[k]:C.ink3,'center',on?'500 13px ':'12px ');});}
+  const t=setup('cv-tri');if(t){const{c,W,H}=t,cx=W/2,r=Math.min(W*.34,H*.36),P={A:[cx,H*.17],B:[cx+r*1.05,H*.8],C:[cx-r*1.05,H*.8]};
+    Object.keys(PR).forEach(k=>{const q=PR[k],a=P[q.w],b=P[q.l],on=k===pk,sh=seen.has(k),d=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/d,uy=(b[1]-a[1])/d,x1=a[0]+ux*34,y1=a[1]+uy*34,x2=b[0]-ux*36,y2=b[1]-uy*36,cl=on?C.ink:sh?C.ink2:C.grid;
+      line(c,[[x1,y1],[x2,y2]],cl,on?3.5:2,sh?[]:[4,5]);if(sh){c.beginPath();c.moveTo(x2+ux*9,y2+uy*9);c.lineTo(x2-uy*8-ux*6,y2+ux*8-uy*6);c.lineTo(x2+uy*8-ux*6,y2-ux*8-uy*6);c.closePath();c.fillStyle=cl;c.fill();
+        const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,ox=k==='AB'?34:k==='CA'?-34:0,oy=k==='BC'?20:-6;txt(c,pct(wr(q.w,q.l)),mx+ox,my+oy,cl,'center',on?'500 15px ':'13px ');}});
+    ['A','B','C'].forEach(k=>{dot(c,P[k][0],P[k][1],26,col[k],.25);txt(c,k,P[k][0],P[k][1]+1,col[k],'center','500 22px ');});}
+  const all=seen.size===3;$('verdict3').className='verdict'+(all?' no':'');
+  $('verdict3').innerHTML=`<strong>${p.w} schlägt ${p.l} in ${pct(wr(p.w,p.l))} der Paarvergleiche.</strong> ${p.t}<br>${all?'<strong>Der Kreis ist geschlossen:</strong> A schlägt B, B schlägt C, und C schlägt A. Eine beste Therapie gibt es nach dieser Zählweise nicht.':`Sieh dir auch ${seen.size===2?'das letzte Duell':'die anderen beiden Duelle'} an.`}`;
+  document.querySelectorAll('#pair-btns .opt').forEach(b=>b.classList.toggle('act',b.dataset.k===pk));}
+mkBtns('pair-btns',PR,k=>{pk=k;seen.add(k);draw3();});
+
+// ══ TABS / THEME / HILFE ════════════════════════════════════════════
+let tab=1;
+function drawTab(){readC();[draw1,draw2,draw3,()=>{}][tab-1]();}
+function showTab(n){tab=n;document.querySelectorAll('.mod-tab').forEach(t=>t.classList.toggle('active',+t.dataset.tab===n));
+  for(let i=1;i<=4;i++){$('mod'+i).classList.toggle('active',i===n);$('side'+i).classList.toggle('active',i===n);}
+  $('main').scrollTop=0;$('sidebar').scrollTop=0;drawTab();}
+document.querySelectorAll('.mod-tab').forEach(t=>t.onclick=()=>showTab(+t.dataset.tab));
+function toggleIntroDetail(){const e=$('intro-detail'),o=e.style.display==='none';e.style.display=o?'block':'none';$('intro-toggle-btn').querySelector('.tarr').textContent=o?'▾':'▸';}
+function toggleTheme(){const h=document.documentElement,dark=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',dark?'light':'dark');localStorage.setItem('ml-theme',dark?'light':'dark');
+  $('btn-theme').textContent=dark?'🌙 Dark':'☀ Light';requestAnimationFrame(drawTab);}
+function toggleHelp(){$('help-overlay').classList.toggle('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('help-overlay').classList.remove('open');});
+if(document.documentElement.getAttribute('data-theme')==='light')$('btn-theme').textContent='🌙 Dark';
+readC();drawTab();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawTab);
+window.addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(drawTab,100);});
+</script>
+</body>
+</html>
