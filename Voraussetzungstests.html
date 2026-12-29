@@ -251,7 +251,7 @@ canvas.clk{cursor:pointer}
     </div>
     <div class="scard">
       <div class="scard-title">Der Gedankengang</div>
-      <div class="sb-note"><strong>1.</strong> Der Voraussetzungstest prüft die Rohdaten. Der t-Test braucht aber etwas anderes.<br><strong>2.</strong> Deshalb laufen Alarm und Schaden mit wachsendem N auseinander.<br><strong>3.</strong> Bei anderen Verletzungen passt der Alarm ebenso wenig zum Schaden.</div>
+      <div class="sb-note"><strong>1.</strong> Der Voraussetzungstest sucht nach Abweichungen von der Annahme. Ob der p-Wert trotzdem stimmt, sagt er nicht.<br><strong>2.</strong> Deshalb laufen Alarm und Schaden mit wachsendem N auseinander.<br><strong>3.</strong> Bei anderen Verletzungen passt der Alarm ebenso wenig zum Schaden.</div>
     </div>
   </div>
 
@@ -312,28 +312,28 @@ canvas.clk{cursor:pointer}
     Eine Studie fragt, ob die mittlere Bearbeitungszeit einer Aufgabe vom Normwert 20 Minuten abweicht. <strong>In Wahrheit weicht die Bearbeitungszeit nicht ab, es gibt keinen Effekt.</strong> Die Zeiten sind aber deutlich schief: Unter 10 Minuten schafft es niemand, einige brauchen sehr lange. Geplant ist ein t-Test, und vorher soll Shapiro-Wilk die Normalverteilung prüfen. Hilft das?
   </div>
 
-  <div class="sec-h"><span class="circ">①</span> Der Test prüft das Falsche</div>
-  <p class="lead">Shapiro-Wilk prüft, ob die <strong>Rohdaten</strong> normalverteilt sind. Für den t-Test kommt es vor allem darauf an, ob der <strong>Mittelwert</strong> über viele Studien hinweg annähernd normalverteilt ist. Das ist die <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="Verteilung, die ein Kennwert (z. B. der Mittelwert) über sehr viele Stichproben gleicher Größe hätte.">Stichprobenkennwerteverteilung</a> (SKV). Erhöhe N mit dem Regler: Die Rohdaten bleiben schief, die SKV wird normal.</p>
+  <div class="sec-h"><span class="circ">①</span> Verletzte Annahme heißt nicht falsches Ergebnis</div>
+  <p class="lead">Der t-Test nimmt an, dass die <strong>Fehler</strong> normalverteilt sind, also die Abweichungen der einzelnen Werte vom wahren Mittelwert. Dann sind Mittelwert und geschätzte Varianz unabhängig, und der t-Wert folgt ohne echten Effekt exakt einer t-Verteilung. Shapiro-Wilk sucht nach Abweichungen von dieser Annahme. Er sagt aber nicht, wie weit sich der <strong>t-Wert</strong> dadurch von der t-Verteilung entfernt. Genau davon hängt ab, ob der p-Wert stimmt. Erhöhe N mit dem Regler: Die Einzelwerte bleiben schief, die t-Werte nähern sich der t-Verteilung.</p>
   <div class="two-col">
     <div class="plot-box">
-      <div class="plot-title">Rohdaten — darauf schaut Shapiro-Wilk</div>
+      <div class="plot-title">Einzelwerte — darauf schaut Shapiro-Wilk</div>
       <canvas id="cv-raw" style="height:200px"></canvas>
-      <div class="hint">Zeiten einzelner Personen in Minuten. Diese Verteilung ist bei jedem N gleich schief.</div>
+      <div class="hint">Zeiten einzelner Personen in Minuten. Diese Verteilung ist bei jedem N gleich schief. Gestrichelt: Normalverteilung.</div>
     </div>
     <div class="plot-box">
-      <div class="plot-title">SKV des Mittelwerts — darauf kommt es an</div>
+      <div class="plot-title">t-Werte — davon hängt der p-Wert ab</div>
       <canvas id="cv-skv" style="height:200px"></canvas>
-      <div class="hint">Mittelwerte vieler Studien mit <span id="skv-n"></span>. Der Ausschnitt der Achse passt sich an. Gestrichelt: Normalverteilung.</div>
+      <div class="hint">t-Werte vieler Studien mit <span id="skv-n"></span>, ohne echten Effekt. Gestrichelt: t-Verteilung. Kräftig gefärbt: fälschlich signifikant, zusammen <span id="skv-e"></span> statt 5&nbsp;%.</div>
     </div>
   </div>
 
   <div class="sec-h"><span class="circ">②</span> Darum versagt er doppelt</div>
-  <p class="lead">Mit wachsendem N passiert zweierlei: Shapiro-Wilk erkennt die schiefen Rohdaten immer sicherer (blau). Gleichzeitig nähert sich die SKV der Normalverteilung, und der t-Test wird genauer (rot). <strong>Der Alarm wird also lauter, während der Schaden verschwindet.</strong></p>
+  <p class="lead">Mit wachsendem N passiert zweierlei: Shapiro-Wilk erkennt die Schiefe immer sicherer (blau). Gleichzeitig nähern sich die t-Werte der t-Verteilung, und der Fehler 1. Art nähert sich 5 % (rot). <strong>Der Alarm wird also lauter, während der Schaden verschwindet.</strong></p>
   <div class="plot-box">
     <canvas id="cv-pow" style="height:420px"></canvas>
     <div class="hint">Oben: Anteil der Studien, in denen Shapiro-Wilk signifikant wird (p &lt; .05). Unten: Anteil der Studien, in denen der t-Test signifikant wird, obwohl es keinen Unterschied gibt. Soll sind 5 %, im grünen Band (bis 7,5 %) gilt die Abweichung meist als unbedenklich. Rote Zone: Der Schaden ist größer, aber der Test findet die Schiefe in weniger als 80 % der Studien. Violette Zone: Der Test schlägt fast immer an, der Schaden ist unbedenklich.</div>
   </div>
-  <div class="verdict"><strong>Kleines N:</strong> Der t-Test ist verzerrt, aber Shapiro-Wilk übersieht die Schiefe oft. „Nicht signifikant“ heißt nicht „normalverteilt“.<br><strong>Großes N:</strong> Shapiro-Wilk schlägt immer an, aber für den t-Test ist die Schiefe fast bedeutungslos geworden.</div>
+  <div class="verdict"><strong>Kleines N:</strong> Der t-Test hält die 5 % nicht ein, aber Shapiro-Wilk übersieht die Schiefe oft. „Nicht signifikant“ heißt nicht „normalverteilt“.<br><strong>Großes N:</strong> Shapiro-Wilk schlägt immer an, aber für den t-Test ist die Schiefe fast bedeutungslos geworden.</div>
 
   <div class="sec-h"><span class="circ">③</span> Andere Verletzungen, dasselbe Problem</div>
   <p class="lead">Ob eine Verletzung schadet, hängt von ihrer Art und vom Design ab. Am Alarm des Voraussetzungstests lässt sich das nicht ablesen.</p>
@@ -350,8 +350,8 @@ canvas.clk{cursor:pointer}
 
   <div class="sec-h">Konzepte</div>
   <div class="lcard-grid">
-    <div class="lcard"><div class="lcard-h">Hinreichend, aber nicht notwendig</div><div class="lcard-body">Sind die Rohdaten <strong>innerhalb der Gruppen</strong> normalverteilt, dann ist auch die <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="Verteilung, die ein Kennwert (z. B. der Mittelwert) über sehr viele Stichproben gleicher Größe hätte.">SKV</a> der Mittelwerte normalverteilt, und zwar bei jedem N. Normalverteilte Rohdaten sind also eine <strong>hinreichende</strong> Bedingung. <strong>Notwendig</strong> sind sie nicht: Auch aus nicht normalverteilten Daten kann eine annähernd normale SKV entstehen. Wer aus schiefen Rohdaten schließt, der t-Test sei unzulässig, verwechselt beides.</div></div>
-    <div class="lcard"><div class="lcard-h">Warum hilft ein großes N?</div><div class="lcard-body">Wegen des <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-zentraler-grenzwertsatz" target="_blank" rel="noopener">zentralen Grenzwertsatzes</a>: Bei unabhängigen Beobachtungen mit endlicher Varianz nähert sich die SKV mit wachsendem N einer Normalverteilung. Das gilt nicht nur für einzelne Mittelwerte, sondern auch für <strong>Mittelwertsdifferenzen</strong> und unter üblichen Bedingungen für <strong>Regressionsgewichte</strong>. Wie viel N nötig ist, hängt davon ab, wie schief die Daten sind.</div></div>
+    <div class="lcard"><div class="lcard-h">Exakt oder gut genug?</div><div class="lcard-body">Sind die Fehler normalverteilt, unabhängig und in allen Gruppen gleich stark gestreut, folgt der t-Wert ohne echten Effekt <strong>exakt</strong> einer t-Verteilung, und zwar bei jedem N. Beim Gruppenvergleich heißt normalverteilte Fehler: Die Werte sind <strong>innerhalb der Gruppen</strong> normalverteilt, nicht über alle Personen hinweg. Für einen brauchbaren p-Wert genügt aber oft, dass das <strong>näherungsweise</strong> stimmt. Wer aus schiefen Daten schließt, der t-Test sei unzulässig, verwechselt beides.</div></div>
+    <div class="lcard"><div class="lcard-h">Warum hilft ein großes N?</div><div class="lcard-body">Aus zwei Gründen. Erstens wegen des <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-zentraler-grenzwertsatz" target="_blank" rel="noopener">zentralen Grenzwertsatzes</a>: Bei unabhängigen Beobachtungen mit endlicher Varianz nähert sich die <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="Verteilung, die ein Kennwert (z. B. der Mittelwert) über sehr viele Stichproben gleicher Größe hätte.">Stichprobenkennwerteverteilung</a> (SKV) des Mittelwerts mit wachsendem N einer Normalverteilung. Das gilt nicht nur für einzelne Mittelwerte, sondern auch für <strong>Mittelwertsdifferenzen</strong> und unter üblichen Bedingungen für <strong>Regressionsgewichte</strong>. Zweitens wird die <strong>Streuung</strong> immer genauer geschätzt, und auch sie geht in den t-Wert ein. Wie viel N nötig ist, hängt davon ab, wie schief die Daten sind.</div></div>
     <div class="lcard"><div class="lcard-h">Die falsche Nullhypothese</div><div class="lcard-body">Die Nullhypothese lautet „exakt normalverteilt“ oder „exakt gleiche Varianzen“. Bei echten Daten stimmt das praktisch nie. Ob der Test das <em>bemerkt</em>, ist vor allem eine Frage der <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-power" target="_blank" rel="noopener">Power</a>. <strong>Ein signifikantes Ergebnis zeigt, dass die Abweichung nachweisbar ist, nicht dass sie wichtig ist.</strong></div></div>
     <div class="lcard"><div class="lcard-h">Wo ein großes N nicht hilft</div><div class="lcard-body">Der zentrale Grenzwertsatz repariert die Form der SKV, nicht das Modell. Ungleiche Varianzen bei ungleichen Gruppengrößen verzerren den Student-t-Test bei jedem N. Auch übersehene Gruppen, gekrümmte Zusammenhänge oder unmögliche Vorhersagen bei Zähldaten verschwinden nicht durch mehr Daten: Tab <span class="circ" style="font-size:1.5em">③</span>.</div></div>
   </div>
@@ -397,8 +397,8 @@ canvas.clk{cursor:pointer}
   <div class="sec-h">Konzepte</div>
   <div class="lcard-grid">
     <div class="lcard"><div class="lcard-h">Welch als Standard</div><div class="lcard-body">Sind die Varianzen gleich, verliert Welch gegenüber Student meist kaum Power. Sind sie ungleich, hält Welch das Niveau deutlich besser ein. Es gibt also wenig zu entscheiden, und der Vortest entfällt. In R ist Welch bereits die Voreinstellung: <code>t.test(y ~ gruppe)</code>. Eine Garantie ist Welch nicht: Bei winzigen Gruppen oder stark schiefen Daten mit ungleichen Gruppengrößen wird auch er ungenau. Dann hilft eine passendere Likelihood, kein Vortest.</div></div>
-    <div class="lcard"><div class="lcard-h">Was statt U-Test?</div><div class="lcard-body"><strong>Die Frage behalten und das Modell anpassen.</strong> Oft genügt Welch, weil die <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="Verteilung, die ein Kennwert (z. B. der Mittelwert) über sehr viele Stichproben gleicher Größe hätte.">SKV</a> annähernd normal ist (Tab 1). Sonst: Bootstrap-Intervall für die Mittelwertsdifferenz, Student-t-Likelihood bei Ausreißern, Gamma, Log-Normal oder Negativ-Binomial bei schiefen Werten und Anzahlen, ordinales Modell bei Ratings. Diese Modelle liefern Effektgrößen und lassen sich um Kovariaten und Interaktionen erweitern. Bootstrap und Permutationstests heißen zwar auch „nichtparametrisch“, sind aber etwas anderes als Rangtests: Sie können die Mittelwertsdifferenz als Kennwert behalten.</div></div>
-    <div class="lcard"><div class="lcard-h">„Aber der U-Test vergleicht doch Mediane?“</div><div class="lcard-body">Nur wenn beide Verteilungen dieselbe Form und Streuung haben und lediglich verschoben sind. Dann verschieben sich aber Median, Mittelwert und Modus <strong>um genau denselben Betrag</strong>, und der t-Test prüft denselben Unterschied. Gilt die Annahme nicht, testet der U-Test weder Mediane noch Mittelwerte. Zudem ist sie strenger als die von Welch, der ungleiche Varianzen erlaubt. Und wer sie mit einem weiteren Test absichern will, etwa Kolmogorov-Smirnov, steht wieder am Anfang: Nicht signifikant heißt nicht gleich.</div></div>
+    <div class="lcard"><div class="lcard-h">Was statt U-Test?</div><div class="lcard-body"><strong>Die Frage behalten und das Modell anpassen.</strong> Oft genügt Welch, weil sein t-Wert bei ausreichend großem N annähernd einer t-Verteilung folgt (Tab 1). Sonst: Bootstrap-Intervall für die Mittelwertsdifferenz, Student-t-Likelihood bei Ausreißern, Gamma, Log-Normal oder Negativ-Binomial bei schiefen Werten und Anzahlen, ordinales Modell bei Ratings. Diese Modelle liefern Effektgrößen und lassen sich um Kovariaten und Interaktionen erweitern. Bootstrap und Permutationstests heißen zwar auch „nichtparametrisch“, sind aber etwas anderes als Rangtests: Sie können die Mittelwertsdifferenz als Kennwert behalten.</div></div>
+    <div class="lcard"><div class="lcard-h">„Aber der U-Test vergleicht doch Mediane?“</div><div class="lcard-body">Nur wenn beide Verteilungen dieselbe Form und Streuung haben und lediglich verschoben sind. Dann verschieben sich aber Median, Mittelwert und Modus <strong>um genau denselben Betrag</strong>, und der t-Test prüft denselben Unterschied. Gilt die Annahme nicht, testet der U-Test weder Mediane noch Mittelwerte. Bei der Streuung ist sie zudem strenger als Welch, der ungleiche Varianzen erlaubt. Und wer sie mit einem weiteren Test absichern will, etwa Kolmogorov-Smirnov, steht wieder am Anfang: Nicht signifikant heißt nicht gleich.</div></div>
     <div class="lcard"><div class="lcard-h">Ungleiche Varianzen sind ein Befund</div><div class="lcard-body">Streut die Therapiegruppe nachher stärker als die Kontrollgruppe, wirkt die Therapie womöglich <strong>nicht bei allen gleich</strong>. Das ist inhaltlich interessant und kein bloßer Störfaktor. Die Streuung lässt sich auch direkt ins Modell aufnehmen, zum Beispiel mit <code>glmmTMB(y ~ gruppe, dispformula = ~ gruppe)</code>.</div></div>
     <div class="lcard"><div class="lcard-h">Und bei Regressionen?</div><div class="lcard-body">Dasselbe Prinzip: Statt zuerst Breusch-Pagan zu rechnen, kannst du heteroskedastizitätsrobuste Standardfehler (<a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-hc3" target="_blank" rel="noopener">HC3</a>) von vornherein einplanen oder die Streuung mitmodellieren. <a class="xlink" href="OLS_Regression.html" target="_blank" style="margin-top:0;padding:.15rem .5rem">→ OLS-Regression</a></div></div>
   </div>
@@ -426,8 +426,8 @@ canvas.clk{cursor:pointer}
   <div class="two-col" style="margin-bottom:.85rem">
     <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">Welche Werte sind möglich?</div><div class="lcard-body">Nur ganze Zahlen? Eine Untergrenze bei null? Ein Ende der Skala?<br><strong>Das bestimmt, welche Verteilungen infrage kommen.</strong></div></div>
     <div class="lcard" style="border-top:3px solid var(--a2)"><div class="lcard-h">Ändert sich die Streuung mit dem Mittelwert?</div><div class="lcard-body">Wo im Mittel mehr Kopfschmerztage auftreten, schwanken sie meist auch stärker.<br><strong>Das gehört ins Modell, nicht in einen Vortest.</strong></div></div>
-    <div class="lcard" style="border-top:3px solid var(--a4)"><div class="lcard-h" style="color:var(--a4)">Sind die Werte unabhängig?</div><div class="lcard-body">Kinder in Klassen oder mehrere Messungen pro Person sind es nicht. Shapiro-Wilk und Levene bemerken das nie.<br><strong>Das bestimmt die Modellstruktur:</strong> <a class="glo-link" href="MLM_interactive.html" target="_blank">Mehrebenenmodelle</a>.</div></div>
-    <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">Was beeinflusst die Werte noch?</div><div class="lcard-body">Im Fitnessstudio aus Tab 3 fehlte die Trainingserfahrung. Das zeigt kein Test, und auch in den Diagrammen ist es leicht zu übersehen.<br><strong>Das bestimmt, welche Prädiktoren infrage kommen.</strong> Welche davon ins Modell gehören, klärst du mit einem DAG (<a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Golem_Builder.html" target="_blank" rel="noopener">Golem Builder</a>).</div></div>
+    <div class="lcard" style="border-top:3px solid var(--a4)"><div class="lcard-h" style="color:var(--a4)">Sind die Werte unabhängig?</div><div class="lcard-body">Kinder in Klassen oder mehrere Messungen pro Person sind es nicht. Shapiro-Wilk und Levene prüfen das nicht.<br><strong>Das bestimmt die Modellstruktur:</strong> <a class="glo-link" href="MLM_interactive.html" target="_blank">Mehrebenenmodelle</a>.</div></div>
+    <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">Was beeinflusst die Werte noch?</div><div class="lcard-body">Im Fitnessstudio aus Tab 3 fehlte die Trainingserfahrung. Welcher Prädiktor fehlt, sagt dir kein Voraussetzungstest, und auch in den Diagrammen ist es leicht zu übersehen.<br><strong>Das bestimmt, welche Prädiktoren infrage kommen.</strong> Welche davon ins Modell gehören, klärst du mit einem DAG (<a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Golem_Builder.html" target="_blank" rel="noopener">Golem Builder</a>).</div></div>
   </div>
 
   <div class="sec-h"><span class="circ">②</span> Von den Antworten zur Likelihood</div>
@@ -453,7 +453,7 @@ canvas.clk{cursor:pointer}
   <div class="sec-h">Konzepte</div>
   <div class="lcard-grid">
     <div class="lcard"><div class="lcard-h">Ist Hinschauen nicht subjektiv?</div><div class="lcard-body">Zum Teil ja. Vergleichsbänder im QQ-Plot und simulierte Daten aus dem Modell machen das Urteil nachvollziehbar. Bei <strong>sehr kleinen Stichproben</strong> verrät aber auch das beste Diagramm wenig. Dann trägt das Vorwissen die Entscheidung, und genau deshalb gehört sie an den Anfang.</div></div>
-    <div class="lcard"><div class="lcard-h">Residuen, nicht Rohwerte</div><div class="lcard-body">Verteilungsannahmen betreffen y <em>bei gegebenen Prädiktoren</em>, beim linearen Modell also die <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-residuen" target="_blank" rel="noopener">Residuen</a>. Zwei Gruppen mit verschiedenen Mittelwerten ergeben zusammen oft eine zweigipflige Verteilung, und trotzdem kann das Modell perfekt passen.</div></div>
+    <div class="lcard"><div class="lcard-h">Residuen, nicht Rohwerte</div><div class="lcard-body">Verteilungsannahmen betreffen y <em>bei gegebenen Prädiktoren</em>, beim linearen Modell also die <strong>Fehler</strong>. Die sind nicht direkt beobachtbar, ihre Schätzung sind die <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-residuen" target="_blank" rel="noopener">Residuen</a>. Zwei Gruppen mit verschiedenen Mittelwerten ergeben zusammen oft eine zweigipflige Verteilung, und trotzdem kann das Modell perfekt passen.</div></div>
   </div>
 
   <div class="sec-h"><span class="circ">④</span> Die Quintessenz</div>
@@ -474,8 +474,8 @@ canvas.clk{cursor:pointer}
     <div class="help-sh">Alarm und Schaden (Tab 1)</div>
     <p class="help-p">Alarm ist der Anteil signifikanter Voraussetzungstests. Als zuverlässig gilt er hier ab 80 %, der üblichen Zielgröße für Power. Schaden ist der tatsächliche Fehler 1. Art des t-Tests bei nominell 5 %. Er entspricht dem Anteil der 95-%-Konfidenzintervalle, die den wahren Wert verfehlen. Als bedeutsam gilt er außerhalb von 2,5 bis 7,5 % (liberales Kriterium nach Bradley, 1978).</p>
     <p class="help-p">In der Tabelle prüft Shapiro-Wilk bei zwei Gruppen die Abweichungen vom jeweiligen Gruppenmittelwert. Beide Gruppen haben dieselbe Verteilungsform.</p>
-    <div class="help-sh">Warum die SKV zählt</div>
-    <p class="help-p">SKV steht für <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="Verteilung, die ein Kennwert (z. B. der Mittelwert) über sehr viele Stichproben gleicher Größe hätte.">Stichprobenkennwerteverteilung</a>. Der Standardfehler und der p-Wert beschreiben, wie Mittelwerte über viele Studien streuen, nicht wie einzelne Personen streuen. Streng genommen braucht die t-Verteilung zusätzlich eine passende Schätzung der Streuung. Auch sie wird mit wachsendem N zuverlässiger.</p>
+    <div class="help-sh">Wovon der p-Wert abhängt</div>
+    <p class="help-p">Der p-Wert vergleicht den t-Wert mit seiner Verteilung unter H₀, also mit den t-Werten, die ohne echten Effekt über viele Studien zu erwarten sind. Auch das ist eine <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="Verteilung, die ein Kennwert (z. B. der Mittelwert) über sehr viele Stichproben gleicher Größe hätte.">Stichprobenkennwerteverteilung</a> (SKV). Bei normalverteilten Fehlern ist sie exakt eine t-Verteilung, weil Mittelwert und Varianz dann unabhängig sind. Bei schiefen Fehlern bleiben beide auch bei großem N abhängig. Die Näherung wird trotzdem besser, weil die geschätzte Streuung immer weniger schwankt.</p>
     <div class="help-sh">Die Tests</div>
     <span class="help-formula">Shapiro-Wilk   H₀: Daten stammen aus einer Normalverteilung
 Levene         H₀: alle Gruppen haben dieselbe Varianz
@@ -485,7 +485,7 @@ Welch-t        getrennte Varianzen, angepasste df
 U-Test         H₀: beide Verteilungen sind gleich
                (reagiert auf Rangfolge, nicht Mittelwerte)</span>
     <div class="help-sh">Diagnose (Tab 3)</div>
-    <p class="help-p">Das Band im Streudiagramm ist ein näherungsweises <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Bereich, in dem eine einzelne neue Beobachtung mit vorgegebener Wahrscheinlichkeit liegt.">Prädiktionsintervall</a>: Es zeigt, wo laut Modell 95 % der Einzelwerte liegen (ohne die Unsicherheit der geschätzten Parameter). Für das passende Modell zeigen Residuen- und QQ-Plot Quantilresiduen: Jeder Wert wird über seine modellierte Verteilung in einen z-Wert übersetzt. Stimmt das Modell, sind sie standardnormalverteilt, auch bei Zähldaten. Das graue Band im QQ-Plot ist ein punktweiser 95-%-Bereich.</p>
+    <p class="help-p">Das Band im Streudiagramm ist ein näherungsweises <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Bereich, in dem eine einzelne neue Beobachtung mit vorgegebener Wahrscheinlichkeit liegt.">Prädiktionsintervall</a>: Es zeigt, wo laut Modell 95 % der Einzelwerte liegen (ohne die Unsicherheit der geschätzten Parameter). Für das passende Modell zeigen Residuen- und QQ-Plot Quantilresiduen: Jeder Wert wird über seine modellierte Verteilung in einen z-Wert übersetzt. Stimmt das Modell, sind sie annähernd standardnormalverteilt, auch bei Zähldaten. Das graue Band im QQ-Plot ist ein punktweiser 95-%-Bereich.</p>
       <div class="help-sh">Vom Bild zur Maßnahme</div>
   <div class="dtable-wrap"><table class="dtable">
     <thead><tr><th>Was du siehst</th><th>Mögliche Ursache</th><th>Was hilft</th><th>Was nicht hilft</th></tr></thead>
@@ -595,6 +595,19 @@ function clipTo(c,x,y,w,h,f){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();f()
 // Beispiel: 10 + Exp(Mittel 10) Minuten, also Mittelwert 20, SD 10, Schiefe 2; Einstichproben-t-Test gegen 20.
 // [N, Anteil Shapiro-Wilk signifikant, Fehler 1. Art des t-Tests]; Simulation in R, Alarm 4000–20000, Schaden 20000–40000 Studien je N
 const SIM=[[8,.3325,.1055],[10,.4463,.0988],[12,.5419,.0943],[15,.6764,.0897],[20,.8376,.0824],[30,.9673,.0757],[50,.9995,.0651],[100,1,.0577],[200,1,.0557],[500,1,.0532],[1000,1,.0517]];
+// Verteilung der t-Werte (Dichte × 1000) je N aus SIM, Klassenmitten −6,125 bis 4,125 in Schritten von 0,25; Simulation in R, 100000–200000 Studien je N
+const TD=[
+ [5,6,8,9,10,12,14,16,20,24,27,34,39,47,57,70,84,98,124,148,181,214,258,299,341,368,375,342,276,193,118,66,37,19,10,4,2,1,1,0,0,0],
+ [4,5,6,7,9,10,11,14,18,21,24,31,37,44,54,66,83,100,124,153,184,219,265,308,347,377,378,344,275,194,122,69,36,17,8,4,2,1,1,0,0,0],
+ [3,4,4,5,6,8,9,13,14,18,21,26,34,42,54,65,81,102,126,152,184,227,270,316,355,377,379,343,279,200,125,70,37,18,8,4,2,1,0,0,0,0],
+ [3,2,4,4,5,6,8,9,13,14,19,24,31,39,50,61,79,97,123,153,191,232,274,322,358,387,385,349,275,202,131,72,38,18,8,3,1,1,0,0,0,0],
+ [1,1,2,2,3,4,5,8,9,12,16,21,26,35,44,58,76,98,123,155,196,235,280,327,367,390,381,344,283,210,131,78,38,19,8,3,1,0,0,0,0,0],
+ [0,1,1,2,2,3,4,5,6,9,11,17,22,30,40,53,70,94,121,155,194,245,295,339,379,393,383,344,279,207,136,81,42,20,8,3,1,0,0,0,0,0],
+ [0,0,0,1,1,1,2,3,4,5,8,12,17,24,34,47,67,88,119,161,201,252,303,343,376,397,382,342,280,212,143,87,47,23,10,4,1,1,0,0,0,0],
+ [0,0,0,0,0,0,1,1,2,3,5,8,12,18,28,41,59,85,117,159,206,258,308,353,388,394,382,343,277,213,147,92,53,26,12,5,2,1,0,0,0,0],
+ [0,0,0,0,0,0,0,1,1,2,3,5,8,14,23,36,54,81,114,157,210,266,315,362,389,395,377,334,279,216,151,98,57,30,14,7,3,1,0,0,0,0],
+ [0,0,0,0,0,0,0,0,0,1,2,3,6,11,19,30,50,75,115,156,212,272,312,365,398,397,375,330,273,213,154,103,62,34,18,9,4,2,0,0,0,0],
+ [0,0,0,0,0,0,0,0,0,1,1,3,5,10,18,31,48,79,112,157,209,265,318,364,402,391,376,332,269,214,156,102,63,38,20,10,4,2,1,0,0,0]];
 let n1i=1;
 function curve(id,f,g,a,b,step,dec,mark){ // Dichte f (Fläche) und Normalverteilung g (gestrichelt)
   const s=setup(id);if(!s)return;const{c,W,H}=s,L=10,R=W-10,T=22,B=H-22,X=x=>L+(x-a)/(b-a)*(R-L),xs=[];for(let i=0;i<=500;i++)xs.push(a+(b-a)*i/500);
@@ -605,9 +618,15 @@ function curve(id,f,g,a,b,step,dec,mark){ // Dichte f (Fläche) und Normalvertei
 function draw1(){
   const [N,det,al]=SIM[n1i];$('n-val').textContent='N = '+N;$('sl-n').value=n1i;$('skv-n').textContent='N = '+N;$('sb-det').textContent=pct(det);$('sb-al').textContent=pct(al,1);
   curve('cv-raw',x=>x<10?0:Math.exp(-(x-10)/10)/10,x=>phi((x-20)/10)/10,-5,60,10,0,C.a2);
-  const se=10/Math.sqrt(N),w=4*se,st=[.25,.5,1,2,5].find(k=>2*w/k<=8)||5; // Mittelwert von N Exp-Werten: exakt Gamma(N, 10/N)
-  curve('cv-skv',x=>{const y=(x-10)*N/10;return y<=0?0:N/10*Math.exp((N-1)*Math.log(y)-y-lgam(N));},x=>phi((x-20)/se)/se,20-w,20+w,st,st<.5?2:st<1?1:0,C.a1);
+  $('skv-e').textContent=pct(al,1);drawT(N);
   drawPow();}
+function drawT(N){
+  const s=setup('cv-skv');if(!s)return;const{c,W,H}=s,L=10,R=W-10,T=22,B=H-22,df=N-1,q=qT(.975,df),X=x=>L+(x+6)/10*(R-L),h=TD[n1i],Y=v=>B-v/.42*(B-T);
+  const f=x=>{const u=(x+6.125)/.25,i=Math.min(h.length-2,Math.floor(u));return(h[i]+(u-i)*(h[i+1]-h[i]))/1000;},k=Math.exp(lgam((df+1)/2)-lgam(df/2))/Math.sqrt(df*Math.PI),g=x=>k*Math.pow(1+x*x/df,-(df+1)/2);
+  const sq=(a,b)=>Array.from({length:201},(_,i)=>a+(b-a)*i/200),fill=(a,b,al)=>{const p=sq(a,b).map(x=>[X(x),Y(f(x))]);area(c,p,p.map(r=>[r[0],B]),C.a1,al);};
+  fill(-q,q,.18);fill(-6,-q,.75);fill(q,4,.75);line(c,sq(-6,4).map(x=>[X(x),Y(f(x))]),C.a1,2.2);line(c,sq(-6,4).map(x=>[X(x),Y(g(x))]),C.ink2,1.6,[5,4]);
+  [-q,q].forEach(v=>{line(c,[[X(v),T+16],[X(v),B]],C.ink3,1);txt(c,'p < .05',X(v)+(v<0?-5:5),T+22,C.ink2,v<0?'right':'left');});
+  line(c,[[L,B],[R,B]],C.ink3,1);for(let v=-5;v<=3;v++)txt(c,fmt(v,0),X(v),B+12,C.ink3,'center');}
 function drawPow(){
   const s=setup('cv-pow');if(!s)return;const{c,W,H}=s,L=54,R=W-14,zt=6,t1=62,h1=140,t2=t1+h1+46,h2=H-t2-42;
   const lx=n=>L+14+Math.log(n/8)/Math.log(125)*(R-L-28),y1=p=>t1+h1*(1-p),y2=p=>t2+h2*(1-p/.13);
@@ -765,7 +784,7 @@ function render3(){
    <div class="plot-box"><div class="plot-title">Residuen gegen Vorhersage</div><canvas id="cv-r" style="height:260px"></canvas></div>
    <div class="plot-box"><div class="plot-title">QQ-Plot der ${good?'Quantilresiduen':'Residuen'}</div><canvas id="cv-q" style="height:260px"></canvas></div>
   </div>
-  <div class="hint" style="border-top:none;margin:-.5rem 0 .6rem">Farbiges Band: <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Bereich, in dem eine einzelne neue Beobachtung mit vorgegebener Wahrscheinlichkeit liegt.">Prädiktionsintervall</a>, hier liegen laut Modell 95 % der Einzelwerte.${good?' Residuen als Quantilresiduen, bei passendem Modell standardnormalverteilt.':''}</div>
+  <div class="hint" style="border-top:none;margin:-.5rem 0 .6rem">Farbiges Band: <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Bereich, in dem eine einzelne neue Beobachtung mit vorgegebener Wahrscheinlichkeit liegt.">Prädiktionsintervall</a>, hier liegen laut Modell 95 % der Einzelwerte.${good?' Residuen als Quantilresiduen, bei passendem Modell annähernd standardnormalverteilt.':''}</div>
   <div class="sec-h"><span class="circ">③</span> Deine Diagnose: Woran liegt es?</div>
   <div class="quiz">${CAUSES.map(id=>`<button class="opt${c.ans?(id===c.id?' good':id===c.ans?' bad':''):''}" data-id="${id}" ${c.ans?'disabled style="opacity:'+(id===c.id||id===c.ans?1:.4)+'"':''}>${nm(id)}</button>`).join('')}</div>
   ${c.ans?`<div class="verdict ${c.ans===c.id?'ok':'no'}" style="margin-top:.7rem"><strong>${c.ans===c.id?'Richtig':'Nicht ganz. Die Ursache'}: ${c.cause}.</strong> ${c.look}</div>

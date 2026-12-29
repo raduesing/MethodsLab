@@ -251,7 +251,7 @@ canvas.clk{cursor:pointer}
     </div>
     <div class="scard">
       <div class="scard-title">The line of reasoning</div>
-      <div class="sb-note"><strong>1.</strong> The assumption test checks the raw data. The t-test needs something else.<br><strong>2.</strong> That is why alarm and damage drift apart as N grows.<br><strong>3.</strong> For other violations, the alarm matches the damage just as poorly.</div>
+      <div class="sb-note"><strong>1.</strong> The assumption test looks for deviations from the assumption. It does not say whether the p-value is still right.<br><strong>2.</strong> That is why alarm and damage drift apart as N grows.<br><strong>3.</strong> For other violations, the alarm matches the damage just as poorly.</div>
     </div>
   </div>
 
@@ -312,28 +312,28 @@ canvas.clk{cursor:pointer}
     A study asks whether the mean completion time of a task differs from the norm of 20 minutes. <strong>In truth, the completion time does not differ; there is no effect.</strong> The times are clearly skewed, though: nobody finishes in under 10 minutes, and some people take very long. A t-test is planned, and Shapiro-Wilk is supposed to check normality first. Does that help?
   </div>
 
-  <div class="sec-h"><span class="circ">①</span> The test checks the wrong thing</div>
-  <p class="lead">Shapiro-Wilk checks whether the <strong>raw data</strong> are normally distributed. What mainly matters for the t-test is whether the <strong>mean</strong> is approximately normally distributed across many studies. This is the <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="The distribution a statistic (e.g. the mean) would have across very many samples of the same size.">sampling distribution</a>. Increase N with the slider: the raw data stay skewed, the sampling distribution becomes normal.</p>
+  <div class="sec-h"><span class="circ">①</span> A violated assumption does not mean a wrong result</div>
+  <p class="lead">The t-test assumes that the <strong>errors</strong> are normally distributed, that is, the deviations of the individual values from the true mean. The mean and the estimated variance are then independent, and without a true effect the t-value follows a t distribution exactly. Shapiro-Wilk looks for deviations from this assumption. But it does not say how far this moves the <strong>t-value</strong> away from the t distribution. That is what determines whether the p-value is right. Increase N with the slider: the individual values stay skewed, the t-values approach the t distribution.</p>
   <div class="two-col">
     <div class="plot-box">
-      <div class="plot-title">Raw data — what Shapiro-Wilk looks at</div>
+      <div class="plot-title">Individual values — what Shapiro-Wilk looks at</div>
       <canvas id="cv-raw" style="height:200px"></canvas>
-      <div class="hint">Times of individual people in minutes. This distribution is equally skewed at every N.</div>
+      <div class="hint">Times of individual people in minutes. This distribution is equally skewed at every N. Dashed: normal distribution.</div>
     </div>
     <div class="plot-box">
-      <div class="plot-title">Sampling distribution of the mean — what matters</div>
+      <div class="plot-title">t-values — what the p-value depends on</div>
       <canvas id="cv-skv" style="height:200px"></canvas>
-      <div class="hint">Means of many studies with <span id="skv-n"></span>. The axis range adjusts. Dashed: normal distribution.</div>
+      <div class="hint">t-values of many studies with <span id="skv-n"></span>, no true effect. Dashed: t distribution. Strongly coloured: falsely significant, <span id="skv-e"></span> in total instead of 5%.</div>
     </div>
   </div>
 
   <div class="sec-h"><span class="circ">②</span> That is why it fails twice</div>
-  <p class="lead">Two things happen as N grows: Shapiro-Wilk detects the skewed raw data ever more reliably (blue). At the same time, the sampling distribution approaches a normal distribution and the t-test becomes more accurate (red). <strong>So the alarm gets louder while the damage disappears.</strong></p>
+  <p class="lead">Two things happen as N grows: Shapiro-Wilk detects the skew ever more reliably (blue). At the same time, the t-values approach the t distribution and the Type I error approaches 5% (red). <strong>So the alarm gets louder while the damage disappears.</strong></p>
   <div class="plot-box">
     <canvas id="cv-pow" style="height:420px"></canvas>
     <div class="hint">Top: share of studies in which Shapiro-Wilk is significant (p &lt; .05). Bottom: share of studies in which the t-test is significant although there is no difference. The target is 5%; within the green band (up to 7.5%) the deviation is usually considered harmless. Red zone: the damage is larger, but the test finds the skew in fewer than 80% of studies. Purple zone: the test almost always raises the alarm, but the damage is harmless.</div>
   </div>
-  <div class="verdict"><strong>Small N:</strong> The t-test is distorted, but Shapiro-Wilk often misses the skew. “Not significant” does not mean “normally distributed”.<br><strong>Large N:</strong> Shapiro-Wilk always raises the alarm, but for the t-test the skew has become almost meaningless.</div>
+  <div class="verdict"><strong>Small N:</strong> The t-test does not keep to the 5%, but Shapiro-Wilk often misses the skew. “Not significant” does not mean “normally distributed”.<br><strong>Large N:</strong> Shapiro-Wilk always raises the alarm, but for the t-test the skew has become almost meaningless.</div>
 
   <div class="sec-h"><span class="circ">③</span> Other violations, same problem</div>
   <p class="lead">Whether a violation does harm depends on its type and on the design. The alarm of the assumption test does not tell you.</p>
@@ -350,8 +350,8 @@ canvas.clk{cursor:pointer}
 
   <div class="sec-h">Concepts</div>
   <div class="lcard-grid">
-    <div class="lcard"><div class="lcard-h">Sufficient, but not necessary</div><div class="lcard-body">If the raw data are normally distributed <strong>within the groups</strong>, the <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="The distribution a statistic (e.g. the mean) would have across very many samples of the same size.">sampling distribution</a> of the means is normal too, at every N. Normal raw data are therefore a <strong>sufficient</strong> condition. They are not a <strong>necessary</strong> one: non-normal data can also produce an approximately normal sampling distribution. Concluding from skewed raw data that the t-test is not permissible confuses the two.</div></div>
-    <div class="lcard"><div class="lcard-h">Why does a large N help?</div><div class="lcard-body">Because of the <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-zentraler-grenzwertsatz" target="_blank" rel="noopener">central limit theorem</a>: with independent observations and finite variance, the sampling distribution approaches a normal distribution as N grows. This holds not only for single means but also for <strong>mean differences</strong> and, under the usual conditions, for <strong>regression coefficients</strong>. How much N is needed depends on how skewed the data are.</div></div>
+    <div class="lcard"><div class="lcard-h">Exact or good enough?</div><div class="lcard-body">If the errors are normally distributed, independent and equally spread in all groups, the t-value without a true effect follows a t distribution <strong>exactly</strong>, at every N. In a group comparison, normally distributed errors means that the values are normally distributed <strong>within the groups</strong>, not across all people. For a usable p-value, however, it is often enough if this holds <strong>approximately</strong>. Concluding from skewed data that the t-test is not permissible confuses the two.</div></div>
+    <div class="lcard"><div class="lcard-h">Why does a large N help?</div><div class="lcard-body">For two reasons. First, because of the <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-zentraler-grenzwertsatz" target="_blank" rel="noopener">central limit theorem</a>: with independent observations and finite variance, the <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="The distribution a statistic (e.g. the mean) would have across very many samples of the same size.">sampling distribution</a> of the mean approaches a normal distribution as N grows. This holds not only for single means but also for <strong>mean differences</strong> and, under the usual conditions, for <strong>regression coefficients</strong>. Second, the <strong>spread</strong> is estimated ever more precisely, and it enters the t-value too. How much N is needed depends on how skewed the data are.</div></div>
     <div class="lcard"><div class="lcard-h">The wrong null hypothesis</div><div class="lcard-body">The null hypothesis is “exactly normally distributed” or “exactly equal variances”. For real data, this is practically never true. Whether the test <em>notices</em> is mainly a question of <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-power" target="_blank" rel="noopener">power</a>. <strong>A significant result shows that the deviation is detectable, not that it is important.</strong></div></div>
     <div class="lcard"><div class="lcard-h">Where a large N does not help</div><div class="lcard-body">The central limit theorem repairs the shape of the sampling distribution, not the model. Unequal variances combined with unequal group sizes distort Student's t-test at every N. Overlooked groups, curved relationships or impossible predictions for count data do not disappear with more data either: tab <span class="circ" style="font-size:1.5em">③</span>.</div></div>
   </div>
@@ -397,8 +397,8 @@ canvas.clk{cursor:pointer}
   <div class="sec-h">Concepts</div>
   <div class="lcard-grid">
     <div class="lcard"><div class="lcard-h">Welch as the default</div><div class="lcard-body">If the variances are equal, Welch usually loses hardly any power compared with Student. If they are unequal, Welch keeps the error rate much closer to its target. So there is little to decide, and the preliminary test becomes unnecessary. In R, Welch is already the default: <code>t.test(y ~ group)</code>. Welch is no guarantee: with tiny groups, or strongly skewed data and unequal group sizes, it becomes inaccurate too. What helps then is a more suitable likelihood, not a preliminary test.</div></div>
-    <div class="lcard"><div class="lcard-h">What instead of the U test?</div><div class="lcard-body"><strong>Keep the question and adapt the model.</strong> Welch is often enough because the <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="The distribution a statistic (e.g. the mean) would have across very many samples of the same size.">sampling distribution</a> is approximately normal (tab 1). Otherwise: a bootstrap interval for the mean difference, a Student-t likelihood for outliers, gamma, log-normal or negative binomial for skewed values and counts, an ordinal model for ratings. These models provide effect sizes and can be extended with covariates and interactions. Bootstrap and permutation tests are also called “nonparametric”, but they are not the same as rank tests: they can keep the mean difference as their statistic.</div></div>
-    <div class="lcard"><div class="lcard-h">“But doesn't the U test compare medians?”</div><div class="lcard-body">Only if both distributions have the same shape and spread and are merely shifted. But then the median, mean and mode shift <strong>by exactly the same amount</strong>, and the t-test tests the same difference. If the assumption does not hold, the U test tests neither medians nor means. It is also stricter than Welch's assumption, which allows unequal variances. And anyone trying to back it up with yet another test, such as Kolmogorov-Smirnov, is back at square one: not significant does not mean equal.</div></div>
+    <div class="lcard"><div class="lcard-h">What instead of the U test?</div><div class="lcard-body"><strong>Keep the question and adapt the model.</strong> Welch is often enough because, with a sufficiently large N, its t-value approximately follows a t distribution (tab 1). Otherwise: a bootstrap interval for the mean difference, a Student-t likelihood for outliers, gamma, log-normal or negative binomial for skewed values and counts, an ordinal model for ratings. These models provide effect sizes and can be extended with covariates and interactions. Bootstrap and permutation tests are also called “nonparametric”, but they are not the same as rank tests: they can keep the mean difference as their statistic.</div></div>
+    <div class="lcard"><div class="lcard-h">“But doesn't the U test compare medians?”</div><div class="lcard-body">Only if both distributions have the same shape and spread and are merely shifted. But then the median, mean and mode shift <strong>by exactly the same amount</strong>, and the t-test tests the same difference. If the assumption does not hold, the U test tests neither medians nor means. Regarding the spread, it is also stricter than Welch, which allows unequal variances. And anyone trying to back it up with yet another test, such as Kolmogorov-Smirnov, is back at square one: not significant does not mean equal.</div></div>
     <div class="lcard"><div class="lcard-h">Unequal variances are a finding</div><div class="lcard-body">If the therapy group varies more than the control group afterwards, the therapy may <strong>not work equally for everyone</strong>. That is interesting in its own right and not just a nuisance. You can also include the spread directly in the model, for example with <code>glmmTMB(y ~ group, dispformula = ~ group)</code>.</div></div>
     <div class="lcard"><div class="lcard-h">What about regressions?</div><div class="lcard-body">The same principle: instead of running Breusch-Pagan first, you can plan for heteroscedasticity-robust standard errors (<a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-hc3" target="_blank" rel="noopener">HC3</a>) from the outset, or model the spread as well. <a class="xlink" href="OLS_Regression.html" target="_blank" style="margin-top:0;padding:.15rem .5rem">→ OLS Regression</a></div></div>
   </div>
@@ -426,8 +426,8 @@ canvas.clk{cursor:pointer}
   <div class="two-col" style="margin-bottom:.85rem">
     <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">Which values are possible?</div><div class="lcard-body">Only whole numbers? A lower limit at zero? An end to the scale?<br><strong>This determines which distributions are options.</strong></div></div>
     <div class="lcard" style="border-top:3px solid var(--a2)"><div class="lcard-h">Does the spread change with the mean?</div><div class="lcard-body">Where there are more headache days on average, they usually vary more as well.<br><strong>This belongs in the model, not in a preliminary test.</strong></div></div>
-    <div class="lcard" style="border-top:3px solid var(--a4)"><div class="lcard-h" style="color:var(--a4)">Are the values independent?</div><div class="lcard-body">Children in classes or several measurements per person are not. Shapiro-Wilk and Levene never notice.<br><strong>This determines the model structure:</strong> <a class="glo-link" href="MLM_interactive.html" target="_blank">multilevel models</a>.</div></div>
-    <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">What else influences the values?</div><div class="lcard-body">In the gym from tab 3, training experience was missing. No test shows this, and it is easy to miss in the charts too.<br><strong>This determines which predictors are options.</strong> A DAG helps you work out which of them belong in the model (<a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Golem_Builder.html" target="_blank" rel="noopener">Golem Builder</a>).</div></div>
+    <div class="lcard" style="border-top:3px solid var(--a4)"><div class="lcard-h" style="color:var(--a4)">Are the values independent?</div><div class="lcard-body">Children in classes or several measurements per person are not. Shapiro-Wilk and Levene do not check this.<br><strong>This determines the model structure:</strong> <a class="glo-link" href="MLM_interactive.html" target="_blank">multilevel models</a>.</div></div>
+    <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">What else influences the values?</div><div class="lcard-body">In the gym from tab 3, training experience was missing. No assumption test tells you which predictor is missing, and it is easy to miss in the charts too.<br><strong>This determines which predictors are options.</strong> A DAG helps you work out which of them belong in the model (<a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Golem_Builder.html" target="_blank" rel="noopener">Golem Builder</a>).</div></div>
   </div>
 
   <div class="sec-h"><span class="circ">②</span> From the answers to the likelihood</div>
@@ -453,7 +453,7 @@ canvas.clk{cursor:pointer}
   <div class="sec-h">Concepts</div>
   <div class="lcard-grid">
     <div class="lcard"><div class="lcard-h">Isn't looking subjective?</div><div class="lcard-body">Partly, yes. Reference bands in the QQ plot and data simulated from the model make the judgement transparent. With <strong>very small samples</strong>, however, even the best chart reveals little. Prior knowledge then carries the decision, and that is exactly why it belongs at the start.</div></div>
-    <div class="lcard"><div class="lcard-h">Residuals, not raw values</div><div class="lcard-body">Distributional assumptions concern y <em>given the predictors</em>, so in the linear model they concern the <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-residuen" target="_blank" rel="noopener">residuals</a>. Two groups with different means often form a bimodal distribution when combined, and the model can still fit perfectly.</div></div>
+    <div class="lcard"><div class="lcard-h">Residuals, not raw values</div><div class="lcard-body">Distributional assumptions concern y <em>given the predictors</em>, so in the linear model they concern the <strong>errors</strong>. These cannot be observed directly; the <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-residuen" target="_blank" rel="noopener">residuals</a> are their estimates. Two groups with different means often form a bimodal distribution when combined, and the model can still fit perfectly.</div></div>
   </div>
 
   <div class="sec-h"><span class="circ">④</span> The bottom line</div>
@@ -474,8 +474,8 @@ canvas.clk{cursor:pointer}
     <div class="help-sh">Alarm and damage (tab 1)</div>
     <p class="help-p">Alarm is the share of significant assumption tests. Here it counts as reliable from 80%, the usual target for power. Damage is the actual Type I error of the t-test at a nominal 5%. It equals the share of 95% confidence intervals that miss the true value. It counts as substantial outside 2.5 to 7.5% (Bradley's liberal criterion, 1978).</p>
     <p class="help-p">In the table, for two groups, Shapiro-Wilk checks the deviations from the respective group mean. Both groups have the same distribution shape.</p>
-    <div class="help-sh">Why the sampling distribution counts</div>
-    <p class="help-p">The standard error and the p-value describe how means vary across many studies, not how individual people vary. This is what the <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="The distribution a statistic (e.g. the mean) would have across very many samples of the same size.">sampling distribution</a> captures. Strictly speaking, the t distribution also needs a suitable estimate of the spread. That estimate becomes more reliable as N grows, too.</p>
+    <div class="help-sh">What the p-value depends on</div>
+    <p class="help-p">The p-value compares the t-value with its distribution under H₀, that is, with the t-values expected across many studies without a true effect. This is a <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="The distribution a statistic (e.g. the mean) would have across very many samples of the same size.">sampling distribution</a> too. With normally distributed errors it is exactly a t distribution, because the mean and the variance are then independent. With skewed errors, the two remain dependent even at large N. The approximation still improves because the estimated spread fluctuates less and less.</p>
     <div class="help-sh">The tests</div>
     <span class="help-formula">Shapiro-Wilk   H₀: data come from a normal distribution
 Levene         H₀: all groups have the same variance
@@ -485,7 +485,7 @@ Welch's t      separate variances, adjusted df
 U test         H₀: both distributions are equal
                (responds to rank order, not means)</span>
     <div class="help-sh">Diagnosis (tab 3)</div>
-    <p class="help-p">The band in the scatter plot is an approximate <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Range in which a single new observation is expected to fall with a given probability.">prediction interval</a>: it shows where 95% of individual values lie according to the model (ignoring the uncertainty of the estimated parameters). For the suitable model, the residual and QQ plots show quantile residuals: each value is converted into a z-value via its modelled distribution. If the model is correct, they follow a standard normal distribution, even for count data. The grey band in the QQ plot is a pointwise 95% range.</p>
+    <p class="help-p">The band in the scatter plot is an approximate <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Range in which a single new observation is expected to fall with a given probability.">prediction interval</a>: it shows where 95% of individual values lie according to the model (ignoring the uncertainty of the estimated parameters). For the suitable model, the residual and QQ plots show quantile residuals: each value is converted into a z-value via its modelled distribution. If the model is correct, they approximately follow a standard normal distribution, even for count data. The grey band in the QQ plot is a pointwise 95% range.</p>
     <div class="help-sh">From picture to remedy</div>
   <div class="dtable-wrap"><table class="dtable">
     <thead><tr><th>What you see</th><th>Possible cause</th><th>What helps</th><th>What does not help</th></tr></thead>
@@ -595,6 +595,19 @@ function clipTo(c,x,y,w,h,f){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();f()
 // Example: 10 + Exp(mean 10) minutes, i.e. mean 20, SD 10, skewness 2; one-sample t-test against 20.
 // [N, share Shapiro-Wilk significant, Type I error of the t-test]; simulation in R, alarm 4000–20000, damage 20000–40000 studies each N
 const SIM=[[8,.3325,.1055],[10,.4463,.0988],[12,.5419,.0943],[15,.6764,.0897],[20,.8376,.0824],[30,.9673,.0757],[50,.9995,.0651],[100,1,.0577],[200,1,.0557],[500,1,.0532],[1000,1,.0517]];
+// distribution of the t-values (density × 1000) for each N in SIM, bin centres −6.125 to 4.125 in steps of 0.25; simulation in R, 100000–200000 studies each N
+const TD=[
+ [5,6,8,9,10,12,14,16,20,24,27,34,39,47,57,70,84,98,124,148,181,214,258,299,341,368,375,342,276,193,118,66,37,19,10,4,2,1,1,0,0,0],
+ [4,5,6,7,9,10,11,14,18,21,24,31,37,44,54,66,83,100,124,153,184,219,265,308,347,377,378,344,275,194,122,69,36,17,8,4,2,1,1,0,0,0],
+ [3,4,4,5,6,8,9,13,14,18,21,26,34,42,54,65,81,102,126,152,184,227,270,316,355,377,379,343,279,200,125,70,37,18,8,4,2,1,0,0,0,0],
+ [3,2,4,4,5,6,8,9,13,14,19,24,31,39,50,61,79,97,123,153,191,232,274,322,358,387,385,349,275,202,131,72,38,18,8,3,1,1,0,0,0,0],
+ [1,1,2,2,3,4,5,8,9,12,16,21,26,35,44,58,76,98,123,155,196,235,280,327,367,390,381,344,283,210,131,78,38,19,8,3,1,0,0,0,0,0],
+ [0,1,1,2,2,3,4,5,6,9,11,17,22,30,40,53,70,94,121,155,194,245,295,339,379,393,383,344,279,207,136,81,42,20,8,3,1,0,0,0,0,0],
+ [0,0,0,1,1,1,2,3,4,5,8,12,17,24,34,47,67,88,119,161,201,252,303,343,376,397,382,342,280,212,143,87,47,23,10,4,1,1,0,0,0,0],
+ [0,0,0,0,0,0,1,1,2,3,5,8,12,18,28,41,59,85,117,159,206,258,308,353,388,394,382,343,277,213,147,92,53,26,12,5,2,1,0,0,0,0],
+ [0,0,0,0,0,0,0,1,1,2,3,5,8,14,23,36,54,81,114,157,210,266,315,362,389,395,377,334,279,216,151,98,57,30,14,7,3,1,0,0,0,0],
+ [0,0,0,0,0,0,0,0,0,1,2,3,6,11,19,30,50,75,115,156,212,272,312,365,398,397,375,330,273,213,154,103,62,34,18,9,4,2,0,0,0,0],
+ [0,0,0,0,0,0,0,0,0,1,1,3,5,10,18,31,48,79,112,157,209,265,318,364,402,391,376,332,269,214,156,102,63,38,20,10,4,2,1,0,0,0]];
 let n1i=1;
 function curve(id,f,g,a,b,step,dec,mark){ // density f (area) and normal distribution g (dashed)
   const s=setup(id);if(!s)return;const{c,W,H}=s,L=10,R=W-10,T=22,B=H-22,X=x=>L+(x-a)/(b-a)*(R-L),xs=[];for(let i=0;i<=500;i++)xs.push(a+(b-a)*i/500);
@@ -605,9 +618,15 @@ function curve(id,f,g,a,b,step,dec,mark){ // density f (area) and normal distrib
 function draw1(){
   const [N,det,al]=SIM[n1i];$('n-val').textContent='N = '+N;$('sl-n').value=n1i;$('skv-n').textContent='N = '+N;$('sb-det').textContent=pct(det);$('sb-al').textContent=pct(al,1);
   curve('cv-raw',x=>x<10?0:Math.exp(-(x-10)/10)/10,x=>phi((x-20)/10)/10,-5,60,10,0,C.a2);
-  const se=10/Math.sqrt(N),w=4*se,st=[.25,.5,1,2,5].find(k=>2*w/k<=8)||5; // mean of N Exp values: exactly Gamma(N, 10/N)
-  curve('cv-skv',x=>{const y=(x-10)*N/10;return y<=0?0:N/10*Math.exp((N-1)*Math.log(y)-y-lgam(N));},x=>phi((x-20)/se)/se,20-w,20+w,st,st<.5?2:st<1?1:0,C.a1);
+  $('skv-e').textContent=pct(al,1);drawT(N);
   drawPow();}
+function drawT(N){
+  const s=setup('cv-skv');if(!s)return;const{c,W,H}=s,L=10,R=W-10,T=22,B=H-22,df=N-1,q=qT(.975,df),X=x=>L+(x+6)/10*(R-L),h=TD[n1i],Y=v=>B-v/.42*(B-T);
+  const f=x=>{const u=(x+6.125)/.25,i=Math.min(h.length-2,Math.floor(u));return(h[i]+(u-i)*(h[i+1]-h[i]))/1000;},k=Math.exp(lgam((df+1)/2)-lgam(df/2))/Math.sqrt(df*Math.PI),g=x=>k*Math.pow(1+x*x/df,-(df+1)/2);
+  const sq=(a,b)=>Array.from({length:201},(_,i)=>a+(b-a)*i/200),fill=(a,b,al)=>{const p=sq(a,b).map(x=>[X(x),Y(f(x))]);area(c,p,p.map(r=>[r[0],B]),C.a1,al);};
+  fill(-q,q,.18);fill(-6,-q,.75);fill(q,4,.75);line(c,sq(-6,4).map(x=>[X(x),Y(f(x))]),C.a1,2.2);line(c,sq(-6,4).map(x=>[X(x),Y(g(x))]),C.ink2,1.6,[5,4]);
+  [-q,q].forEach(v=>{line(c,[[X(v),T+16],[X(v),B]],C.ink3,1);txt(c,'p < .05',X(v)+(v<0?-5:5),T+22,C.ink2,v<0?'right':'left');});
+  line(c,[[L,B],[R,B]],C.ink3,1);for(let v=-5;v<=3;v++)txt(c,fmt(v,0),X(v),B+12,C.ink3,'center');}
 function drawPow(){
   const s=setup('cv-pow');if(!s)return;const{c,W,H}=s,L=54,R=W-14,zt=6,t1=62,h1=140,t2=t1+h1+46,h2=H-t2-42;
   const lx=n=>L+14+Math.log(n/8)/Math.log(125)*(R-L-28),y1=p=>t1+h1*(1-p),y2=p=>t2+h2*(1-p/.13);
@@ -765,7 +784,7 @@ function render3(){
    <div class="plot-box"><div class="plot-title">Residuals vs. prediction</div><canvas id="cv-r" style="height:260px"></canvas></div>
    <div class="plot-box"><div class="plot-title">QQ plot of the ${good?'quantile residuals':'residuals'}</div><canvas id="cv-q" style="height:260px"></canvas></div>
   </div>
-  <div class="hint" style="border-top:none;margin:-.5rem 0 .6rem">Coloured band: <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Range in which a single new observation is expected to fall with a given probability.">prediction interval</a>; according to the model, 95% of individual values lie here.${good?' Residuals shown as quantile residuals, standard normal if the model fits.':''}</div>
+  <div class="hint" style="border-top:none;margin:-.5rem 0 .6rem">Coloured band: <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Range in which a single new observation is expected to fall with a given probability.">prediction interval</a>; according to the model, 95% of individual values lie here.${good?' Residuals shown as quantile residuals, approximately standard normal if the model fits.':''}</div>
   <div class="sec-h"><span class="circ">③</span> Your diagnosis: what is the cause?</div>
   <div class="quiz">${CAUSES.map(id=>`<button class="opt${c.ans?(id===c.id?' good':id===c.ans?' bad':''):''}" data-id="${id}" ${c.ans?'disabled style="opacity:'+(id===c.id||id===c.ans?1:.4)+'"':''}>${nm(id)}</button>`).join('')}</div>
   ${c.ans?`<div class="verdict ${c.ans===c.id?'ok':'no'}" style="margin-top:.7rem"><strong>${c.ans===c.id?'Correct':'Not quite. The cause'}: ${c.cause}.</strong> ${c.look}</div>
