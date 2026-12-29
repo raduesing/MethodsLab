@@ -225,7 +225,7 @@ canvas.clk{cursor:pointer}
     <strong><span class="circ">①</span> Double failure</strong> — why the test reports too little at small N and too much at large N.<br>
     <strong><span class="circ">②</span> Test as a switch</strong> — what happens when a preliminary test decides which procedure is used.<br>
     <strong><span class="circ">③</span> Same p-value, six causes</strong> — six datasets with identical test results that need six different solutions.<br>
-    <strong><span class="circ">④</span> Decide beforehand</strong> — three questions that lead to a suitable likelihood before any data are collected.
+    <strong><span class="circ">④</span> Decide beforehand</strong> — four questions that lead to a suitable model before any data are collected.
     <div class="ib-head ib-head2">What to watch for</div>
     This tool does not say that assumptions are irrelevant. It says that a significance test is the wrong instrument for judging them.
   </div>
@@ -235,7 +235,7 @@ canvas.clk{cursor:pointer}
   <button class="mod-tab active" data-tab="1"><span class="tab-num">①</span><span><span class="tab-title">Double failure</span><span class="tab-sub">Alarm and damage don't match</span></span></button>
   <button class="mod-tab" data-tab="2"><span class="tab-num">②</span><span><span class="tab-title">Test as a switch</span><span class="tab-sub">Levene picks the t-test</span></span></button>
   <button class="mod-tab" data-tab="3"><span class="tab-num">③</span><span><span class="tab-title">Same p-value, six causes</span><span class="tab-sub">Make the diagnosis yourself</span></span></button>
-  <button class="mod-tab" data-tab="4"><span class="tab-num">④</span><span><span class="tab-title">Decide beforehand</span><span class="tab-sub">Three questions, no pre-test</span></span></button>
+  <button class="mod-tab" data-tab="4"><span class="tab-num">④</span><span><span class="tab-title">Decide beforehand</span><span class="tab-sub">Four questions, no pre-test</span></span></button>
 </div></div>
 
 <div id="app">
@@ -298,7 +298,7 @@ canvas.clk{cursor:pointer}
     </div>
     <div class="scard">
       <div class="scard-title">The line of reasoning</div>
-      <div class="sb-note"><strong>1.</strong> Three questions can be answered without data.<br><strong>2.</strong> The answers show whether a normal model can fit and what else is an option.<br><strong>3.</strong> After data collection, you look at whether the model fits.<br><strong>4.</strong> The bottom line: what counts is what the problem is, not just that there is one.</div>
+      <div class="sb-note"><strong>1.</strong> Four questions can be answered without data.<br><strong>2.</strong> The answers show whether a normal model can fit and what else is an option.<br><strong>3.</strong> After data collection, you look at whether the model fits.<br><strong>4.</strong> The bottom line: what counts is what the problem is, not just that there is one.</div>
     </div>
   </div>
 </div>
@@ -419,14 +419,15 @@ canvas.clk{cursor:pointer}
 <div class="mod-panel" id="mod4">
   <div class="story-box">
     <div class="story-lbl">📋 You already know most of it beforehand</div>
-    In tab 3, the charts revealed what was going on. But much of it was clear before the first value came in: headache days are counted, reaction times are never negative. Instead of asking afterwards “Is the assumption violated?”, ask beforehand: <strong>“How do these data come about?”</strong>
+    In tab 3, in most cases the charts revealed what was going on. But much of it was clear before the first value came in: headache days are counted, reaction times are never negative. Instead of asking afterwards “Is the assumption violated?”, ask beforehand: <strong>“How do these data come about?”</strong>
   </div>
 
-  <div class="sec-h"><span class="circ">①</span> Three questions before data collection</div>
-  <div class="three-col" style="margin-bottom:.85rem">
+  <div class="sec-h"><span class="circ">①</span> Four questions before data collection</div>
+  <div class="two-col" style="margin-bottom:.85rem">
     <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">Which values are possible?</div><div class="lcard-body">Only whole numbers? A lower limit at zero? An end to the scale?<br><strong>This determines which distributions are options.</strong></div></div>
     <div class="lcard" style="border-top:3px solid var(--a2)"><div class="lcard-h">Does the spread change with the mean?</div><div class="lcard-body">Where there are more headache days on average, they usually vary more as well.<br><strong>This belongs in the model, not in a preliminary test.</strong></div></div>
     <div class="lcard" style="border-top:3px solid var(--a4)"><div class="lcard-h" style="color:var(--a4)">Are the values independent?</div><div class="lcard-body">Children in classes or several measurements per person are not. Shapiro-Wilk and Levene never notice.<br><strong>This determines the model structure:</strong> <a class="glo-link" href="MLM_interactive.html" target="_blank">multilevel models</a>.</div></div>
+    <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">What else influences the values?</div><div class="lcard-body">In the gym from tab 3, training experience was missing. No test shows this, and it is easy to miss in the charts too.<br><strong>This determines which predictors are options.</strong> A DAG helps you work out which of them belong in the model (<a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Golem_Builder.html" target="_blank" rel="noopener">Golem Builder</a>).</div></div>
   </div>
 
   <div class="sec-h"><span class="circ">②</span> From the answers to the likelihood</div>
@@ -724,9 +725,9 @@ const CASES=[
   fit(d){const f=ols(d.x.map((v,i)=>[1,v,d.g[i]]),d.y),m=(x,g)=>f.b[0]+f.b[1]*x+f.b[2]*g,q=qT(.975,f.df);
     return{m:x=>m(x,0),m2:x=>m(x,1),lo:x=>m(x,0)-1.96*f.s,hi:x=>m(x,0)+1.96*f.s,lo2:x=>m(x,1)-1.96*f.s,hi2:x=>m(x,1)+1.96*f.s,mu:f.fit,z:d.y.map((v,i)=>(v-f.fit[i])/f.s),
       eff:`${fmt(f.b[1],2)} per hour [${fmt(f.b[1]-q*f.se[1],2)}; ${fmt(f.b[1]+q*f.se[1],2)}], experienced + ${fmt(f.b[2],1)} kg`};},
-  cause:'Overlooked group',look:'Two parallel stripes: some of the people are consistently higher.',
+  cause:'Overlooked group',look:'A difficult case: you only recognise two parallel stripes once the groups are coloured. In the standard model, the point cloud looks almost inconspicuous.',
   sol:'<strong>Add the missing predictor.</strong> Within the beginners and within the experienced members, the residuals are inconspicuous. The deviation arises only because two groups were mixed.',
-  wrong:'No transformation and no other distribution will tell you that training experience is missing. Only someone who knows the study knows that.',mname:'Model with experience',r:'lm(strength ~ training + experience)'},
+  wrong:'<strong>Here, even looking reaches its limits.</strong> Shapiro-Wilk only shows <em>that</em> something deviates, not what. And if you do not think of two groups, you can easily miss them in the plots too. A transformation or another distribution does not fix this. Only someone who understands how the data come about will notice that training experience is missing (tab 4).',mname:'Model with experience',r:'lm(strength ~ training + experience)'},
  {id:'logn',seed:817,xl:'Difficulty (0–10)',yl:'Reaction time in ms',dec:0,
   story:'One hundred people each solve one task of varying difficulty. Their reaction time is measured in milliseconds.',
   gen:(R,x)=>Math.exp(6.2+.09*x+.27*R.n()),

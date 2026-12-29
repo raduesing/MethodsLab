@@ -225,7 +225,7 @@ canvas.clk{cursor:pointer}
     <strong><span class="circ">①</span> Doppeltes Versagen</strong> — warum der Test bei kleinem N zu wenig und bei großem N zu viel meldet.<br>
     <strong><span class="circ">②</span> Test als Weiche</strong> — was passiert, wenn ein Vortest über das Verfahren entscheidet.<br>
     <strong><span class="circ">③</span> Gleicher p-Wert, sechs Ursachen</strong> — sechs Datensätze mit identischem Testergebnis, die sechs verschiedene Lösungen brauchen.<br>
-    <strong><span class="circ">④</span> Vorher entscheiden</strong> — drei Fragen, die schon vor der Erhebung zur passenden Likelihood führen.
+    <strong><span class="circ">④</span> Vorher entscheiden</strong> — vier Fragen, die schon vor der Erhebung zum passenden Modell führen.
     <div class="ib-head ib-head2">Worauf achten?</div>
     Das Tool sagt nicht, dass Voraussetzungen egal sind. Es sagt, dass ein Signifikanztest das falsche Werkzeug ist, um sie zu beurteilen.
   </div>
@@ -235,7 +235,7 @@ canvas.clk{cursor:pointer}
   <button class="mod-tab active" data-tab="1"><span class="tab-num">①</span><span><span class="tab-title">Doppeltes Versagen</span><span class="tab-sub">Alarm und Schaden passen nicht zusammen</span></span></button>
   <button class="mod-tab" data-tab="2"><span class="tab-num">②</span><span><span class="tab-title">Test als Weiche</span><span class="tab-sub">Levene entscheidet über den t-Test</span></span></button>
   <button class="mod-tab" data-tab="3"><span class="tab-num">③</span><span><span class="tab-title">Gleicher p-Wert, sechs Ursachen</span><span class="tab-sub">Diagnose zum Selbermachen</span></span></button>
-  <button class="mod-tab" data-tab="4"><span class="tab-num">④</span><span><span class="tab-title">Vorher entscheiden</span><span class="tab-sub">Drei Fragen statt Vortest</span></span></button>
+  <button class="mod-tab" data-tab="4"><span class="tab-num">④</span><span><span class="tab-title">Vorher entscheiden</span><span class="tab-sub">Vier Fragen statt Vortest</span></span></button>
 </div></div>
 
 <div id="app">
@@ -298,7 +298,7 @@ canvas.clk{cursor:pointer}
     </div>
     <div class="scard">
       <div class="scard-title">Der Gedankengang</div>
-      <div class="sb-note"><strong>1.</strong> Drei Fragen lassen sich ohne Daten beantworten.<br><strong>2.</strong> Die Antworten zeigen, ob ein Normalmodell passen kann und was sonst infrage kommt.<br><strong>3.</strong> Nach der Erhebung schaust du nach, ob das Modell passt.<br><strong>4.</strong> Quintessenz: Entscheidend ist, was das Problem ist, nicht nur, dass es eins gibt.</div>
+      <div class="sb-note"><strong>1.</strong> Vier Fragen lassen sich ohne Daten beantworten.<br><strong>2.</strong> Die Antworten zeigen, ob ein Normalmodell passen kann und was sonst infrage kommt.<br><strong>3.</strong> Nach der Erhebung schaust du nach, ob das Modell passt.<br><strong>4.</strong> Quintessenz: Entscheidend ist, was das Problem ist, nicht nur, dass es eins gibt.</div>
     </div>
   </div>
 </div>
@@ -419,14 +419,15 @@ canvas.clk{cursor:pointer}
 <div class="mod-panel" id="mod4">
   <div class="story-box">
     <div class="story-lbl">📋 Das meiste weißt du schon vorher</div>
-    In Tab 3 haben die Diagramme verraten, was los ist. Vieles davon war aber schon klar, bevor der erste Wert vorlag: Kopfschmerztage werden gezählt, Reaktionszeiten sind nie negativ. Statt hinterher zu fragen „Ist die Voraussetzung verletzt?“, frag vorher: <strong>„Wie entstehen diese Daten?“</strong>
+    In Tab 3 haben die Diagramme meist verraten, was los ist. Vieles davon war aber schon klar, bevor der erste Wert vorlag: Kopfschmerztage werden gezählt, Reaktionszeiten sind nie negativ. Statt hinterher zu fragen „Ist die Voraussetzung verletzt?“, frag vorher: <strong>„Wie entstehen diese Daten?“</strong>
   </div>
 
-  <div class="sec-h"><span class="circ">①</span> Drei Fragen vor der Erhebung</div>
-  <div class="three-col" style="margin-bottom:.85rem">
+  <div class="sec-h"><span class="circ">①</span> Vier Fragen vor der Erhebung</div>
+  <div class="two-col" style="margin-bottom:.85rem">
     <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">Welche Werte sind möglich?</div><div class="lcard-body">Nur ganze Zahlen? Eine Untergrenze bei null? Ein Ende der Skala?<br><strong>Das bestimmt, welche Verteilungen infrage kommen.</strong></div></div>
     <div class="lcard" style="border-top:3px solid var(--a2)"><div class="lcard-h">Ändert sich die Streuung mit dem Mittelwert?</div><div class="lcard-body">Wo im Mittel mehr Kopfschmerztage auftreten, schwanken sie meist auch stärker.<br><strong>Das gehört ins Modell, nicht in einen Vortest.</strong></div></div>
     <div class="lcard" style="border-top:3px solid var(--a4)"><div class="lcard-h" style="color:var(--a4)">Sind die Werte unabhängig?</div><div class="lcard-body">Kinder in Klassen oder mehrere Messungen pro Person sind es nicht. Shapiro-Wilk und Levene bemerken das nie.<br><strong>Das bestimmt die Modellstruktur:</strong> <a class="glo-link" href="MLM_interactive.html" target="_blank">Mehrebenenmodelle</a>.</div></div>
+    <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">Was beeinflusst die Werte noch?</div><div class="lcard-body">Im Fitnessstudio aus Tab 3 fehlte die Trainingserfahrung. Das zeigt kein Test, und auch in den Diagrammen ist es leicht zu übersehen.<br><strong>Das bestimmt, welche Prädiktoren infrage kommen.</strong> Welche davon ins Modell gehören, klärst du mit einem DAG (<a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Golem_Builder.html" target="_blank" rel="noopener">Golem Builder</a>).</div></div>
   </div>
 
   <div class="sec-h"><span class="circ">②</span> Von den Antworten zur Likelihood</div>
@@ -724,9 +725,9 @@ const CASES=[
   fit(d){const f=ols(d.x.map((v,i)=>[1,v,d.g[i]]),d.y),m=(x,g)=>f.b[0]+f.b[1]*x+f.b[2]*g,q=qT(.975,f.df);
     return{m:x=>m(x,0),m2:x=>m(x,1),lo:x=>m(x,0)-1.96*f.s,hi:x=>m(x,0)+1.96*f.s,lo2:x=>m(x,1)-1.96*f.s,hi2:x=>m(x,1)+1.96*f.s,mu:f.fit,z:d.y.map((v,i)=>(v-f.fit[i])/f.s),
       eff:`${fmt(f.b[1],2)} pro Stunde [${fmt(f.b[1]-q*f.se[1],2)}; ${fmt(f.b[1]+q*f.se[1],2)}], Erfahrene + ${fmt(f.b[2],1)} kg`};},
-  cause:'Übersehene Gruppe',look:'Zwei parallele Streifen: Ein Teil der Personen liegt durchgehend höher.',
+  cause:'Übersehene Gruppe',look:'Ein schwieriger Fall: Zwei parallele Streifen erkennst du erst, wenn die Gruppen eingefärbt sind. Im Standardmodell sieht die Punktwolke fast unauffällig aus.',
   sol:'<strong>Den fehlenden Prädiktor aufnehmen.</strong> Innerhalb der Anfänger und der Erfahrenen sind die Residuen unauffällig. Die Abweichung entsteht nur, weil zwei Gruppen vermischt wurden.',
-  wrong:'Keine Transformation und keine andere Verteilung verrät dir, dass Trainingserfahrung fehlt. Das weiß nur, wer die Studie kennt.',mname:'Modell mit Erfahrung',r:'lm(kraft ~ training + erfahrung)'},
+  wrong:'<strong>Hier stößt auch das Hinschauen an Grenzen.</strong> Shapiro-Wilk zeigt nur, <em>dass</em> etwas abweicht, nicht was. Und wer nicht an zwei Gruppen denkt, übersieht sie auch in den Diagrammen leicht. Eine Transformation oder andere Verteilung behebt das nicht. Dass die Trainingserfahrung fehlt, erkennt nur, wer versteht, wie die Daten entstehen (Tab 4).',mname:'Modell mit Erfahrung',r:'lm(kraft ~ training + erfahrung)'},
  {id:'logn',seed:817,xl:'Schwierigkeit (0–10)',yl:'Reaktionszeit in ms',dec:0,
   story:'Hundert Personen lösen je eine Aufgabe unterschiedlicher Schwierigkeit. Gemessen wird die Reaktionszeit in Millisekunden.',
   gen:(R,x)=>Math.exp(6.2+.09*x+.27*R.n()),

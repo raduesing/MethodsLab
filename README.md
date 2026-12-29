@@ -68,7 +68,7 @@ Legend: **✓** finished · **◷** planned
 *How large must a sample be? What is a meaningful effect? And what happens when data are missing?*
 
 * **✓ Significance Tests** — What a p-value actually claims: repeated draws under H₀ make the definition tangible, the "dance of the p-values" shows its instability. Five classic misinterpretations corrected.
-* **✓ Assumption Tests** — Why Shapiro-Wilk and Levene fail twice (missing harmful violations at small N, flagging trivial ones at large N) and never reveal *what* the problem is: preliminary tests as a switch, six datasets with the same p-value but different causes, and three questions about the data-generating process that lead to a suitable likelihood.
+* **✓ Assumption Tests** — Why Shapiro-Wilk and Levene fail twice (missing harmful violations at small N, flagging trivial ones at large N) and never reveal *what* the problem is: preliminary tests as a switch, six datasets with the same p-value but different causes, and four questions about the data-generating process that lead to a suitable model.
 * **✓ Effect Sizes** — Cohen's d, r, η², f, OR/RR: conversions, visualizations, confidence intervals.
 * **✓ Effect Size Calculator** — Exact computation on your own data: CSV upload, d_z/d_rm/d_av, Student's t vs. Welch's t side by side, Hedges/Nakagawa/Bonett corrections, confidence intervals via Bonett, Rosenthal, and the noncentral t-distribution.
 * **✓ Power & Sample Size** — Four-curve family, H₀/H₁ distributions, n×d heatmap, sensitivity curve, MDES, SESOI. α, β, d, n fully interactive.
