@@ -287,7 +287,7 @@ canvas.clk{cursor:pointer}
     </div>
     <div class="scard">
       <div class="scard-title">Lesehilfe Diagramme</div>
-      <div class="sb-note"><strong>Streudiagramm:</strong> Folgen die Punkte der Linie, und passt das Band überall?<br><strong>Residuen:</strong> Gesucht ist eine strukturlose Wolke. Bogen, Trichter und zwei Streifen sind Hinweise.<br><strong>QQ-Plot:</strong> Punkte im grauen Band sind mit einer Normalverteilung vereinbar.</div>
+      <div class="sb-note"><strong>Streudiagramm:</strong> Folgen die Punkte der Linie, und passt das Band überall?<br><strong>Residuen:</strong> Gesucht ist eine strukturlose Wolke. Bogen, Trichter und zwei Streifen sind Hinweise.<br><strong>QQ-Plot:</strong> Punkte im grauen Band sind mit der angenommenen Verteilung vereinbar.</div>
     </div>
   </div>
 
@@ -309,7 +309,7 @@ canvas.clk{cursor:pointer}
 <div class="mod-panel active" id="mod1">
   <div class="story-box">
     <div class="story-lbl">📋 Ein Beispiel: Bearbeitungszeiten</div>
-    Eine Studie fragt, ob die mittlere Bearbeitungszeit einer Aufgabe vom Normwert 20 Minuten abweicht. <strong>In Wahrheit tut sie das nicht.</strong> Die Zeiten sind aber deutlich schief: Unter 10 Minuten schafft es niemand, einige brauchen sehr lange. Geplant ist ein t-Test, und vorher soll Shapiro-Wilk die Normalverteilung prüfen. Hilft das?
+    Eine Studie fragt, ob die mittlere Bearbeitungszeit einer Aufgabe vom Normwert 20 Minuten abweicht. <strong>In Wahrheit weicht die Bearbeitungszeit nicht ab, es gibt keinen Effekt.</strong> Die Zeiten sind aber deutlich schief: Unter 10 Minuten schafft es niemand, einige brauchen sehr lange. Geplant ist ein t-Test, und vorher soll Shapiro-Wilk die Normalverteilung prüfen. Hilft das?
   </div>
 
   <div class="sec-h"><span class="circ">①</span> Der Test prüft das Falsche</div>
@@ -367,7 +367,7 @@ canvas.clk{cursor:pointer}
   <div class="sec-h"><span class="circ">①</span> Was heißt das in der Praxis?</div>
   <div class="three-col" style="margin-bottom:.85rem">
     <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">Immer Student</div><div class="lcard-body">Du rechnest den Student-t-Test. Er setzt voraus, dass beide Gruppen <strong>gleich stark streuen</strong>. Geprüft wird das nicht.</div></div>
-    <div class="lcard" style="border-top:3px solid var(--a5)"><div class="lcard-h" style="color:var(--a5)">Levene als Weiche</div><div class="lcard-body">Du rechnest zuerst Levene.<br><strong>p &lt; .05:</strong> „Varianzen ungleich“ → Welch.<br><strong>p ≥ .05:</strong> „Varianzen gleich“ → Student.<br>Der zweite Schluss ist der Fehler: Nicht signifikant heißt nicht gleich.</div></div>
+    <div class="lcard" style="border-top:3px solid var(--a2)"><div class="lcard-h" style="color:var(--a2)">Levene als Weiche</div><div class="lcard-body">Du rechnest zuerst Levene.<br><strong>p &lt; .05:</strong> „Varianzen ungleich“ → Welch.<br><strong>p ≥ .05:</strong> „Varianzen gleich“ → Student.<br>Der zweite Schluss ist der Fehler: Nicht signifikant heißt nicht gleich.</div></div>
     <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">Immer Welch</div><div class="lcard-body">Du rechnest den Welch-t-Test. Er erlaubt, dass die Gruppen <strong>verschieden stark streuen</strong>. Einen Vortest braucht er nicht.</div></div>
   </div>
 
@@ -375,7 +375,7 @@ canvas.clk{cursor:pointer}
   <p class="lead">Stell dir vor, sehr viele Teams führen diese Studie durch, und die Therapie wirkt in Wahrheit <strong>nicht</strong>. Bei <span class="gk">α</span> = 5 % dürften nur 5 von 100 Teams fälschlich einen Effekt melden. Das Diagramm zeigt, wie viele es bei jeder Strategie wirklich sind. <strong>Gut ist eine Linie, die überall bei 5 % bleibt.</strong> Liegt sie darüber, gibt es zu viele falsche Befunde. Liegt sie darunter, ist der Test zu vorsichtig und übersieht eher echte Effekte.</p>
   <div class="plot-box">
     <div class="plot-title">Anteil der Teams mit falsch-positivem Ergebnis (Fehler 1. Art)</div>
-    <div class="leg"><span><i style="background:var(--a1)"></i>immer Student</span><span><i style="background:var(--a5)"></i>Levene als Weiche</span><span><i style="background:var(--a3)"></i>immer Welch</span></div>
+    <div class="leg"><span><i style="background:var(--a1)"></i>immer Student</span><span><i style="background:var(--a2)"></i>Levene als Weiche</span><span><i style="background:var(--a3)"></i>immer Welch</span></div>
     <canvas id="cv-two" class="clk" style="height:340px"></canvas>
     <div class="hint">Waagerecht: Streuung der kleinen Gruppe im Verhältnis zur großen. In der Mitte (1 : 1) streuen beide gleich. Klick ins Diagramm wählt ein Verhältnis. Beide Gruppen sind normalverteilt mit gleichem Mittelwert, 6000 simulierte Studien pro Punkt. Levene in der Median-Variante (Brown-Forsythe).</div>
   </div>
@@ -399,7 +399,7 @@ canvas.clk{cursor:pointer}
     <div class="lcard"><div class="lcard-h">Welch als Standard</div><div class="lcard-body">Sind die Varianzen gleich, verliert Welch gegenüber Student meist kaum Power. Sind sie ungleich, hält Welch das Niveau deutlich besser ein. Es gibt also wenig zu entscheiden, und der Vortest entfällt. In R ist Welch bereits die Voreinstellung: <code>t.test(y ~ gruppe)</code>. Eine Garantie ist Welch nicht: Bei winzigen Gruppen oder stark schiefen Daten mit ungleichen Gruppengrößen wird auch er ungenau. Dann hilft eine passendere Likelihood, kein Vortest.</div></div>
     <div class="lcard"><div class="lcard-h">Was statt U-Test?</div><div class="lcard-body"><strong>Die Frage behalten und das Modell anpassen.</strong> Oft genügt Welch, weil die <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="Verteilung, die ein Kennwert (z. B. der Mittelwert) über sehr viele Stichproben gleicher Größe hätte.">SKV</a> annähernd normal ist (Tab 1). Sonst: Bootstrap-Intervall für die Mittelwertsdifferenz, Student-t-Likelihood bei Ausreißern, Gamma, Log-Normal oder Negativ-Binomial bei schiefen Werten und Anzahlen, ordinales Modell bei Ratings. Diese Modelle liefern Effektgrößen und lassen sich um Kovariaten und Interaktionen erweitern. Bootstrap und Permutationstests heißen zwar auch „nichtparametrisch“, sind aber etwas anderes als Rangtests: Sie können die Mittelwertsdifferenz als Kennwert behalten.</div></div>
     <div class="lcard"><div class="lcard-h">„Aber der U-Test vergleicht doch Mediane?“</div><div class="lcard-body">Nur wenn beide Verteilungen dieselbe Form und Streuung haben und lediglich verschoben sind. Dann verschieben sich aber Median, Mittelwert und Modus <strong>um genau denselben Betrag</strong>, und der t-Test prüft denselben Unterschied. Gilt die Annahme nicht, testet der U-Test weder Mediane noch Mittelwerte. Zudem ist sie strenger als die von Welch, der ungleiche Varianzen erlaubt. Und wer sie mit einem weiteren Test absichern will, etwa Kolmogorov-Smirnov, steht wieder am Anfang: Nicht signifikant heißt nicht gleich.</div></div>
-    <div class="lcard"><div class="lcard-h">Ungleiche Varianzen sind ein Befund</div><div class="lcard-body">Streut die Therapiegruppe nachher stärker als die Kontrollgruppe, wirkt die Therapie womöglich <strong>nicht bei allen gleich</strong>. Das ist inhaltlich interessant und kein bloßer Störfaktor. Mit einem Modell für die Streuung lässt es sich direkt untersuchen.</div></div>
+    <div class="lcard"><div class="lcard-h">Ungleiche Varianzen sind ein Befund</div><div class="lcard-body">Streut die Therapiegruppe nachher stärker als die Kontrollgruppe, wirkt die Therapie womöglich <strong>nicht bei allen gleich</strong>. Das ist inhaltlich interessant und kein bloßer Störfaktor. Die Streuung lässt sich auch direkt ins Modell aufnehmen, zum Beispiel mit <code>glmmTMB(y ~ gruppe, dispformula = ~ gruppe)</code>.</div></div>
     <div class="lcard"><div class="lcard-h">Und bei Regressionen?</div><div class="lcard-body">Dasselbe Prinzip: Statt zuerst Breusch-Pagan zu rechnen, kannst du heteroskedastizitätsrobuste Standardfehler (<a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-hc3" target="_blank" rel="noopener">HC3</a>) von vornherein einplanen oder die Streuung mitmodellieren. <a class="xlink" href="OLS_Regression.html" target="_blank" style="margin-top:0;padding:.15rem .5rem">→ OLS-Regression</a></div></div>
   </div>
 </div>
@@ -457,7 +457,7 @@ canvas.clk{cursor:pointer}
 
   <div class="sec-h"><span class="circ">④</span> Die Quintessenz</div>
   <div class="two-col" style="margin-bottom:.85rem">
-    <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">Was dir ein Voraussetzungstest sagt</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>DASS</strong> es ein Problem gibt.</div><div class="lcard-body">Und selbst das nur eingeschränkt: Bei kleinem N übersieht er es, bei großem N meldet er auch Belangloses (Tab 1). Als Weiche führt er leicht zum falschen Verfahren (Tab 2).</div></div>
+    <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">Was dir ein Voraussetzungstest sagt</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>DASS</strong> es ein Problem gibt.</div><div class="lcard-body">Und selbst das nur eingeschränkt: Bei kleinem N übersieht er es, bei großem N meldet er auch Belangloses (Tab 1). Wie stark eine gefundene Abweichung ist, zeigt sein p-Wert ebenfalls nicht. Als Weiche führt er leicht zum falschen Verfahren (Tab 2).</div></div>
     <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">Was du wissen musst</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>WAS</strong> das Problem ist.</div><div class="lcard-body">Das sagt dir kein Voraussetzungstest, egal welcher. Hinter demselben p-Wert können sechs verschiedene Ursachen stecken, die sechs verschiedene Lösungen brauchen (Tab 3).</div></div>
   </div>
   <div class="verdict ok" style="font-size:1rem"><strong>Mach dir deshalb klar, wie deine Daten entstehen, statt blind einem Voraussetzungstest zu folgen.</strong> Wer nur weiß, <em>dass</em> etwas nicht stimmt, greift zum Notausgang, etwa zum <a class="glo-link" href="U_Test.html" target="_blank">U-Test</a>, und beantwortet damit oft eine andere Frage. Wer weiß, <em>was</em> nicht stimmt, kann es modellieren.</div>
@@ -649,12 +649,12 @@ function drawTwo(){
   line(c,[[X(S2.s),T],[X(S2.s),B]],C.ink2,1.5);SRL.forEach((t,i)=>(W>=560||i===S2.s||(i%2===0&&Math.abs(i-S2.s)>1))&&txt(c,t,X(i),B+14,i===S2.s?C.ink:C.ink3,'center',i===S2.s?'500 12px ':'11px '));
   txt(c,W<560?'große Gruppe streut mehr':'← große Gruppe streut stärker',L,H-12,C.ink3);if(W>=560)txt(c,'kleine Gruppe streut stärker →',R,H-12,C.ink3,'right');
   if(!two){txt(c,'Simulation läuft …',(L+R)/2,(T+B)/2,C.ink3,'center','13px ');vd.textContent='Simulation läuft …';return;}
-  [['st',C.a1],['we',C.a3],['sw',C.a5]].forEach(([k,col])=>{line(c,two.map((r,i)=>[X(i),Y(r[k])]),col,2.5);two.forEach((r,i)=>dot(c,X(i),Y(r[k]),i===S2.s?6:3.5,col));});
+  [['st',C.a1],['we',C.a3],['sw',C.a2]].forEach(([k,col])=>{line(c,two.map((r,i)=>[X(i),Y(r[k])]),col,2.5);two.forEach((r,i)=>dot(c,X(i),Y(r[k]),i===S2.s?6:3.5,col));});
   const r=two[S2.s],n1=n12();
   let e;if(Math.abs(r.sw-.05)>.02&&Math.abs(r.we-.05)<Math.abs(r.sw-.05))e='Die Weiche schützt hier nicht: Sie erbt einen Teil der Verzerrung von Student, weil Levene die ungleichen Varianzen oft übersieht.';
   else if(Math.abs(r.sw-.05)<=.015&&Math.abs(r.we-.05)<=.015)e=SR[S2.s]===1?'Bei gleichen Varianzen liegen alle drei Strategien nah beieinander. Welch hat praktisch keinen Nachteil.':'Hier funktioniert die Weiche. Aber sie ist nicht besser als Welch ohne Vortest, der Umweg bringt also nichts.';
   else e='Die Weiche bringt gegenüber Welch keinen klaren Vorteil. Bei so kleinen Gruppen ist auch Welch nur eine Näherung.';
-  vd.innerHTML=`<div class="statline" style="margin-bottom:.35rem">Markierter Fall: ${n1} + ${N2[S2.n]-n1} Personen, SD klein : groß = ${SRL[S2.s]}, kein echter Effekt</div>Von 1000 Teams melden fälschlich einen Effekt: <strong style="color:var(--a1)">${Math.round(r.st*1000)}</strong> mit Student, <strong style="color:var(--a5)">${Math.round(r.sw*1000)}</strong> mit Levene als Weiche, <strong style="color:var(--a3)">${Math.round(r.we*1000)}</strong> mit Welch. Erlaubt wären 50. Levene wird ${SR[S2.s]===1?"in "+pct(r.lv)+" der Studien signifikant, obwohl die Varianzen gleich sind":(r.lv<.8?"nur in ":"in ")+pct(r.lv)+" der Studien signifikant"}.<br>${e}`;}
+  vd.innerHTML=`<div class="statline" style="margin-bottom:.35rem">Markierter Fall: ${n1} + ${N2[S2.n]-n1} Personen, SD klein : groß = ${SRL[S2.s]}, kein echter Effekt</div>Von 1000 Teams melden fälschlich einen Effekt: <strong style="color:var(--a1)">${Math.round(r.st*1000)}</strong> mit Student, <strong style="color:var(--a2)">${Math.round(r.sw*1000)}</strong> mit Levene als Weiche, <strong style="color:var(--a3)">${Math.round(r.we*1000)}</strong> mit Welch. Erlaubt wären 50. Levene wird ${SR[S2.s]===1?"in "+pct(r.lv)+" der Studien signifikant, obwohl die Varianzen gleich sind":(r.lv<.8?"nur in ":"in ")+pct(r.lv)+" der Studien signifikant"}.<br>${e}`;}
 function sync2(){$('n2-val').textContent=`${N2[S2.n]} (${n12()} + ${N2[S2.n]-n12()})`;$('sr-val').textContent=SRL[S2.s];document.querySelectorAll('#ratio-btns .opt').forEach(b=>b.classList.toggle('act',+b.dataset.r===S2.r));}
 [1,2,3,5].forEach(r=>{const b=document.createElement('button');b.className='opt';b.dataset.r=r;b.textContent='1 : '+r;b.onclick=()=>{S2.r=r;sync2();runTwo();};$('ratio-btns').appendChild(b);});
 let deb2;$('sl-n2').oninput=e=>{S2.n=+e.target.value;sync2();clearTimeout(deb2);deb2=setTimeout(runTwo,140);};
@@ -762,7 +762,7 @@ function render3(){
   <div class="three-col">
    <div class="plot-box"><div class="plot-title">Streudiagramm</div><canvas id="cv-s" style="height:260px"></canvas></div>
    <div class="plot-box"><div class="plot-title">Residuen gegen Vorhersage</div><canvas id="cv-r" style="height:260px"></canvas></div>
-   <div class="plot-box"><div class="plot-title">QQ-Plot der Residuen</div><canvas id="cv-q" style="height:260px"></canvas></div>
+   <div class="plot-box"><div class="plot-title">QQ-Plot der ${good?'Quantilresiduen':'Residuen'}</div><canvas id="cv-q" style="height:260px"></canvas></div>
   </div>
   <div class="hint" style="border-top:none;margin:-.5rem 0 .6rem">Farbiges Band: <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Bereich, in dem eine einzelne neue Beobachtung mit vorgegebener Wahrscheinlichkeit liegt.">Prädiktionsintervall</a>, hier liegen laut Modell 95 % der Einzelwerte.${good?' Residuen als Quantilresiduen, bei passendem Modell standardnormalverteilt.':''}</div>
   <div class="sec-h"><span class="circ">③</span> Deine Diagnose: Woran liegt es?</div>
@@ -801,7 +801,7 @@ function draw3(){
     const e=q.map(z=>{const p=Phi(z);return 1.96*Math.sqrt(p*(1-p)/n)/phi(z);});
     clipTo(g,L,T,R-L,B-T,()=>{area(g,q.map((z,i)=>[X(z),Y(z+e[i])]),q.map((z,i)=>[X(z),Y(z-e[i])]),C.ink3,.25);line(g,[[X(-3),Y(-3)],[X(3),Y(3)]],C.ink2,1.5);});
     [-4,-2,0,2,4].filter(v=>Math.abs(v)<mz).forEach(v=>txt(g,fmt(v,0),L-5,Y(v),C.ink3,'right','10px '));[-2,-1,0,1,2].forEach(v=>txt(g,fmt(v,0),X(v),B+11,C.ink3,'center','10px '));
-    txt(g,'Erwartet bei Normalverteilung',(L+R)/2,H-8,C.ink2,'center','11px ');q.forEach((z,i)=>dot(g,X(z),Y(o[i]),3,col,.8));}}
+    txt(g,good?'Erwartet laut Modell (z-Werte)':'Erwartet bei Normalverteilung',(L+R)/2,H-8,C.ink2,'center','11px ');q.forEach((z,i)=>dot(g,X(z),Y(o[i]),3,col,.8));}}
 
 // ══ TAB 4 ═══════════════════════════════════════════════════════════
 const sg=x=>1/(1+Math.exp(-x)),rngI=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
@@ -823,9 +823,9 @@ const D={
  sum:{n:'Summenwert mit Rand',ex:'Symptomskala von 0 bis 20',lo:0,hi:20,ax:[-7,27],st:5,dec:1,at:j=>{const mu=[.1,.5,.9][j],f=7,a=mu*f,b=(1-mu)*f,k=rngI(0,20),lb=(x,y)=>lgam(x)+lgam(y)-lgam(x+y);return discr(k,k.map(i=>Math.exp(lgam(21)-lgam(i+1)-lgam(21-i)+lb(i+a,20-i+b)-lb(a,b))));},
   v:['fester kleinster und größter Wert','schrumpft an den Rändern','Beta-Binomial','glmmTMB(cbind(y, 20 - y) ~ x, family = betabinomial())'],
   t:'In einer gesunden Stichprobe liegen viele Personen nahe null: ein Bodeneffekt, den du bei einer Symptomskala erwarten kannst.'},
- norm:{n:'Messwert ohne nahe Grenze',ex:'IQ, Körpergröße',lo:-Infinity,hi:Infinity,ax:[40,160],st:20,dec:0,at:j=>{const m=[85,100,115][j];return{m,sd:12,f:x=>phi((x-m)/12)/12};},
-  v:['Grenzen weit weg von den Daten','oft ähnlich, sonst mitmodellieren','Normal, bei Ausreißern Student-t','lm(y ~ x)'],
-  t:'<strong>Hier passt das Normalmodell gut.</strong> Auch das weißt du vorher, ganz ohne Shapiro-Wilk. Rechnest du mit Ausreißern, nimm gleich eine Student-t-Likelihood.'}
+ norm:{n:'Messwert ohne nahe Grenze',ex:'Körpergröße, Blutdruck',lo:-Infinity,hi:Infinity,ax:[130,210],st:20,dec:0,at:j=>{const m=[160,170,180][j];return{m,sd:7,f:x=>phi((x-m)/7)/7};},
+  v:['Grenzen weit weg von den Daten','oft ähnlich, sonst mitmodellieren','Normal, bei Ausreißern Student-t','lm(y ~ x)<br><span style="font-size:.88em;color:var(--ink3)">bei Ausreißern:</span><br>glmmTMB(y ~ x, family = t_family())'],
+  t:'<strong>Hier passt das Normalmodell gut.</strong> Eine Körpergröße von 0 cm ist zwar unmöglich, aber so weit von den Daten entfernt, dass die Grenze keine Rolle spielt. Auch das weißt du vorher, ganz ohne Shapiro-Wilk. Rechnest du mit Ausreißern, nimm gleich eine Student-t-Likelihood.'}
 };
 let dk='count';
 function drawGroups(id,d,gs,impos){ // drei liegende Verteilungen, gemeinsame Skala

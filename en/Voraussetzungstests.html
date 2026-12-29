@@ -287,7 +287,7 @@ canvas.clk{cursor:pointer}
     </div>
     <div class="scard">
       <div class="scard-title">Reading the charts</div>
-      <div class="sb-note"><strong>Scatter plot:</strong> Do the points follow the line, and does the band fit everywhere?<br><strong>Residuals:</strong> You want a cloud without structure. An arc, a funnel or two stripes are clues.<br><strong>QQ plot:</strong> Points inside the grey band are compatible with a normal distribution.</div>
+      <div class="sb-note"><strong>Scatter plot:</strong> Do the points follow the line, and does the band fit everywhere?<br><strong>Residuals:</strong> You want a cloud without structure. An arc, a funnel or two stripes are clues.<br><strong>QQ plot:</strong> Points inside the grey band are compatible with the assumed distribution.</div>
     </div>
   </div>
 
@@ -309,7 +309,7 @@ canvas.clk{cursor:pointer}
 <div class="mod-panel active" id="mod1">
   <div class="story-box">
     <div class="story-lbl">📋 An example: completion times</div>
-    A study asks whether the mean completion time of a task differs from the norm of 20 minutes. <strong>In truth, it does not.</strong> The times are clearly skewed, though: nobody finishes in under 10 minutes, and some people take very long. A t-test is planned, and Shapiro-Wilk is supposed to check normality first. Does that help?
+    A study asks whether the mean completion time of a task differs from the norm of 20 minutes. <strong>In truth, the completion time does not differ; there is no effect.</strong> The times are clearly skewed, though: nobody finishes in under 10 minutes, and some people take very long. A t-test is planned, and Shapiro-Wilk is supposed to check normality first. Does that help?
   </div>
 
   <div class="sec-h"><span class="circ">①</span> The test checks the wrong thing</div>
@@ -367,7 +367,7 @@ canvas.clk{cursor:pointer}
   <div class="sec-h"><span class="circ">①</span> What does this mean in practice?</div>
   <div class="three-col" style="margin-bottom:.85rem">
     <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">Always Student</div><div class="lcard-body">You run Student's t-test. It assumes that both groups <strong>vary equally</strong>. This is not checked.</div></div>
-    <div class="lcard" style="border-top:3px solid var(--a5)"><div class="lcard-h" style="color:var(--a5)">Levene as a switch</div><div class="lcard-body">You run Levene first.<br><strong>p &lt; .05:</strong> “variances unequal” → Welch.<br><strong>p ≥ .05:</strong> “variances equal” → Student.<br>The second conclusion is the mistake: not significant does not mean equal.</div></div>
+    <div class="lcard" style="border-top:3px solid var(--a2)"><div class="lcard-h" style="color:var(--a2)">Levene as a switch</div><div class="lcard-body">You run Levene first.<br><strong>p &lt; .05:</strong> “variances unequal” → Welch.<br><strong>p ≥ .05:</strong> “variances equal” → Student.<br>The second conclusion is the mistake: not significant does not mean equal.</div></div>
     <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">Always Welch</div><div class="lcard-body">You run Welch's t-test. It allows the groups to <strong>vary to different degrees</strong>. It needs no preliminary test.</div></div>
   </div>
 
@@ -375,7 +375,7 @@ canvas.clk{cursor:pointer}
   <p class="lead">Imagine that very many teams run this study and that, in truth, the therapy does <strong>not</strong> work. With <span class="gk">α</span> = 5%, only 5 out of 100 teams should mistakenly report an effect. The chart shows how many actually do under each strategy. <strong>A good line stays at 5% everywhere.</strong> Above it, there are too many false findings. Below it, the test is too cautious and more likely to miss real effects.</p>
   <div class="plot-box">
     <div class="plot-title">Share of teams with a false positive result (Type I error)</div>
-    <div class="leg"><span><i style="background:var(--a1)"></i>always Student</span><span><i style="background:var(--a5)"></i>Levene as a switch</span><span><i style="background:var(--a3)"></i>always Welch</span></div>
+    <div class="leg"><span><i style="background:var(--a1)"></i>always Student</span><span><i style="background:var(--a2)"></i>Levene as a switch</span><span><i style="background:var(--a3)"></i>always Welch</span></div>
     <canvas id="cv-two" class="clk" style="height:340px"></canvas>
     <div class="hint">Horizontal: spread of the small group relative to the large one. In the middle (1 : 1) both vary equally. Click in the chart to choose a ratio. Both groups are normally distributed with the same mean; 6000 simulated studies per point. Levene in its median variant (Brown-Forsythe).</div>
   </div>
@@ -399,7 +399,7 @@ canvas.clk{cursor:pointer}
     <div class="lcard"><div class="lcard-h">Welch as the default</div><div class="lcard-body">If the variances are equal, Welch usually loses hardly any power compared with Student. If they are unequal, Welch keeps the error rate much closer to its target. So there is little to decide, and the preliminary test becomes unnecessary. In R, Welch is already the default: <code>t.test(y ~ group)</code>. Welch is no guarantee: with tiny groups, or strongly skewed data and unequal group sizes, it becomes inaccurate too. What helps then is a more suitable likelihood, not a preliminary test.</div></div>
     <div class="lcard"><div class="lcard-h">What instead of the U test?</div><div class="lcard-body"><strong>Keep the question and adapt the model.</strong> Welch is often enough because the <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="The distribution a statistic (e.g. the mean) would have across very many samples of the same size.">sampling distribution</a> is approximately normal (tab 1). Otherwise: a bootstrap interval for the mean difference, a Student-t likelihood for outliers, gamma, log-normal or negative binomial for skewed values and counts, an ordinal model for ratings. These models provide effect sizes and can be extended with covariates and interactions. Bootstrap and permutation tests are also called “nonparametric”, but they are not the same as rank tests: they can keep the mean difference as their statistic.</div></div>
     <div class="lcard"><div class="lcard-h">“But doesn't the U test compare medians?”</div><div class="lcard-body">Only if both distributions have the same shape and spread and are merely shifted. But then the median, mean and mode shift <strong>by exactly the same amount</strong>, and the t-test tests the same difference. If the assumption does not hold, the U test tests neither medians nor means. It is also stricter than Welch's assumption, which allows unequal variances. And anyone trying to back it up with yet another test, such as Kolmogorov-Smirnov, is back at square one: not significant does not mean equal.</div></div>
-    <div class="lcard"><div class="lcard-h">Unequal variances are a finding</div><div class="lcard-body">If the therapy group varies more than the control group afterwards, the therapy may <strong>not work equally for everyone</strong>. That is interesting in its own right and not just a nuisance. A model for the spread lets you investigate it directly.</div></div>
+    <div class="lcard"><div class="lcard-h">Unequal variances are a finding</div><div class="lcard-body">If the therapy group varies more than the control group afterwards, the therapy may <strong>not work equally for everyone</strong>. That is interesting in its own right and not just a nuisance. You can also include the spread directly in the model, for example with <code>glmmTMB(y ~ group, dispformula = ~ group)</code>.</div></div>
     <div class="lcard"><div class="lcard-h">What about regressions?</div><div class="lcard-body">The same principle: instead of running Breusch-Pagan first, you can plan for heteroscedasticity-robust standard errors (<a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-hc3" target="_blank" rel="noopener">HC3</a>) from the outset, or model the spread as well. <a class="xlink" href="OLS_Regression.html" target="_blank" style="margin-top:0;padding:.15rem .5rem">→ OLS Regression</a></div></div>
   </div>
 </div>
@@ -457,7 +457,7 @@ canvas.clk{cursor:pointer}
 
   <div class="sec-h"><span class="circ">④</span> The bottom line</div>
   <div class="two-col" style="margin-bottom:.85rem">
-    <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">What an assumption test tells you</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>THAT</strong> there is a problem.</div><div class="lcard-body">And even that only with limitations: at small N it misses the problem, at large N it also reports trivialities (tab 1). As a switch, it easily leads to the wrong procedure (tab 2).</div></div>
+    <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">What an assumption test tells you</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>THAT</strong> there is a problem.</div><div class="lcard-body">And even that only with limitations: at small N it misses the problem, at large N it also reports trivialities (tab 1). Nor does its p-value show how strong a detected deviation is. As a switch, it easily leads to the wrong procedure (tab 2).</div></div>
     <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">What you need to know</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>WHAT</strong> the problem is.</div><div class="lcard-body">No assumption test will tell you that, whichever one you use. Behind the same p-value there can be six different causes that need six different solutions (tab 3).</div></div>
   </div>
   <div class="verdict ok" style="font-size:1rem"><strong>So be clear about how your data come about instead of blindly following an assumption test.</strong> If you only know <em>that</em> something is wrong, you reach for the emergency exit, such as the <a class="glo-link" href="U_Test.html" target="_blank">U test</a>, and often end up answering a different question. If you know <em>what</em> is wrong, you can model it.</div>
@@ -649,12 +649,12 @@ function drawTwo(){
   line(c,[[X(S2.s),T],[X(S2.s),B]],C.ink2,1.5);SRL.forEach((t,i)=>(W>=560||i===S2.s||(i%2===0&&Math.abs(i-S2.s)>1))&&txt(c,t,X(i),B+14,i===S2.s?C.ink:C.ink3,'center',i===S2.s?'500 12px ':'11px '));
   txt(c,W<560?'large group varies more':'← large group varies more',L,H-12,C.ink3);if(W>=560)txt(c,'small group varies more →',R,H-12,C.ink3,'right');
   if(!two){txt(c,'Simulation running …',(L+R)/2,(T+B)/2,C.ink3,'center','13px ');vd.textContent='Simulation running …';return;}
-  [['st',C.a1],['we',C.a3],['sw',C.a5]].forEach(([k,col])=>{line(c,two.map((r,i)=>[X(i),Y(r[k])]),col,2.5);two.forEach((r,i)=>dot(c,X(i),Y(r[k]),i===S2.s?6:3.5,col));});
+  [['st',C.a1],['we',C.a3],['sw',C.a2]].forEach(([k,col])=>{line(c,two.map((r,i)=>[X(i),Y(r[k])]),col,2.5);two.forEach((r,i)=>dot(c,X(i),Y(r[k]),i===S2.s?6:3.5,col));});
   const r=two[S2.s],n1=n12();
   let e;if(Math.abs(r.sw-.05)>.02&&Math.abs(r.we-.05)<Math.abs(r.sw-.05))e='The switch offers no protection here: it inherits part of the distortion from Student because Levene often misses the unequal variances.';
   else if(Math.abs(r.sw-.05)<=.015&&Math.abs(r.we-.05)<=.015)e=SR[S2.s]===1?'With equal variances, all three strategies are close together. Welch has practically no disadvantage.':'Here the switch works. But it is no better than Welch without a preliminary test, so the detour gains nothing.';
   else e='The switch has no clear advantage over Welch. With groups this small, Welch is only an approximation too.';
-  vd.innerHTML=`<div class="statline" style="margin-bottom:.35rem">Selected case: ${n1} + ${N2[S2.n]-n1} people, SD small : large = ${SRL[S2.s]}, no real effect</div>Out of 1000 teams, the following mistakenly report an effect: <strong style="color:var(--a1)">${Math.round(r.st*1000)}</strong> with Student, <strong style="color:var(--a5)">${Math.round(r.sw*1000)}</strong> with Levene as a switch, <strong style="color:var(--a3)">${Math.round(r.we*1000)}</strong> with Welch. The limit would be 50. Levene is significant ${SR[S2.s]===1?"in "+pct(r.lv)+" of studies although the variances are equal":(r.lv<.8?"in only ":"in ")+pct(r.lv)+" of studies"}.<br>${e}`;}
+  vd.innerHTML=`<div class="statline" style="margin-bottom:.35rem">Selected case: ${n1} + ${N2[S2.n]-n1} people, SD small : large = ${SRL[S2.s]}, no real effect</div>Out of 1000 teams, the following mistakenly report an effect: <strong style="color:var(--a1)">${Math.round(r.st*1000)}</strong> with Student, <strong style="color:var(--a2)">${Math.round(r.sw*1000)}</strong> with Levene as a switch, <strong style="color:var(--a3)">${Math.round(r.we*1000)}</strong> with Welch. The limit would be 50. Levene is significant ${SR[S2.s]===1?"in "+pct(r.lv)+" of studies although the variances are equal":(r.lv<.8?"in only ":"in ")+pct(r.lv)+" of studies"}.<br>${e}`;}
 function sync2(){$('n2-val').textContent=`${N2[S2.n]} (${n12()} + ${N2[S2.n]-n12()})`;$('sr-val').textContent=SRL[S2.s];document.querySelectorAll('#ratio-btns .opt').forEach(b=>b.classList.toggle('act',+b.dataset.r===S2.r));}
 [1,2,3,5].forEach(r=>{const b=document.createElement('button');b.className='opt';b.dataset.r=r;b.textContent='1 : '+r;b.onclick=()=>{S2.r=r;sync2();runTwo();};$('ratio-btns').appendChild(b);});
 let deb2;$('sl-n2').oninput=e=>{S2.n=+e.target.value;sync2();clearTimeout(deb2);deb2=setTimeout(runTwo,140);};
@@ -762,7 +762,7 @@ function render3(){
   <div class="three-col">
    <div class="plot-box"><div class="plot-title">Scatter plot</div><canvas id="cv-s" style="height:260px"></canvas></div>
    <div class="plot-box"><div class="plot-title">Residuals vs. prediction</div><canvas id="cv-r" style="height:260px"></canvas></div>
-   <div class="plot-box"><div class="plot-title">QQ plot of the residuals</div><canvas id="cv-q" style="height:260px"></canvas></div>
+   <div class="plot-box"><div class="plot-title">QQ plot of the ${good?'quantile residuals':'residuals'}</div><canvas id="cv-q" style="height:260px"></canvas></div>
   </div>
   <div class="hint" style="border-top:none;margin:-.5rem 0 .6rem">Coloured band: <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Range in which a single new observation is expected to fall with a given probability.">prediction interval</a>; according to the model, 95% of individual values lie here.${good?' Residuals shown as quantile residuals, standard normal if the model fits.':''}</div>
   <div class="sec-h"><span class="circ">③</span> Your diagnosis: what is the cause?</div>
@@ -801,7 +801,7 @@ function draw3(){
     const e=q.map(z=>{const p=Phi(z);return 1.96*Math.sqrt(p*(1-p)/n)/phi(z);});
     clipTo(g,L,T,R-L,B-T,()=>{area(g,q.map((z,i)=>[X(z),Y(z+e[i])]),q.map((z,i)=>[X(z),Y(z-e[i])]),C.ink3,.25);line(g,[[X(-3),Y(-3)],[X(3),Y(3)]],C.ink2,1.5);});
     [-4,-2,0,2,4].filter(v=>Math.abs(v)<mz).forEach(v=>txt(g,fmt(v,0),L-5,Y(v),C.ink3,'right','10px '));[-2,-1,0,1,2].forEach(v=>txt(g,fmt(v,0),X(v),B+11,C.ink3,'center','10px '));
-    txt(g,'Expected under normality',(L+R)/2,H-8,C.ink2,'center','11px ');q.forEach((z,i)=>dot(g,X(z),Y(o[i]),3,col,.8));}}
+    txt(g,good?'Expected under the model (z)':'Expected under normality',(L+R)/2,H-8,C.ink2,'center','11px ');q.forEach((z,i)=>dot(g,X(z),Y(o[i]),3,col,.8));}}
 
 // ══ TAB 4 ═══════════════════════════════════════════════════════════
 const sg=x=>1/(1+Math.exp(-x)),rngI=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
@@ -823,9 +823,9 @@ const D={
  sum:{n:'Sum score with limits',ex:'symptom scale from 0 to 20',lo:0,hi:20,ax:[-7,27],st:5,dec:1,at:j=>{const mu=[.1,.5,.9][j],f=7,a=mu*f,b=(1-mu)*f,k=rngI(0,20),lb=(x,y)=>lgam(x)+lgam(y)-lgam(x+y);return discr(k,k.map(i=>Math.exp(lgam(21)-lgam(i+1)-lgam(21-i)+lb(i+a,20-i+b)-lb(a,b))));},
   v:['fixed minimum and maximum','shrinks near the limits','Beta-binomial','glmmTMB(cbind(y, 20 - y) ~ x, family = betabinomial())'],
   t:'In a healthy sample, many people score close to zero: a floor effect you can expect with a symptom scale.'},
- norm:{n:'Measurement far from limits',ex:'IQ, body height',lo:-Infinity,hi:Infinity,ax:[40,160],st:20,dec:0,at:j=>{const m=[85,100,115][j];return{m,sd:12,f:x=>phi((x-m)/12)/12};},
-  v:['limits far away from the data','often similar, otherwise model it','Normal, Student-t with outliers','lm(y ~ x)'],
-  t:'<strong>The normal model fits well here.</strong> You know that beforehand too, without any Shapiro-Wilk. If you expect outliers, use a Student-t likelihood right away.'}
+ norm:{n:'Measurement far from limits',ex:'body height, blood pressure',lo:-Infinity,hi:Infinity,ax:[130,210],st:20,dec:0,at:j=>{const m=[160,170,180][j];return{m,sd:7,f:x=>phi((x-m)/7)/7};},
+  v:['limits far away from the data','often similar, otherwise model it','Normal, Student-t with outliers','lm(y ~ x)<br><span style="font-size:.88em;color:var(--ink3)">with outliers:</span><br>glmmTMB(y ~ x, family = t_family())'],
+  t:'<strong>The normal model fits well here.</strong> A body height of 0 cm is impossible, but so far away from the data that the limit does not matter. You know that beforehand too, without any Shapiro-Wilk. If you expect outliers, use a Student-t likelihood right away.'}
 };
 let dk='count';
 function drawGroups(id,d,gs,impos){ // three sideways distributions, shared scale
