@@ -224,7 +224,7 @@ canvas.clk{cursor:pointer}
     „Die Daten sind nicht normalverteilt, also nehmen wir den U-Test.“ Dieser Schritt wirkt wie ein Wechsel des Werkzeugs. Tatsächlich wechselt die <strong>Forschungsfrage</strong>: Der t-Test vergleicht Mittelwerte, der U-Test zählt, wie oft ein Wert aus der einen Gruppe über einem aus der anderen liegt. Beides kann zu entgegengesetzten Schlüssen führen.
     <div class="ib-head ib-head2">So gehst du vor</div>
     <strong><span class="circ">①</span> Welche Frage?</strong> — was der U-Test zählt und wann das zu Mittelwert und Median passt.<br>
-    <strong><span class="circ">②</span> Verkehrte Vorzeichen</strong> — wann du den Mittelwert brauchst, wann den Median, und warum der U-Test in die Irre führen kann.<br>
+    <strong><span class="circ">②</span> Verkehrte Vorzeichen</strong> — wie sich Mittelwert und Median widersprechen können, und wann du welchen brauchst.<br>
     <strong><span class="circ">③</span> Schere, Stein, Papier</strong> — A schlägt B, B schlägt C, C schlägt A.<br>
     <strong><span class="circ">④</span> Was stattdessen?</strong> — die Frage behalten und das Modell anpassen.
     <div class="ib-head ib-head2">Worauf achten?</div>
@@ -253,14 +253,14 @@ canvas.clk{cursor:pointer}
   </div>
   <div class="side-panel" id="side2">
     <div class="scard">
-      <div class="scard-title"><span class="circ" style="font-size:1.5em">②</span> Programm B</div>
+      <div class="scard-title"><span class="circ" style="font-size:1.5em">①</span> Programm B</div>
       <div class="slider-lbl"><span class="slider-name">Teuerste 5 % ab</span><span class="slider-val" id="s-val"></span></div>
       <input type="range" id="sl-s" min="0" max="9" step="1" value="0" aria-label="Kosten der teuersten Fälle in Programm B">
       <div class="sb-note" style="margin-top:.6rem">Nach rechts werden die teuren Einzelfälle teurer. Der Median von B bleibt dabei gleich.</div>
     </div>
     <div class="scard">
       <div class="scard-title">Der Gedankengang</div>
-      <div class="sb-note"><strong>1.</strong> Das Mittel beantwortet die Frage nach der Summe, der Median die nach der typischen Person.<br><strong>2.</strong> Der U-Test beantwortet keine von beiden.<br><strong>3.</strong> Bei teuren Einzelfällen können sich t-Test und U-Test sogar widersprechen.</div>
+      <div class="sb-note"><strong>1.</strong> Mittelwert und Median können entgegengesetzte Aussagen machen, t-Test und U-Test ebenso.<br><strong>2.</strong> Das Mittel beantwortet die Frage nach der Summe, der Median die nach der typischen Person.<br><strong>3.</strong> Der U-Test beantwortet keine von beiden.</div>
     </div>
   </div>
   <div class="side-panel" id="side3">
@@ -318,31 +318,30 @@ canvas.clk{cursor:pointer}
 <!-- ═══ 2 ═══ -->
 <div class="mod-panel" id="mod2">
   <div class="story-box">
-    <div class="story-lbl">📋 Eine Behandlung, zwei Fragen</div>
-    Eine Behandlung kostet meist wenig, bei Komplikationen aber sehr viel. Zwei Personen interessieren sich für die Kosten. Die <strong>Klinikleitung</strong> fragt: „Wie viel Geld brauchen wir insgesamt?“ Eine <strong>Person, die selbst zahlt</strong>, fragt: „Womit muss ich ungefähr rechnen?“ Beide brauchen einen anderen Kennwert.
+    <div class="story-lbl">📋 Welches Programm ist günstiger?</div>
+    Zwei Behandlungsprogramme, A und B, helfen gleich gut. Eine Behandlung kostet meist wenig, bei Komplikationen aber sehr viel. Du sollst herausfinden, welches Programm günstiger ist.
   </div>
 
-  <div class="sec-h"><span class="circ">①</span> Mittelwert oder Median?</div>
-  <p class="lead">Ein kleines Beispiel: Die Behandlung von fünf Personen kostet 8, 10, 12, 15 und 105 Tausend Euro (T€).</p>
-  <div class="two-col">
-    <div class="plot-box"><div class="plot-title">Klinikleitung: Reicht das Geld?</div><canvas id="cv-mean" style="height:250px"></canvas></div>
-    <div class="plot-box"><div class="plot-title">Einzelne Person: Was ist typisch?</div><canvas id="cv-med" style="height:250px"></canvas></div>
-  </div>
-  <div class="two-col" style="margin-bottom:.85rem">
-    <div class="lcard"><div class="lcard-h">Für die Summe: das arithmetische Mittel</div><div class="lcard-body"><strong>Mittelwert × Anzahl = Gesamtkosten.</strong> Das leistet nur das arithmetische Mittel. Die teure Person <em>muss</em> mitzählen, denn auch ihre Rechnung muss bezahlt werden.</div></div>
-    <div class="lcard"><div class="lcard-h">Für die typische Person: der Median</div><div class="lcard-body"><strong>Die Hälfte zahlt höchstens so viel, die Hälfte mindestens so viel.</strong> Wie teuer der teuerste Fall ist, spielt keine Rolle. Vor ihm warnt der Median deshalb auch nicht.</div></div>
-  </div>
-
-  <div class="sec-h"><span class="circ">②</span> Zwei Programme im Vergleich</div>
-  <p class="lead">Zu Beginn ist Programm B in jeder Hinsicht günstiger als A. Was passiert, wenn bei B einzelne Fälle sehr teuer werden? <strong>Schiebe den Regler in der Leiste nach rechts und beobachte die Vorzeichen in den Karten.</strong> Minus heißt: B ist günstiger.</p>
+  <div class="sec-h"><span class="circ">①</span> Zwei Programme im Vergleich</div>
+  <p class="lead">Zu Beginn ist Programm B in jeder Hinsicht günstiger als A. Was passiert, wenn bei B einzelne Fälle sehr teuer werden? <strong>Schiebe den Regler in der Leiste nach rechts und beobachte die Vorzeichen in den Karten.</strong> Minus heißt: B ist günstiger. Alle Angaben in Tausend Euro (T€).</p>
   <div class="plot-box">
     <div class="leg"><span><i style="background:var(--a2)"></i>Programm A</span><span><i style="background:var(--a5)"></i>Programm B</span><span>● Mittelwert</span><span>▏Median</span></div>
     <canvas id="cv-cost" style="height:260px"></canvas>
   </div>
   <div class="three-col" id="cost-cards" style="margin-bottom:.85rem"></div>
   <div class="verdict" id="verdict2"></div>
+  <div class="verdict no"><strong>Mittelwertsdifferenz und Mediandifferenz können entgegengesetzte Vorzeichen haben. Dann können t-Test und U-Test beide signifikant sein und sich trotzdem widersprechen.</strong> Das ist kein Rechenfehler, sie beantworten verschiedene Fragen.<br><strong>Der U-Test beantwortet dabei weder die Frage nach dem Mittelwert noch die nach dem Median.</strong> Hier zeigt er zwar in dieselbe Richtung wie der Median, ein Mediantest ist er trotzdem nicht: In Tab 1 wird er in zwei von drei Studien signifikant, obwohl die Mediane gleich sind. Er zählt nur, wer im Paarvergleich öfter günstiger ist.<br>Deshalb muss vor der Analyse feststehen, welche Frage gestellt wird.</div>
 
-  <div class="verdict no"><strong>Mittelwertsdifferenz und Mediandifferenz können entgegengesetzte Vorzeichen haben. Dann können t-Test und U-Test beide signifikant sein und sich trotzdem widersprechen.</strong> Das ist kein Rechenfehler, sie beantworten verschiedene Fragen. Deshalb muss vor der Analyse feststehen, welche Frage gestellt wird.</div>
+  <div class="sec-h"><span class="circ">②</span> Und was brauchst du: Mittelwert oder Median?</div>
+  <p class="lead">Das hängt davon ab, wer fragt. Die <strong>Klinikleitung</strong> will wissen: „Wie viel Geld brauchen wir insgesamt?“ Eine <strong>Person, die selbst zahlt</strong>, will wissen: „Womit muss ich ungefähr rechnen?“ Ein kleines Beispiel: Die Behandlung von fünf Personen kostet 8, 10, 12, 15 und 105 T€.</p>
+  <div class="two-col">
+    <div class="plot-box"><div class="plot-title">Klinikleitung: Reicht das Geld?</div><canvas id="cv-mean" style="height:250px"></canvas></div>
+    <div class="plot-box"><div class="plot-title">Einzelne Person: Was ist typisch?</div><canvas id="cv-med" style="height:250px"></canvas></div>
+  </div>
+  <div class="two-col" style="margin-bottom:.85rem">
+    <div class="lcard"><div class="lcard-h">Für die Summe: das arithmetische Mittel</div><div class="lcard-body"><strong>Mittelwert × Anzahl = Gesamtkosten.</strong> Das leistet nur das arithmetische Mittel. Die teure Person <em>muss</em> mitzählen, denn auch ihre Rechnung muss bezahlt werden.<br><strong>Für die beiden Programme heißt das:</strong> Steht der Regler ganz rechts, kostet B bei 1000 Personen rund 9,6 Millionen Euro mehr als A.</div></div>
+    <div class="lcard"><div class="lcard-h">Für die typische Person: der Median</div><div class="lcard-body"><strong>Die Hälfte zahlt höchstens so viel, die Hälfte mindestens so viel.</strong> Wie teuer der teuerste Fall ist, spielt keine Rolle. Vor ihm warnt der Median deshalb auch nicht.<br><strong>Für die beiden Programme heißt das:</strong> Die typische Person zahlt bei B rund 6,6 T€ weniger, egal wo der Regler steht.</div></div>
+  </div>
 
   <div class="sec-h">Konzepte</div>
   <div class="lcard-grid">
@@ -523,13 +522,13 @@ function draw2(){
     const b1=12+h,b2=b1+h+16;txt(c,'A',6,b1-12,C.a2,'left','500 14px ');txt(c,'B',6,b2-12,C.a5,'left','500 14px ');
     ridge(c,x=>dLN(x,3,.4),b1,h,X,0,b,.09,C.a2,mA,Math.exp(3));ridge(c,x=>dLN(x,2.6,s),b2,h,X,0,b,.09,C.a5,mB,Math.exp(2.6));}
   const sgn=x=>(x>0?'+':'')+fmt(x,1),card=(t,v,good,sub)=>`<div class="lcard" style="border-top:3px solid var(--${good?'a3':'a1'})"><div class="lcard-h" style="color:var(--${good?'a3':'a1'})">${t}</div><div style="font-size:1.3rem;margin-bottom:.25rem">${v}</div><div class="lcard-body">${sub}</div></div>`,dM=mB-mA,g=dM<0;
-  $('cost-cards').innerHTML=card('Klinikleitung: Mittelwert B − A',`${sgn(dM)} T€`,g,`B ist im Mittel ${g?'günstiger':'teurer'}. Welch-t-Test: „B ist ${g?'günstiger':'teurer'}“ in ${pct(g?wg:wt)} der Studien signifikant.`)
-   +card('Einzelne Person: Median B − A',`${sgn(Math.exp(2.6)-Math.exp(3))} T€`,true,'B ist im Median günstiger. Für die typische Person ändert der Regler nichts.')
+  $('cost-cards').innerHTML=card('Mittelwert B − A',`${sgn(dM)} T€`,g,`B ist im Mittel ${g?'günstiger':'teurer'}. Welch-t-Test: „B ist ${g?'günstiger':'teurer'}“ in ${pct(g?wg:wt)} der Studien signifikant.`)
+   +card('Median B − A',`${sgn(Math.exp(2.6)-Math.exp(3))} T€`,true,'B ist im Median günstiger. Der Regler ändert daran nichts.')
    +card('U-Test: Paarvergleiche',`B in ${pct(win)} günstiger`,true,`„B ist günstiger“ in ${pct(u)} der Studien signifikant.`);
   const v=$('verdict2'),mio=Math.abs(dM);
   v.className='verdict '+(g?(mB>19?'':'ok'):'no');
-  v.innerHTML=g?(mB>19?`<strong>Der Vorteil von B schmilzt.</strong> Im Mittel spart B nur noch ${fmt(mio,1)} T€ pro Person. Am Urteil des U-Tests ändert das fast nichts.`:`<strong>Alle sind sich einig:</strong> B ist günstiger, für die typische Person ebenso wie für das Budget.`)
-   :`<strong>Der U-Test empfiehlt B, das Budget wird überzogen.</strong> Bei 1000 Personen kostet B rund ${fmt(mio,1)} Millionen Euro <strong>mehr</strong> als A. ${both>.1?`In ${pct(both)} der Studien sind sogar beide Tests signifikant, und zwar in entgegengesetzter Richtung.`:'Der U-Test bemerkt davon nichts, weil er nur zählt, wer günstiger ist, und nicht, um wie viel.'}`;
+  v.innerHTML=g?(mB>19?`<strong>Der Vorteil von B schmilzt.</strong> Im Mittel spart B nur noch ${fmt(mio,1)} T€ pro Person. Am Urteil des U-Tests ändert das fast nichts.`:`<strong>Alle sind sich einig:</strong> B ist günstiger, im Mittel, im Median und laut U-Test.`)
+   :`<strong>Jetzt widersprechen sich die Aussagen:</strong> Im Mittel ist B teurer, im Median günstiger. Der U-Test spricht weiter für B. ${both>.1?`In ${pct(both)} der Studien sind sogar beide Tests signifikant, und zwar in entgegengesetzter Richtung.`:'Er zählt nur, wer günstiger ist, und nicht, um wie viel.'}`;
   drawFive();}
 const FIVE=[8,10,12,15,105];
 function drawFive(){

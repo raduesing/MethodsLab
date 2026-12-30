@@ -224,7 +224,7 @@ canvas.clk{cursor:pointer}
     “The data are not normally distributed, so we use the U test.” This step looks like a change of tool. What actually changes is the <strong>research question</strong>: the t-test compares means, the U test counts how often a value from one group lies above a value from the other. The two can lead to opposite conclusions.
     <div class="ib-head ib-head2">How to proceed</div>
     <strong><span class="circ">①</span> Which question?</strong> — what the U test counts and when that matches the mean and the median.<br>
-    <strong><span class="circ">②</span> Opposite signs</strong> — when you need the mean, when the median, and why the U test can mislead you.<br>
+    <strong><span class="circ">②</span> Opposite signs</strong> — how the mean and the median can contradict each other, and when you need which.<br>
     <strong><span class="circ">③</span> Rock, paper, scissors</strong> — A beats B, B beats C, C beats A.<br>
     <strong><span class="circ">④</span> What instead?</strong> — keep the question and adapt the model.
     <div class="ib-head ib-head2">What to look for?</div>
@@ -253,14 +253,14 @@ canvas.clk{cursor:pointer}
   </div>
   <div class="side-panel" id="side2">
     <div class="scard">
-      <div class="scard-title"><span class="circ" style="font-size:1.5em">②</span> Programme B</div>
+      <div class="scard-title"><span class="circ" style="font-size:1.5em">①</span> Programme B</div>
       <div class="slider-lbl"><span class="slider-name">Costliest 5% from</span><span class="slider-val" id="s-val"></span></div>
       <input type="range" id="sl-s" min="0" max="9" step="1" value="0" aria-label="Cost of the most expensive cases in programme B">
       <div class="sb-note" style="margin-top:.6rem">Further right, the expensive cases become more expensive. The median of B stays the same.</div>
     </div>
     <div class="scard">
       <div class="scard-title">The line of thought</div>
-      <div class="sb-note"><strong>1.</strong> The mean answers the question about the total, the median the one about the typical person.<br><strong>2.</strong> The U test answers neither.<br><strong>3.</strong> With expensive individual cases, the t-test and the U test can even contradict each other.</div>
+      <div class="sb-note"><strong>1.</strong> The mean and the median can make opposite statements, and so can the t-test and the U test.<br><strong>2.</strong> The mean answers the question about the total, the median the one about the typical person.<br><strong>3.</strong> The U test answers neither.</div>
     </div>
   </div>
   <div class="side-panel" id="side3">
@@ -318,31 +318,30 @@ canvas.clk{cursor:pointer}
 <!-- ═══ 2 ═══ -->
 <div class="mod-panel" id="mod2">
   <div class="story-box">
-    <div class="story-lbl">📋 One treatment, two questions</div>
-    A treatment usually costs little, but a great deal if there are complications. Two people are interested in the costs. The <strong>hospital manager</strong> asks: “How much money do we need in total?” A <strong>person paying for themselves</strong> asks: “Roughly what should I expect to pay?” Each needs a different statistic.
+    <div class="story-lbl">📋 Which programme is cheaper?</div>
+    Two treatment programmes, A and B, work equally well. A treatment usually costs little, but a great deal if there are complications. Your task is to find out which programme is cheaper.
   </div>
 
-  <div class="sec-h"><span class="circ">①</span> Mean or median?</div>
-  <p class="lead">A small example: treating five people costs 8, 10, 12, 15 and 105 thousand euros (€k).</p>
-  <div class="two-col">
-    <div class="plot-box"><div class="plot-title">Hospital manager: Is it enough?</div><canvas id="cv-mean" style="height:250px"></canvas></div>
-    <div class="plot-box"><div class="plot-title">Individual: What is typical?</div><canvas id="cv-med" style="height:250px"></canvas></div>
-  </div>
-  <div class="two-col" style="margin-bottom:.85rem">
-    <div class="lcard"><div class="lcard-h">For the total: the arithmetic mean</div><div class="lcard-body"><strong>Mean × number of people = total cost.</strong> Only the arithmetic mean does this. The expensive person <em>has to</em> count, because their bill has to be paid too.</div></div>
-    <div class="lcard"><div class="lcard-h">For the typical person: the median</div><div class="lcard-body"><strong>Half pay at most this much, half at least this much.</strong> How expensive the most expensive case is makes no difference. That is also why the median does not warn you about it.</div></div>
-  </div>
-
-  <div class="sec-h"><span class="circ">②</span> Comparing two programmes</div>
-  <p class="lead">At the start, programme B is cheaper than A in every respect. What happens if a few cases in B become very expensive? <strong>Move the slider in the sidebar to the right and watch the signs in the cards.</strong> Minus means that B is cheaper.</p>
+  <div class="sec-h"><span class="circ">①</span> Comparing two programmes</div>
+  <p class="lead">At the start, programme B is cheaper than A in every respect. What happens if a few cases in B become very expensive? <strong>Move the slider in the sidebar to the right and watch the signs in the cards.</strong> Minus means that B is cheaper. All figures are in thousand euros (€k).</p>
   <div class="plot-box">
     <div class="leg"><span><i style="background:var(--a2)"></i>Programme A</span><span><i style="background:var(--a5)"></i>Programme B</span><span>● Mean</span><span>▏Median</span></div>
     <canvas id="cv-cost" style="height:260px"></canvas>
   </div>
   <div class="three-col" id="cost-cards" style="margin-bottom:.85rem"></div>
   <div class="verdict" id="verdict2"></div>
+  <div class="verdict no"><strong>The difference in means and the difference in medians can have opposite signs. The t-test and the U test can then both be significant and still contradict each other.</strong> This is not a calculation error; they answer different questions.<br><strong>The U test answers neither the question about the mean nor the one about the median.</strong> Here it does point in the same direction as the median, but that does not make it a test of medians: in tab 1, it is significant in two out of three studies although the medians are equal. It only counts who is cheaper more often in pairwise comparisons.<br>That is why the question has to be settled before the analysis.</div>
 
-  <div class="verdict no"><strong>The difference in means and the difference in medians can have opposite signs. The t-test and the U test can then both be significant and still contradict each other.</strong> This is not a calculation error; they answer different questions. That is why the question has to be settled before the analysis.</div>
+  <div class="sec-h"><span class="circ">②</span> So what do you need: mean or median?</div>
+  <p class="lead">That depends on who is asking. The <strong>hospital manager</strong> wants to know: “How much money do we need in total?” A <strong>person paying for themselves</strong> wants to know: “Roughly what should I expect to pay?” A small example: treating five people costs 8, 10, 12, 15 and 105 thousand euros.</p>
+  <div class="two-col">
+    <div class="plot-box"><div class="plot-title">Hospital manager: Is it enough?</div><canvas id="cv-mean" style="height:250px"></canvas></div>
+    <div class="plot-box"><div class="plot-title">Individual: What is typical?</div><canvas id="cv-med" style="height:250px"></canvas></div>
+  </div>
+  <div class="two-col" style="margin-bottom:.85rem">
+    <div class="lcard"><div class="lcard-h">For the total: the arithmetic mean</div><div class="lcard-body"><strong>Mean × number of people = total cost.</strong> Only the arithmetic mean does this. The expensive person <em>has to</em> count, because their bill has to be paid too.<br><strong>For the two programmes, this means:</strong> with the slider all the way to the right, B costs about €9.6 million more than A for 1000 people.</div></div>
+    <div class="lcard"><div class="lcard-h">For the typical person: the median</div><div class="lcard-body"><strong>Half pay at most this much, half at least this much.</strong> How expensive the most expensive case is makes no difference. That is also why the median does not warn you about it.<br><strong>For the two programmes, this means:</strong> the typical person pays about €6.6k less with B, wherever the slider is.</div></div>
+  </div>
 
   <div class="sec-h">Concepts</div>
   <div class="lcard-grid">
@@ -523,13 +522,13 @@ function draw2(){
     const b1=12+h,b2=b1+h+16;txt(c,'A',6,b1-12,C.a2,'left','500 14px ');txt(c,'B',6,b2-12,C.a5,'left','500 14px ');
     ridge(c,x=>dLN(x,3,.4),b1,h,X,0,b,.09,C.a2,mA,Math.exp(3));ridge(c,x=>dLN(x,2.6,s),b2,h,X,0,b,.09,C.a5,mB,Math.exp(2.6));}
   const sgn=x=>(x>0?'+':'−')+'€'+fmt(Math.abs(x),1),card=(t,v,good,sub)=>`<div class="lcard" style="border-top:3px solid var(--${good?'a3':'a1'})"><div class="lcard-h" style="color:var(--${good?'a3':'a1'})">${t}</div><div style="font-size:1.3rem;margin-bottom:.25rem">${v}</div><div class="lcard-body">${sub}</div></div>`,dM=mB-mA,g=dM<0;
-  $('cost-cards').innerHTML=card('Hospital manager: mean B − A',`${sgn(dM)}k`,g,`B is ${g?'cheaper':'more expensive'} on average. Welch t-test: “B is ${g?'cheaper':'more expensive'}” is significant in ${pct(g?wg:wt)} of studies.`)
-   +card('Individual: median B − A',`${sgn(Math.exp(2.6)-Math.exp(3))}k`,true,'B is cheaper in terms of the median. For the typical person, the slider changes nothing.')
+  $('cost-cards').innerHTML=card('Mean B − A',`${sgn(dM)}k`,g,`B is ${g?'cheaper':'more expensive'} on average. Welch t-test: “B is ${g?'cheaper':'more expensive'}” is significant in ${pct(g?wg:wt)} of studies.`)
+   +card('Median B − A',`${sgn(Math.exp(2.6)-Math.exp(3))}k`,true,'B is cheaper in terms of the median. The slider does not change this.')
    +card('U test: pairwise comparisons',`B cheaper in ${pct(win)}`,true,`“B is cheaper” is significant in ${pct(u)} of studies.`);
   const v=$('verdict2'),mio=Math.abs(dM);
   v.className='verdict '+(g?(mB>19?'':'ok'):'no');
-  v.innerHTML=g?(mB>19?`<strong>The advantage of B is melting away.</strong> On average, B now saves only €${fmt(mio,1)}k per person. This changes almost nothing about the verdict of the U test.`:`<strong>Everyone agrees:</strong> B is cheaper, for the typical person as well as for the budget.`)
-   :`<strong>The U test recommends B, and the budget is exceeded.</strong> For 1000 people, B costs about €${fmt(mio,1)} million <strong>more</strong> than A. ${both>.1?`In ${pct(both)} of studies, both tests are even significant, in opposite directions.`:'The U test does not notice, because it only counts who is cheaper, not by how much.'}`;
+  v.innerHTML=g?(mB>19?`<strong>The advantage of B is melting away.</strong> On average, B now saves only €${fmt(mio,1)}k per person. This changes almost nothing about the verdict of the U test.`:`<strong>Everyone agrees:</strong> B is cheaper in terms of the mean, the median and the U test.`)
+   :`<strong>Now the statements contradict each other:</strong> B is more expensive on average but cheaper in terms of the median. The U test still favours B. ${both>.1?`In ${pct(both)} of studies, both tests are even significant, in opposite directions.`:'It only counts who is cheaper, not by how much.'}`;
   drawFive();}
 const FIVE=[8,10,12,15,105];
 function drawFive(){
