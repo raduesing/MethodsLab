@@ -260,7 +260,7 @@ canvas.clk{cursor:pointer}
     </div>
     <div class="scard">
       <div class="scard-title">The line of thought</div>
-      <div class="sb-note"><strong>1.</strong> The mean answers the question about the total, the median the one about the typical person.<br><strong>2.</strong> The U test answers neither.<br><strong>3.</strong> In the extreme case, the tests contradict each other.</div>
+      <div class="sb-note"><strong>1.</strong> The mean answers the question about the total, the median the one about the typical person.<br><strong>2.</strong> The U test answers neither.<br><strong>3.</strong> With expensive individual cases, the t-test and the U test can even contradict each other.</div>
     </div>
   </div>
   <div class="side-panel" id="side3">
@@ -334,7 +334,7 @@ canvas.clk{cursor:pointer}
   </div>
 
   <div class="sec-h"><span class="circ">②</span> Comparing two programmes</div>
-  <p class="lead">At the start, programme B is cheaper than A in every respect. What happens if a few cases in B become very expensive? <strong>Move the slider in the sidebar to the right and watch what changes in the three cards.</strong></p>
+  <p class="lead">At the start, programme B is cheaper than A in every respect. What happens if a few cases in B become very expensive? <strong>Move the slider in the sidebar to the right and watch the signs in the cards.</strong> Minus means that B is cheaper.</p>
   <div class="plot-box">
     <div class="leg"><span><i style="background:var(--a2)"></i>Programme A</span><span><i style="background:var(--a5)"></i>Programme B</span><span>● Mean</span><span>▏Median</span></div>
     <canvas id="cv-cost" style="height:260px"></canvas>
@@ -342,20 +342,7 @@ canvas.clk{cursor:pointer}
   <div class="three-col" id="cost-cards" style="margin-bottom:.85rem"></div>
   <div class="verdict" id="verdict2"></div>
 
-  <div class="sec-h"><span class="circ">③</span> The extreme case in one data set</div>
-  <p class="lead">This example is <strong>deliberately constructed</strong>. In group 1, 80 of 100 people have the same low value and 20 have much higher ones. Most people in group 2 lie just above the low value.</p>
-  <div class="plot-box">
-    <div class="leg"><span>○ Person</span><span style="color:var(--a1)">● Mean</span><span style="color:var(--a3)">▏Median</span></div>
-    <canvas id="cv-ext" style="height:190px"></canvas>
-  </div>
-  <div class="dtable-wrap"><table class="dtable">
-    <thead><tr><th>Group 2 − group 1</th><th>Difference</th><th>Test</th><th>p-value</th></tr></thead>
-    <tbody>
-      <tr><td class="nm">Mean</td><td><strong style="color:var(--a1)">−10.35</strong></td><td>Welch t-test</td><td>&lt; .001</td></tr>
-      <tr><td class="nm">Median</td><td><strong style="color:var(--a3)">+0.73</strong></td><td>–</td><td>–</td></tr>
-      <tr><td class="nm">Pairwise comparisons</td><td><strong style="color:var(--a3)">62% for group 2</strong></td><td>U test</td><td>.002</td></tr>
-    </tbody></table></div>
-  <div class="verdict no"><strong>Both tests are significant and contradict each other.</strong> This is not a calculation error; they answer different questions. That is why the question has to be settled before the analysis.</div>
+  <div class="verdict no"><strong>The difference in means and the difference in medians can have opposite signs. The t-test and the U test can then both be significant and still contradict each other.</strong> This is not a calculation error; they answer different questions. That is why the question has to be settled before the analysis.</div>
 
   <div class="sec-h">Concepts</div>
   <div class="lcard-grid">
@@ -437,8 +424,7 @@ H₀: both distributions are equal</span>
     <p class="help-p">Group A always follows the same right-skewed distribution (40 points plus an exponentially distributed part with mean 10). Group B is either shifted by 4 points, mirrored at the median, or normally distributed with the same mean and standard deviation. 5000 simulated studies per case. Card on assumptions: normally distributed groups of 20 and 60 people, with the smaller one varying three times as much (8000 studies).</p>
     <div class="help-sh">The cost example (tab 2)</div>
     <p class="help-p">Costs are log-normally distributed in both programmes. The median is 20.1 (A) and 13.5 (B) thousand euros. The slider only changes the spread of B. The proportions of significant studies are based on 3000 simulations with 200 people per group.</p>
-    <div class="help-sh">The extreme case (tab 2)</div>
-    <p class="help-p">100 people each. Group 1: the value −1 80 times and 20 values between 0 and 100. Group 2: 90 values around −0.5 and 10 values between 0 and 5. If the data are drawn again, the signs are practically always opposite, and in about half of the cases both tests are significant.</p>
+
     <div class="help-sh">The three therapies (tab 3)</div>
     <p class="help-p">For the proportions of significant studies, measurement noise with an SD of 0.3 is added to the scores. 4000 simulated studies per group size.</p>
     <div class="help-sh">Related rank tests</div>
@@ -536,15 +522,15 @@ function draw2(){
     for(let v=0;v<=80;v+=10){line(c,[[X(v),6],[X(v),H-32]],C.grid,1);txt(c,v,X(v),H-22,C.ink3,'center');}txt(c,'Cost per person in thousand euros',(L+R)/2,H-7,C.ink3,'center');
     const b1=12+h,b2=b1+h+16;txt(c,'A',6,b1-12,C.a2,'left','500 14px ');txt(c,'B',6,b2-12,C.a5,'left','500 14px ');
     ridge(c,x=>dLN(x,3,.4),b1,h,X,0,b,.09,C.a2,mA,Math.exp(3));ridge(c,x=>dLN(x,2.6,s),b2,h,X,0,b,.09,C.a5,mB,Math.exp(2.6));}
-  const card=(t,v,good,sub)=>`<div class="lcard" style="border-top:3px solid var(--${good?'a3':'a1'})"><div class="lcard-h" style="color:var(--${good?'a3':'a1'})">${t}</div><div style="font-size:1.3rem;margin-bottom:.25rem">${v}</div><div class="lcard-body">${sub}</div></div>`,dM=mB-mA,g=dM<0;
-  $('cost-cards').innerHTML=card('Hospital manager: mean',`B €${fmt(Math.abs(dM),1)}k ${g?'cheaper':'more expensive'}`,g,`Welch t-test: “B is ${g?'cheaper':'more expensive'}” is significant in ${pct(g?wg:wt)} of studies.`)
-   +card('Individual: median',`B €${fmt(Math.exp(3)-Math.exp(2.6),1)}k cheaper`,true,'For the typical person, the slider changes nothing.')
+  const sgn=x=>(x>0?'+':'−')+'€'+fmt(Math.abs(x),1),card=(t,v,good,sub)=>`<div class="lcard" style="border-top:3px solid var(--${good?'a3':'a1'})"><div class="lcard-h" style="color:var(--${good?'a3':'a1'})">${t}</div><div style="font-size:1.3rem;margin-bottom:.25rem">${v}</div><div class="lcard-body">${sub}</div></div>`,dM=mB-mA,g=dM<0;
+  $('cost-cards').innerHTML=card('Hospital manager: mean B − A',`${sgn(dM)}k`,g,`B is ${g?'cheaper':'more expensive'} on average. Welch t-test: “B is ${g?'cheaper':'more expensive'}” is significant in ${pct(g?wg:wt)} of studies.`)
+   +card('Individual: median B − A',`${sgn(Math.exp(2.6)-Math.exp(3))}k`,true,'B is cheaper in terms of the median. For the typical person, the slider changes nothing.')
    +card('U test: pairwise comparisons',`B cheaper in ${pct(win)}`,true,`“B is cheaper” is significant in ${pct(u)} of studies.`);
   const v=$('verdict2'),mio=Math.abs(dM);
   v.className='verdict '+(g?(mB>19?'':'ok'):'no');
   v.innerHTML=g?(mB>19?`<strong>The advantage of B is melting away.</strong> On average, B now saves only €${fmt(mio,1)}k per person. This changes almost nothing about the verdict of the U test.`:`<strong>Everyone agrees:</strong> B is cheaper, for the typical person as well as for the budget.`)
    :`<strong>The U test recommends B, and the budget is exceeded.</strong> For 1000 people, B costs about €${fmt(mio,1)} million <strong>more</strong> than A. ${both>.1?`In ${pct(both)} of studies, both tests are even significant, in opposite directions.`:'The U test does not notice, because it only counts who is cheaper, not by how much.'}`;
-  drawFive();drawExt();}
+  drawFive();}
 const FIVE=[8,10,12,15,105];
 function drawFive(){
   let s=setup('cv-mean');
@@ -570,13 +556,6 @@ function drawFive(){
       line(c,[[X(a)-cw*.36,y-6],[X(a)-cw*.36,y],[X(b)+cw*.36,y],[X(b)+cw*.36,y-6]],C.ink3,1.2);txt(c,t,(X(a)+X(b))/2,y+16,C.ink2,'center','12px ');});}
 }
 $('sl-s').oninput=e=>{ci=+e.target.value;draw2();};
-const G1=[...Array(80).fill(-1),28.76,78.83,40.9,88.3,94.05,4.56,52.81,89.24,55.14,45.66,95.68,45.33,67.76,57.26,10.29,89.98,24.61,4.21,32.79,95.45];
-const G2=[.72,-.14,-.1,-.39,-1.06,1.29,0,-2.47,.2,-.97,-1.57,-.72,-1.53,-1.23,-1.13,-2.19,.34,-.35,-1.64,.75,-.07,-.8,.4,.38,.32,.19,.05,-.56,-.81,-.88,-1.19,-.71,-1.77,1.67,.71,-1.62,-.9,-.97,.28,-.58,-.25,-.53,-.54,.87,-.73,1.02,-2.05,.08,-.38,-.28,-.12,-1,-.83,-1.52,-1.57,-.2,-.05,-.45,.42,1.55,-.99,-2.81,.51,-1.21,-1.19,.53,-.78,-1.72,-.32,-.64,-.49,-.11,-.87,.14,-.72,-.17,.6,-.06,-.83,.65,.49,.05,-.26,-1.13,.86,-1.1,1.69,1.03,-.74,-1.53,1.19,4.81,3.01,2.58,2.01,4.4,1.82,1.44,.85,.86];
-function drawExt(){const s=setup('cv-ext');if(!s)return;const{c,W,H}=s,L=84,R=W-14,X=v=>L+(v+6)/106*(R-L),r=mulberry(5);
-  for(let v=0;v<=100;v+=20){line(c,[[X(v),6],[X(v),H-32]],C.grid,1);txt(c,v,X(v),H-22,C.ink3,'center');}txt(c,'Value',(L+R)/2,H-7,C.ink3,'center');
-  [[G1,'Group 1',(H-32)*.27,C.a2,10.22,-1],[G2,'Group 2',(H-32)*.75,C.a5,-.14,-.27]].forEach(([g,n,y,col,m,md])=>{txt(c,n,6,y,col,'left','500 12px ');g.forEach(v=>dot(c,X(v),y+(r()-.5)*42,3,col,.5));
-    line(c,[[X(md),y-30],[X(md),y+30]],C.a3,3);dot(c,X(m),y,6.5,C.a1);});}
-
 // ══ TAB 3 ═══════════════════════════════════════════════════════════
 const TH={A:Array(10).fill(3),B:[2,2,2,2,2,2,5,5,5,5],C:[4,4,4,4,4,4,1,1,1,1]};
 const PR={AB:{n:'A against B',ex:'Duel 1',w:'A',l:'B',t:'A always yields 3 points. 6 of 10 people in B only reach 2.'},BC:{n:'B against C',ex:'Duel 2',w:'B',l:'C',t:'The 5s in B always win, which makes 40%. The 2s win against the 1s in C, which adds another 60% × 40% = 24%.'},CA:{n:'C against A',ex:'Duel 3',w:'C',l:'A',t:'6 of 10 people in C reach 4 points, A always yields only 3.'}};
