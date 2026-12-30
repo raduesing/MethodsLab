@@ -172,6 +172,12 @@ canvas.clk{cursor:pointer}
 .verdict{background:var(--panel);border:1px solid var(--grid);border-left:3px solid var(--a5);padding:.75rem .95rem;margin-bottom:.85rem;font-size:.92rem;line-height:1.6}
 .verdict.ok{border-left-color:var(--a3)}
 .verdict.no{border-left-color:var(--a1)}
+.task{border:1.5px solid var(--a2);background:var(--panel);padding:.85rem 1.05rem;margin-bottom:1.3rem}
+.task-lbl{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--a2);margin-bottom:.25rem}
+.task-q{font-size:1.15rem;line-height:1.45;font-weight:600;color:var(--ink);margin-bottom:.65rem}
+.task ol{margin:0;padding-left:1.35rem;font-size:.92rem;line-height:1.65;color:var(--ink2)}
+.task ol strong{color:var(--ink)}
+.verdict .task-lbl{color:var(--a3)}
 .statline{font-family:'DM Mono',monospace;font-size:.82rem;color:var(--ink2);line-height:1.7}
 .statline b{color:var(--ink);font-weight:500}
 .case-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem;margin-bottom:.85rem}
@@ -269,10 +275,7 @@ canvas.clk{cursor:pointer}
         <input type="range" id="sl-sr" min="0" max="8" step="1" value="6">
       </div>
     </div>
-    <div class="scard">
-      <div class="scard-title">Zum Ausprobieren</div>
-      <div class="sb-note"><strong>1.</strong> Erhöhe N. Ab wann funktioniert die Weiche, und ist sie dann besser als Welch?<br><strong>2.</strong> Stelle das Verhältnis auf 1 : 1. Was wird aus dem Problem?</div>
-    </div>
+
   </div>
 
   <div class="side-panel" id="side3">
@@ -281,14 +284,7 @@ canvas.clk{cursor:pointer}
       <div class="statline" id="score"></div>
       <button class="opt" style="margin-top:.5rem;width:100%" onclick="resetCases()">Alle Fälle zurücksetzen</button>
     </div>
-    <div class="scard">
-      <div class="scard-title">So gehst du vor</div>
-      <div class="sb-note"><strong>1.</strong> Wähle einen Fall. Du siehst zuerst nur, was der Test ausgibt.<br><strong>2.</strong> Sieh dir die Daten an und lies, wie sie entstanden sind.<br><strong>3.</strong> Stelle eine Diagnose.<br><strong>4.</strong> Vergleiche das Standardmodell mit dem passenden Modell.</div>
-    </div>
-    <div class="scard">
-      <div class="scard-title">Lesehilfe Diagramme</div>
-      <div class="sb-note"><strong>Streudiagramm:</strong> Folgen die Punkte der Linie, und passt das Band überall?<br><strong>Residuen:</strong> Gesucht ist eine strukturlose Wolke. Bogen, Trichter und zwei Streifen sind Hinweise.<br><strong>QQ-Plot:</strong> Punkte im grauen Band sind mit der angenommenen Verteilung vereinbar.</div>
-    </div>
+
   </div>
 
   <div class="side-panel" id="side4">
@@ -312,7 +308,29 @@ canvas.clk{cursor:pointer}
     Eine Studie fragt, ob die mittlere Bearbeitungszeit einer Aufgabe vom Normwert 20 Minuten abweicht. <strong>In Wahrheit weicht die Bearbeitungszeit nicht ab, es gibt keinen Effekt.</strong> Die Zeiten sind aber deutlich schief: Unter 10 Minuten schafft es niemand, einige brauchen sehr lange. Geplant ist ein t-Test, und vorher soll Shapiro-Wilk die Normalverteilung prüfen. Hilft das?
   </div>
 
-  <div class="sec-h"><span class="circ">①</span> Verletzte Annahme heißt nicht falsches Ergebnis</div>
+  <div class="task">
+    <div class="task-lbl">Leitfrage</div>
+    <div class="task-q">Sagt mir Shapiro-Wilk, ob ich dem p-Wert des t-Tests trauen kann?</div>
+    <ol>
+      <li>Lies die Tabelle: Welches Ergebnis wäre bei welchem Test richtig?</li>
+      <li>Stelle in der Leiste <strong>N = 10</strong> ein, danach <strong>N = 200</strong>. Vergleiche jedes Mal die beiden Prozentwerte unter dem Regler.</li>
+      <li>Frag dich bei beiden N: Hält der t-Test seine 5 % ein? Und hätte Shapiro-Wilk dich richtig gewarnt?</li>
+    </ol>
+  </div>
+
+  <div class="sec-h"><span class="circ">①</span> Zwei Tests, zwei Fragen</div>
+  <p class="lead">In einer echten Studie kennst du die Wahrheit nicht. Hier kennen wir sie, weil die Daten simuliert sind. Deshalb lässt sich für beide Tests sagen, welches Ergebnis richtig ist.</p>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th></th><th style="color:var(--a2)">Shapiro-Wilk</th><th style="color:var(--a1)">t-Test</th></tr></thead>
+    <tbody>
+      <tr><td class="nm">Was wird getestet?</td><td class="l">H₀: Die Zeiten sind normalverteilt.</td><td class="l">H₀: Die mittlere Zeit beträgt 20 Minuten.</td></tr>
+      <tr><td class="nm">Was wissen wir aus der Simulation?</td><td class="l">H₀ ist <strong>falsch</strong>. Die Zeiten sind schief.</td><td class="l">H₀ ist <strong>wahr</strong>. Der Mittelwert ist 20 Minuten.</td></tr>
+      <tr><td class="nm">Ein signifikantes Ergebnis ist also …</td><td class="l"><strong style="color:var(--a3)">richtig.</strong> Der Test hat die Schiefe erkannt.</td><td class="l"><strong style="color:var(--a1)">ein Fehler 1. Art.</strong> Der Test meldet einen Unterschied, den es nicht gibt.</td></tr>
+      <tr><td class="nm">Wie oft sollte es vorkommen?</td><td class="l">Möglichst oft (Power)</td><td class="l">In 5 % der Studien</td></tr>
+      <tr><td class="nm">Name in den Diagrammen</td><td class="l"><strong style="color:var(--a2)">Alarm</strong></td><td class="l"><strong style="color:var(--a1)">Schaden</strong>, wenn der Anteil deutlich von 5 % abweicht</td></tr>
+    </tbody></table></div>
+
+  <div class="sec-h"><span class="circ">②</span> Verletzte Annahme heißt nicht falsches Ergebnis</div>
   <p class="lead">Der t-Test nimmt an, dass die <strong>Fehler</strong> normalverteilt sind, also die Abweichungen der einzelnen Werte vom wahren Mittelwert. Dann sind Mittelwert und geschätzte Varianz unabhängig, und der t-Wert folgt ohne echten Effekt exakt einer t-Verteilung. Shapiro-Wilk sucht nach Abweichungen von dieser Annahme. Er sagt aber nicht, wie weit sich der <strong>t-Wert</strong> dadurch von der t-Verteilung entfernt. Genau davon hängt ab, ob der p-Wert stimmt. Erhöhe N mit dem Regler: Die Einzelwerte bleiben schief, die t-Werte nähern sich der t-Verteilung.</p>
   <div class="two-col">
     <div class="plot-box">
@@ -327,26 +345,25 @@ canvas.clk{cursor:pointer}
     </div>
   </div>
 
-  <div class="sec-h"><span class="circ">②</span> Darum versagt er doppelt</div>
+  <div class="sec-h"><span class="circ">③</span> Darum versagt er doppelt</div>
   <p class="lead">Mit wachsendem N passiert zweierlei: Shapiro-Wilk erkennt die Schiefe immer sicherer (blau). Gleichzeitig nähern sich die t-Werte der t-Verteilung, und der Fehler 1. Art nähert sich 5 % (rot). <strong>Der Alarm wird also lauter, während der Schaden verschwindet.</strong></p>
   <div class="plot-box">
     <canvas id="cv-pow" style="height:420px"></canvas>
     <div class="hint">Oben: Anteil der Studien, in denen Shapiro-Wilk signifikant wird (p &lt; .05). Unten: Anteil der Studien, in denen der t-Test signifikant wird, obwohl es keinen Unterschied gibt. Soll sind 5 %, im grünen Band (bis 7,5 %) gilt die Abweichung meist als unbedenklich. Rote Zone: Der Schaden ist größer, aber der Test findet die Schiefe in weniger als 80 % der Studien. Violette Zone: Der Test schlägt fast immer an, der Schaden ist unbedenklich.</div>
   </div>
-  <div class="verdict"><strong>Kleines N:</strong> Der t-Test hält die 5 % nicht ein, aber Shapiro-Wilk übersieht die Schiefe oft. „Nicht signifikant“ heißt nicht „normalverteilt“.<br><strong>Großes N:</strong> Shapiro-Wilk schlägt immer an, aber für den t-Test ist die Schiefe fast bedeutungslos geworden.</div>
-
-  <div class="sec-h"><span class="circ">③</span> Andere Verletzungen, dasselbe Problem</div>
+  <div class="sec-h"><span class="circ">④</span> Andere Verletzungen, dasselbe Problem</div>
   <p class="lead">Ob eine Verletzung schadet, hängt von ihrer Art und vom Design ab. Am Alarm des Voraussetzungstests lässt sich das nicht ablesen.</p>
   <div class="dtable-wrap"><table class="dtable" id="other">
     <thead><tr><th rowspan="2">Verletzung</th><th colspan="2">Test schlägt an</th><th colspan="2">Fehler 1. Art (Soll&nbsp;5&nbsp;%)</th><th rowspan="2">Was heißt das?</th></tr><tr><th>N&nbsp;=&nbsp;20</th><th>N&nbsp;=&nbsp;200</th><th>N&nbsp;=&nbsp;20</th><th>N&nbsp;=&nbsp;200</th></tr></thead>
     <tbody>
-      <tr><td class="nm">Grob gestufte Skala</td><td>16 %</td><td>100 %</td><td class="ok">5,2 %</td><td class="ok">5,0 %</td><td class="l">Harmlos, trotzdem Alarm</td></tr>
-      <tr><td class="nm">Schiefe, zwei gleich große Gruppen</td><td>70 %</td><td>100 %</td><td class="ok">4,2 %</td><td class="ok">5,0 %</td><td class="l">Die Schiefe hebt sich in der Differenz auf</td></tr>
-      <tr><td class="nm">Einzelne Ausreißer</td><td>37 %</td><td>98 %</td><td class="ok">4,0 %</td><td class="ok">4,8 %</td><td class="l">Fehler 1. Art bleibt niedrig, aber der t-Test verliert Power</td></tr>
-      <tr><td class="nm">Ungleiche Varianzen, gleich große Gruppen</td><td>31 %</td><td>100 %</td><td class="ok">5,4 %</td><td class="ok">5,0 %</td><td class="l">Das Design schützt</td></tr>
-      <tr><td class="nm">Ungleiche Varianzen, Gruppen 1&nbsp;:&nbsp;3</td><td>21 %</td><td>100 %</td><td class="no">15,7 %</td><td class="no">15,2 %</td><td class="l">Hier hilft auch ein großes N nicht, sondern Welch: Tab <span class="circ" style="font-size:1.5em">②</span></td></tr>
+      <tr><td class="nm">Grob gestufte Skala</td><td>15 %</td><td>100 %</td><td class="ok">5,1 %</td><td class="ok">5,0 %</td><td class="l">Harmlos, trotzdem Alarm</td></tr>
+      <tr><td class="nm">Schiefe, zwei gleich große Gruppen</td><td>70 %</td><td>100 %</td><td class="ok">4,4 %</td><td class="ok">5,0 %</td><td class="l">Die Schiefe hebt sich in der Differenz auf</td></tr>
+      <tr><td class="nm">Einzelne Ausreißer</td><td>36 %</td><td>98 %</td><td class="ok">4,1 %</td><td class="ok">4,8 %</td><td class="l">Fehler 1. Art bleibt niedrig, aber der t-Test verliert Power</td></tr>
+      <tr><td class="nm">Ungleiche Varianzen, gleich große Gruppen</td><td>31 %</td><td>100 %</td><td class="ok">5,5 %</td><td class="ok">5,1 %</td><td class="l">Das Design schützt</td></tr>
+      <tr><td class="nm">Ungleiche Varianzen, Gruppen 1&nbsp;:&nbsp;3</td><td>21 %</td><td>100 %</td><td class="no">15,8 %</td><td class="no">15,1 %</td><td class="l">Hier hilft auch ein großes N nicht, sondern Welch: Tab <span class="circ" style="font-size:1.5em">②</span></td></tr>
     </tbody></table></div>
   <div class="table-expl">N = alle Personen zusammen. Geprüft wird mit Shapiro-Wilk, bei ungleichen Varianzen mit Levene. Stufenbreite 0,5 SD. Ausreißer: 5 % der Werte mit fünffacher Streuung. Ungleiche Varianzen: SD 2 : 1, bei ungleichen Gruppen streut die kleine stärker. Zwei Gruppen werden mit dem Student-t-Test verglichen.</div>
+  <div class="verdict ok"><div class="task-lbl">Antwort auf die Leitfrage</div><strong>Nein.</strong> Shapiro-Wilk sagt etwas über die Verteilung der Werte, aber nichts darüber, ob der p-Wert des t-Tests stimmt.<br><strong>Kleines N:</strong> Bei N = 10 meldet der t-Test in 9,9 % statt 5 % der Studien fälschlich einen Unterschied. Shapiro-Wilk bemerkt die Schiefe aber nur in 44 % der Studien. „Nicht signifikant“ heißt nicht „normalverteilt“.<br><strong>Großes N:</strong> Bei N = 200 schlägt Shapiro-Wilk praktisch immer an, obwohl der t-Test mit 5,4 % fast genau richtig liegt.</div>
 
   <div class="sec-h">Konzepte</div>
   <div class="lcard-grid">
@@ -362,6 +379,17 @@ canvas.clk{cursor:pointer}
   <div class="story-box">
     <div class="story-lbl">📋 Erst Levene, dann entscheiden?</div>
     Du vergleichst 8 Personen in einer Therapiegruppe mit 24 in einer Kontrollgruppe. Student-t-Test oder Welch-t-Test? Viele Lehrbücher und Statistikprogramme legen nahe, das den <strong>Levene-Test</strong> entscheiden zu lassen. Er wird damit zur Weiche: Sein p-Wert bestimmt, welcher t-Test berichtet wird.
+  </div>
+
+  <div class="task">
+    <div class="task-lbl">Leitfrage</div>
+    <div class="task-q">Brauchen wir den Levene-Test überhaupt, wenn wir direkt den Welch-t-Test verwenden können?</div>
+    <ol>
+      <li><strong>Gleiche Streuung:</strong> Klicke im Diagramm auf 1 : 1. Welche Strategien halten die 5 % ein?</li>
+      <li><strong>Ungleiche Streuung:</strong> Klicke auf 2 : 1 und 3 : 1. Welche Linie bleibt bei 5 %?</li>
+      <li><strong>Mehr Personen:</strong> Erhöhe N in der Leiste. Ab wann funktioniert die Weiche, und ist sie dann besser als Welch?</li>
+      <li><strong>Gleich große Gruppen:</strong> Stelle das Verhältnis der Gruppengrößen auf 1 : 1. Was wird aus dem Problem?</li>
+    </ol>
   </div>
 
   <div class="sec-h"><span class="circ">①</span> Was heißt das in der Praxis?</div>
@@ -380,6 +408,7 @@ canvas.clk{cursor:pointer}
     <div class="hint">Waagerecht: Streuung der kleinen Gruppe im Verhältnis zur großen. In der Mitte (1 : 1) streuen beide gleich. Klick ins Diagramm wählt ein Verhältnis. Beide Gruppen sind normalverteilt mit gleichem Mittelwert, 6000 simulierte Studien pro Punkt. Levene in der Median-Variante (Brown-Forsythe).</div>
   </div>
   <div class="verdict" id="verdict2"></div>
+  <div class="verdict ok"><div class="task-lbl">Antwort auf die Leitfrage</div><strong>Nein.</strong> Welch hält die 5 % bei gleicher wie bei ungleicher Streuung annähernd ein, ohne dass du vorher etwas prüfen musst. Die Weiche ist bei kleinem N oft schlechter und bei großem N nur genauso gut. Sind beide Gruppen gleich groß, liegen alle drei Strategien nah beieinander. Nur bei winzigen Gruppen wird auch Welch ungenau, aber dann hilft Levene ebenso wenig.</div>
   <div class="quote">“To make the preliminary test on variances is rather like putting to sea in a rowing boat to find out whether conditions are sufficiently calm for an ocean liner to leave port!”<span>George Box (1953), Biometrika 40, S. 333</span></div>
 
   <div class="sec-h"><span class="circ">③</span> Die schlechteste Weiche: „nicht normalverteilt, also U-Test“</div>
@@ -396,9 +425,9 @@ canvas.clk{cursor:pointer}
   <div><a class="xlink" style="margin:0 0 .6rem" href="U_Test.html" target="_blank">→ Das U-Test-Paradoxon: Wenn t-Test und U-Test sich widersprechen</a></div>
   <div class="sec-h">Konzepte</div>
   <div class="lcard-grid">
-    <div class="lcard"><div class="lcard-h">Welch als Standard</div><div class="lcard-body">Sind die Varianzen gleich, verliert Welch gegenüber Student meist kaum Power. Sind sie ungleich, hält Welch das Niveau deutlich besser ein. Es gibt also wenig zu entscheiden, und der Vortest entfällt. In R ist Welch bereits die Voreinstellung: <code>t.test(y ~ gruppe)</code>. Eine Garantie ist Welch nicht: Bei winzigen Gruppen oder stark schiefen Daten mit ungleichen Gruppengrößen wird auch er ungenau. Dann hilft eine passendere Likelihood, kein Vortest.</div></div>
+    <div class="lcard"><div class="lcard-h">Welch als Standard</div><div class="lcard-body">Sind die Varianzen gleich, verliert Welch gegenüber Student meist kaum Power, spürbar nur bei sehr kleinen und zugleich ungleich großen Gruppen. Sind sie ungleich, hält Welch das Niveau deutlich besser ein. Es gibt also wenig zu entscheiden, und der Vortest entfällt. In R ist Welch bereits die Voreinstellung: <code>t.test(y ~ gruppe)</code>. Eine Garantie ist Welch nicht: Bei winzigen Gruppen oder stark schiefen Daten mit ungleichen Gruppengrößen wird auch er ungenau. Dann hilft eine passendere Likelihood, kein Vortest.</div></div>
     <div class="lcard"><div class="lcard-h">Was statt U-Test?</div><div class="lcard-body"><strong>Die Frage behalten und das Modell anpassen.</strong> Oft genügt Welch, weil sein t-Wert bei ausreichend großem N annähernd einer t-Verteilung folgt (Tab 1). Sonst: Bootstrap-Intervall für die Mittelwertsdifferenz, Student-t-Likelihood bei Ausreißern, Gamma, Log-Normal oder Negativ-Binomial bei schiefen Werten und Anzahlen, ordinales Modell bei Ratings. Diese Modelle liefern Effektgrößen und lassen sich um Kovariaten und Interaktionen erweitern. Bootstrap und Permutationstests heißen zwar auch „nichtparametrisch“, sind aber etwas anderes als Rangtests: Sie können die Mittelwertsdifferenz als Kennwert behalten.</div></div>
-    <div class="lcard"><div class="lcard-h">„Aber der U-Test vergleicht doch Mediane?“</div><div class="lcard-body">Nur wenn beide Verteilungen dieselbe Form und Streuung haben und lediglich verschoben sind. Dann verschieben sich aber Median, Mittelwert und Modus <strong>um genau denselben Betrag</strong>, und der t-Test prüft denselben Unterschied. Gilt die Annahme nicht, testet der U-Test weder Mediane noch Mittelwerte. Bei der Streuung ist sie zudem strenger als Welch, der ungleiche Varianzen erlaubt. Und wer sie mit einem weiteren Test absichern will, etwa Kolmogorov-Smirnov, steht wieder am Anfang: Nicht signifikant heißt nicht gleich.</div></div>
+    <div class="lcard"><div class="lcard-h">„Aber der U-Test vergleicht doch Mediane?“</div><div class="lcard-body">Nur wenn beide Verteilungen dieselbe Form und Streuung haben und lediglich verschoben sind. Dann verschieben sich aber Median, Mittelwert und Modus <strong>um genau denselben Betrag</strong>, und der t-Test prüft denselben Unterschied. Gilt die Annahme nicht, testet der U-Test im Allgemeinen weder Mediane noch Mittelwerte. Bei der Streuung ist sie zudem strenger als Welch, der ungleiche Varianzen erlaubt. Und wer sie mit einem weiteren Test absichern will, etwa Kolmogorov-Smirnov, steht wieder am Anfang: Nicht signifikant heißt nicht gleich.</div></div>
     <div class="lcard"><div class="lcard-h">Ungleiche Varianzen sind ein Befund</div><div class="lcard-body">Streut die Therapiegruppe nachher stärker als die Kontrollgruppe, wirkt die Therapie womöglich <strong>nicht bei allen gleich</strong>. Das ist inhaltlich interessant und kein bloßer Störfaktor. Die Streuung lässt sich auch direkt ins Modell aufnehmen, zum Beispiel mit <code>glmmTMB(y ~ gruppe, dispformula = ~ gruppe)</code>.</div></div>
     <div class="lcard"><div class="lcard-h">Und bei Regressionen?</div><div class="lcard-body">Dasselbe Prinzip: Statt zuerst Breusch-Pagan zu rechnen, kannst du heteroskedastizitätsrobuste Standardfehler (<a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-hc3" target="_blank" rel="noopener">HC3</a>) von vornherein einplanen oder die Streuung mitmodellieren. <a class="xlink" href="OLS_Regression.html" target="_blank" style="margin-top:0;padding:.15rem .5rem">→ OLS-Regression</a></div></div>
   </div>
@@ -410,6 +439,18 @@ canvas.clk{cursor:pointer}
     <div class="story-lbl">📋 Sechs Studien, ein Testergebnis</div>
     Sechs Studien mit je N = 100 rechnen dieselbe lineare Regression und prüfen die Residuen mit Shapiro-Wilk. Alle sechs erhalten <strong>dasselbe Ergebnis</strong>. Der Test sagt jedes Mal: „nicht normalverteilt“. Er sagt nicht, warum. Und davon hängt ab, was zu tun ist.
   </div>
+
+  <div class="task">
+    <div class="task-lbl">Leitfrage</div>
+    <div class="task-q">Sechsmal derselbe p-Wert: Woran liegt es jeweils, und was hilft?</div>
+    <ol>
+      <li><strong>Fall wählen:</strong> Klicke auf einen Fall und dann auf „Daten ansehen“.</li>
+      <li><strong>Geschichte lesen:</strong> Was wurde gemessen? Welche Werte sind überhaupt möglich? Was könnte die Werte noch beeinflussen?</li>
+      <li><strong>Diagramme prüfen:</strong> Geh sie von links nach rechts durch. Unter jedem steht, worauf du achten kannst.</li>
+      <li><strong>Diagnose stellen:</strong> Klicke die Ursache an, die zu Geschichte und Diagrammen passt. Danach siehst du die Auflösung.</li>
+      <li><strong>Modelle vergleichen:</strong> Schalte zwischen Standardmodell und passendem Modell um. Was ändert sich?</li>
+    </ol>
+  </div>
   <div class="sec-h"><span class="circ">①</span> Was der Test ausgibt</div>
   <div class="case-grid" id="case-grid"></div>
   <div id="case-body"></div>
@@ -419,13 +460,23 @@ canvas.clk{cursor:pointer}
 <div class="mod-panel" id="mod4">
   <div class="story-box">
     <div class="story-lbl">📋 Das meiste weißt du schon vorher</div>
-    In Tab 3 haben die Diagramme meist verraten, was los ist. Vieles davon war aber schon klar, bevor der erste Wert vorlag: Kopfschmerztage werden gezählt, Reaktionszeiten sind nie negativ. Statt hinterher zu fragen „Ist die Voraussetzung verletzt?“, frag vorher: <strong>„Wie entstehen diese Daten?“</strong>
+    In Tab 3 haben die Diagramme meist verraten, was los ist. Vieles davon war aber schon klar, bevor der erste Wert vorlag: Kopfschmerzattacken werden gezählt, Reaktionszeiten sind nie negativ. Statt hinterher zu fragen „Ist die Voraussetzung verletzt?“, frag vorher: <strong>„Wie entstehen diese Daten?“</strong>
+  </div>
+
+  <div class="task">
+    <div class="task-lbl">Leitfrage</div>
+    <div class="task-q">Wie finde ich ein passendes Modell, wenn mir kein Voraussetzungstest dabei hilft?</div>
+    <ol>
+      <li>Beantworte die vier Fragen, am besten für eine eigene Studie.</li>
+      <li>Wähle in der Leiste, was du misst, und vergleiche die beiden Diagramme: Kann das Normalmodell passen?</li>
+      <li>Lies in der Tabelle ab, welche Likelihood naheliegt.</li>
+    </ol>
   </div>
 
   <div class="sec-h"><span class="circ">①</span> Vier Fragen vor der Erhebung</div>
   <div class="two-col" style="margin-bottom:.85rem">
     <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">Welche Werte sind möglich?</div><div class="lcard-body">Nur ganze Zahlen? Eine Untergrenze bei null? Ein Ende der Skala?<br><strong>Das bestimmt, welche Verteilungen infrage kommen.</strong></div></div>
-    <div class="lcard" style="border-top:3px solid var(--a2)"><div class="lcard-h">Ändert sich die Streuung mit dem Mittelwert?</div><div class="lcard-body">Wo im Mittel mehr Kopfschmerztage auftreten, schwanken sie meist auch stärker.<br><strong>Das gehört ins Modell, nicht in einen Vortest.</strong></div></div>
+    <div class="lcard" style="border-top:3px solid var(--a2)"><div class="lcard-h">Ändert sich die Streuung mit dem Mittelwert?</div><div class="lcard-body">Wo im Mittel mehr Kopfschmerzattacken auftreten, schwankt ihre Anzahl meist auch stärker.<br><strong>Das gehört ins Modell, nicht in einen Vortest.</strong></div></div>
     <div class="lcard" style="border-top:3px solid var(--a4)"><div class="lcard-h" style="color:var(--a4)">Sind die Werte unabhängig?</div><div class="lcard-body">Kinder in Klassen oder mehrere Messungen pro Person sind es nicht. Shapiro-Wilk und Levene prüfen das nicht.<br><strong>Das bestimmt die Modellstruktur:</strong> <a class="glo-link" href="MLM_interactive.html" target="_blank">Mehrebenenmodelle</a>.</div></div>
     <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">Was beeinflusst die Werte noch?</div><div class="lcard-body">Im Fitnessstudio aus Tab 3 fehlte die Trainingserfahrung. Welcher Prädiktor fehlt, sagt dir kein Voraussetzungstest, und auch in den Diagrammen ist es leicht zu übersehen.<br><strong>Das bestimmt, welche Prädiktoren infrage kommen.</strong> Welche davon ins Modell gehören, klärst du mit einem DAG (<a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Golem_Builder.html" target="_blank" rel="noopener">Golem Builder</a>).</div></div>
   </div>
@@ -461,7 +512,7 @@ canvas.clk{cursor:pointer}
     <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">Was dir ein Voraussetzungstest sagt</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>DASS</strong> es ein Problem gibt.</div><div class="lcard-body">Und selbst das nur eingeschränkt: Bei kleinem N übersieht er es, bei großem N meldet er auch Belangloses (Tab 1). Wie stark eine gefundene Abweichung ist, zeigt sein p-Wert ebenfalls nicht. Als Weiche führt er leicht zum falschen Verfahren (Tab 2).</div></div>
     <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">Was du wissen musst</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>WAS</strong> das Problem ist.</div><div class="lcard-body">Das sagt dir kein Voraussetzungstest, egal welcher. Hinter demselben p-Wert können sechs verschiedene Ursachen stecken, die sechs verschiedene Lösungen brauchen (Tab 3).</div></div>
   </div>
-  <div class="verdict ok" style="font-size:1rem"><strong>Mach dir deshalb klar, wie deine Daten entstehen, statt blind einem Voraussetzungstest zu folgen.</strong> Wer nur weiß, <em>dass</em> etwas nicht stimmt, greift zum Notausgang, etwa zum <a class="glo-link" href="U_Test.html" target="_blank">U-Test</a>, und beantwortet damit oft eine andere Frage. Wer weiß, <em>was</em> nicht stimmt, kann es modellieren.</div>
+  <div class="verdict ok" style="font-size:1rem"><div class="task-lbl">Antwort auf die Leitfrage</div><strong>Mach dir deshalb klar, wie deine Daten entstehen, statt blind einem Voraussetzungstest zu folgen.</strong> Wer nur weiß, <em>dass</em> etwas nicht stimmt, greift zum Notausgang, etwa zum <a class="glo-link" href="U_Test.html" target="_blank">U-Test</a>, und beantwortet damit oft eine andere Frage. Wer weiß, <em>was</em> nicht stimmt, kann es modellieren.</div>
 </div>
 
 </div></div>
@@ -475,7 +526,7 @@ canvas.clk{cursor:pointer}
     <p class="help-p">Alarm ist der Anteil signifikanter Voraussetzungstests. Als zuverlässig gilt er hier ab 80 %, der üblichen Zielgröße für Power. Schaden ist der tatsächliche Fehler 1. Art des t-Tests bei nominell 5 %. Er entspricht dem Anteil der 95-%-Konfidenzintervalle, die den wahren Wert verfehlen. Als bedeutsam gilt er außerhalb von 2,5 bis 7,5 % (liberales Kriterium nach Bradley, 1978).</p>
     <p class="help-p">In der Tabelle prüft Shapiro-Wilk bei zwei Gruppen die Abweichungen vom jeweiligen Gruppenmittelwert. Beide Gruppen haben dieselbe Verteilungsform.</p>
     <div class="help-sh">Wovon der p-Wert abhängt</div>
-    <p class="help-p">Der p-Wert vergleicht den t-Wert mit seiner Verteilung unter H₀, also mit den t-Werten, die ohne echten Effekt über viele Studien zu erwarten sind. Auch das ist eine <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="Verteilung, die ein Kennwert (z. B. der Mittelwert) über sehr viele Stichproben gleicher Größe hätte.">Stichprobenkennwerteverteilung</a> (SKV). Bei normalverteilten Fehlern ist sie exakt eine t-Verteilung, weil Mittelwert und Varianz dann unabhängig sind. Bei schiefen Fehlern bleiben beide auch bei großem N abhängig. Die Näherung wird trotzdem besser, weil die geschätzte Streuung immer weniger schwankt.</p>
+    <p class="help-p">Der p-Wert vergleicht den t-Wert mit seiner Verteilung unter H₀, also mit den t-Werten, die ohne echten Effekt über viele Studien zu erwarten sind. Auch das ist eine <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="Verteilung, die ein Kennwert (z. B. der Mittelwert) über sehr viele Stichproben gleicher Größe hätte.">Stichprobenkennwerteverteilung</a> (SKV). Bei normalverteilten Fehlern ist sie exakt eine t-Verteilung, weil Mittelwert und Varianz dann unabhängig sind. Bei schiefen Fehlern bleiben beide auch bei großem N abhängig. Die Näherung wird trotzdem besser, weil sich die SKV des Mittelwerts einer Normalverteilung nähert und die geschätzte Streuung immer weniger schwankt.</p>
     <div class="help-sh">Die Tests</div>
     <span class="help-formula">Shapiro-Wilk   H₀: Daten stammen aus einer Normalverteilung
 Levene         H₀: alle Gruppen haben dieselbe Varianz
@@ -593,8 +644,8 @@ function clipTo(c,x,y,w,h,f){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();f()
 
 // ══ TAB 1 ═══════════════════════════════════════════════════════════
 // Beispiel: 10 + Exp(Mittel 10) Minuten, also Mittelwert 20, SD 10, Schiefe 2; Einstichproben-t-Test gegen 20.
-// [N, Anteil Shapiro-Wilk signifikant, Fehler 1. Art des t-Tests]; Simulation in R, Alarm 4000–20000, Schaden 20000–40000 Studien je N
-const SIM=[[8,.3325,.1055],[10,.4463,.0988],[12,.5419,.0943],[15,.6764,.0897],[20,.8376,.0824],[30,.9673,.0757],[50,.9995,.0651],[100,1,.0577],[200,1,.0557],[500,1,.0532],[1000,1,.0517]];
+// [N, Anteil Shapiro-Wilk signifikant, Fehler 1. Art des t-Tests]; Simulation in R, Alarm mindestens 20000, Schaden mindestens 600000 Studien je N
+const SIM=[[8,.3363,.1058],[10,.4448,.0993],[12,.5396,.0940],[15,.6772,.0884],[20,.8349,.0814],[30,.9672,.0729],[50,.9994,.0648],[100,1,.0582],[200,1,.0543],[500,1,.0521],[1000,1,.0510]];
 // Verteilung der t-Werte (Dichte × 1000) je N aus SIM, Klassenmitten −6,125 bis 4,125 in Schritten von 0,25; Simulation in R, 100000–200000 Studien je N
 const TD=[
  [5,6,8,9,10,12,14,16,20,24,27,34,39,47,57,70,84,98,124,148,181,214,258,299,341,368,375,342,276,193,118,66,37,19,10,4,2,1,1,0,0,0],
@@ -671,9 +722,10 @@ function drawTwo(){
   if(!two){txt(c,'Simulation läuft …',(L+R)/2,(T+B)/2,C.ink3,'center','13px ');vd.textContent='Simulation läuft …';return;}
   [['st',C.a1],['we',C.a3],['sw',C.a2]].forEach(([k,col])=>{line(c,two.map((r,i)=>[X(i),Y(r[k])]),col,2.5);two.forEach((r,i)=>dot(c,X(i),Y(r[k]),i===S2.s?6:3.5,col));});
   const r=two[S2.s],n1=n12();
-  let e;if(Math.abs(r.sw-.05)>.02&&Math.abs(r.we-.05)<Math.abs(r.sw-.05))e='Die Weiche schützt hier nicht: Sie erbt einen Teil der Verzerrung von Student, weil Levene die ungleichen Varianzen oft übersieht.';
-  else if(Math.abs(r.sw-.05)<=.015&&Math.abs(r.we-.05)<=.015)e=SR[S2.s]===1?'Bei gleichen Varianzen liegen alle drei Strategien nah beieinander. Welch hat praktisch keinen Nachteil.':'Hier funktioniert die Weiche. Aber sie ist nicht besser als Welch ohne Vortest, der Umweg bringt also nichts.';
-  else e='Die Weiche bringt gegenüber Welch keinen klaren Vorteil. Bei so kleinen Gruppen ist auch Welch nur eine Näherung.';
+  let e;if(Math.abs(r.we-.05)>.015)e=`Bei nur ${n1} Personen in der kleinen Gruppe ist auch Welch ungenau, denn ihre Streuung lässt sich kaum schätzen. Aus demselben Grund ist auch auf Levene kein Verlass.`;
+  else if(Math.abs(r.sw-.05)>.02&&Math.abs(r.we-.05)<Math.abs(r.sw-.05))e='Die Weiche schützt hier nicht: Immer wenn Levene die ungleichen Varianzen nicht erkennt, wird doch Student gerechnet, und dessen Verzerrung schlägt durch.';
+  else if(Math.abs(r.sw-.05)<=.015&&Math.abs(r.we-.05)<=.015)e=SR[S2.s]===1?'Bei gleichen Varianzen liegen alle drei Strategien nah beieinander. Auch Welch hält die 5 % ein, der Vortest ist also überflüssig.':'Hier funktioniert die Weiche. Aber sie ist nicht besser als Welch ohne Vortest, der Umweg bringt also nichts.';
+  else e='Die Weiche liegt weiter von den 5 % entfernt als Welch. Der Vortest bringt also auch hier keinen Vorteil.';
   vd.innerHTML=`<div class="statline" style="margin-bottom:.35rem">Markierter Fall: ${n1} + ${N2[S2.n]-n1} Personen, SD klein : groß = ${SRL[S2.s]}, kein echter Effekt</div>Von 1000 Teams melden fälschlich einen Effekt: <strong style="color:var(--a1)">${Math.round(r.st*1000)}</strong> mit Student, <strong style="color:var(--a2)">${Math.round(r.sw*1000)}</strong> mit Levene als Weiche, <strong style="color:var(--a3)">${Math.round(r.we*1000)}</strong> mit Welch. Erlaubt wären 50. Levene wird ${SR[S2.s]===1?"in "+pct(r.lv)+" der Studien signifikant, obwohl die Varianzen gleich sind":(r.lv<.8?"nur in ":"in ")+pct(r.lv)+" der Studien signifikant"}.<br>${e}`;}
 function sync2(){$('n2-val').textContent=`${N2[S2.n]} (${n12()} + ${N2[S2.n]-n12()})`;$('sr-val').textContent=SRL[S2.s];document.querySelectorAll('#ratio-btns .opt').forEach(b=>b.classList.toggle('act',+b.dataset.r===S2.r));}
 [1,2,3,5].forEach(r=>{const b=document.createElement('button');b.className='opt';b.dataset.r=r;b.textContent='1 : '+r;b.onclick=()=>{S2.r=r;sync2();runTwo();};$('ratio-btns').appendChild(b);});
@@ -698,8 +750,8 @@ const qgam=(p,a)=>{let lo=0,hi=a+20*Math.sqrt(a)+20;for(let i=0;i<70;i++){const 
 const safeZ=p=>PhiInv(Math.min(1-1e-9,Math.max(1e-9,p)));
 // Seeds so gewählt, dass Shapiro-Wilk der linearen Residuen in allen Fällen p = .004 ergibt (N = 100)
 const CASES=[
- {id:'count',seed:1282,xl:'Belastung (0–10)',yl:'Kopfschmerztage pro Monat',dec:1,
-  story:'Hundert Personen geben ihre Belastung an (0 bis 10) und zählen, an wie vielen Tagen im Monat sie Kopfschmerzen hatten.',
+ {id:'count',seed:1282,xl:'Belastung (0–10)',yl:'Kopfschmerzattacken pro Monat',dec:1,
+  story:'Hundert Personen geben ihre Belastung an (0 bis 10) und zählen, wie viele Kopfschmerzattacken sie in einem Monat hatten.',
   gen:(R,x)=>rpois(R,Math.exp(-.1+.2*x)),
   fit(d){const X=lin(d.x);let eta=d.y.map(v=>Math.log(v+.5)),f;for(let i=0;i<30;i++){const mu=eta.map(Math.exp);f=wls(X,d.y.map((v,j)=>eta[j]+(v-mu[j])/mu[j]),mu);eta=f.fit;}
     const m=x=>Math.exp(f.b[0]+f.b[1]*x),R=mkRng(99),se=Math.sqrt(f.V[1][1]);
@@ -707,7 +759,7 @@ const CASES=[
       eff:`× ${fmt(Math.exp(f.b[1]),2)} pro Punkt [${fmt(Math.exp(f.b[1]-1.96*se),2)}; ${fmt(Math.exp(f.b[1]+1.96*se),2)}]`};},
   cause:'Zähldaten',look:'Nur ganze Zahlen, nie unter null, und die Streuung wächst mit dem Mittelwert.',
   sol:'<strong>Eine andere Likelihood.</strong> Bei Zählwerten hängen Mittelwert und Varianz zusammen, die Poisson-Verteilung bildet genau das ab. Streuen die Daten stärker, als Poisson erlaubt, ist Negativ-Binomial die naheliegende Erweiterung.',
-  wrong:'Robuste Standardfehler oder Bootstrap korrigieren nur die Unsicherheit der Geraden. Das Modell sagt danach immer noch negative Kopfschmerztage voraus.',mname:'Poisson-Modell',r:'glm(tage ~ belastung, family = poisson(link = "log"))'},
+  wrong:'Robuste Standardfehler oder Bootstrap korrigieren nur die Unsicherheit der Geraden. Das Modell sagt danach immer noch eine negative Anzahl von Attacken voraus.',mname:'Poisson-Modell',r:'glm(attacken ~ belastung, family = poisson(link = "log"))'},
  {id:'outl',seed:338000,xl:'Lernzeit in Stunden',yl:'Testpunkte (0–100)',dec:0,
   story:'Hundert Studierende berichten ihre Lernzeit und schreiben einen Test mit 0 bis 100 Punkten.',
   gen:(R,x,i)=>40+4*x+6*R.n()*(i<2?.3:1)-(i<2?24+3*R.u():0),
@@ -778,14 +830,14 @@ function render3(){
   const M=c.naive,G=c.good,rng=(m,x)=>{const u=f=>x=>fmt(f(x),m.step?0:c.dec);return `${u(m.lo)(x)} bis ${u(m.hi)(x)}`+(m.lo2?`<br>Erfahrene: ${u(m.lo2)(x)} bis ${u(m.hi2)(x)}`:'');};
   b.innerHTML=`<div class="sec-h"><span class="circ">②</span> Was die Daten zeigen</div>
   <div class="story-box"><div class="story-lbl">So sind die Daten entstanden</div>${c.story}</div>
-  ${c.ans?`<div class="seg"><button class="opt${good?'':' act'}" id="m-n">Standardmodell (Gerade, Normalverteilung)</button><button class="opt${good?' act':''}" id="m-g">${c.mname}</button></div>`:''}
+  ${c.ans?`<div class="seg"><button class="opt${good?'':' act'}" id="m-n">Standardmodell (Gerade, Normalverteilung)</button><button class="opt${good?' act':''}" id="m-g">${c.mname}</button></div><p class="lead">Schalte zwischen beiden Modellen um: Verschwindet das Muster in den Residuen? Passt das Band besser zu den Punkten?</p>`:''}
   <div class="three-col">
-   <div class="plot-box"><div class="plot-title">Streudiagramm</div><canvas id="cv-s" style="height:260px"></canvas></div>
-   <div class="plot-box"><div class="plot-title">Residuen gegen Vorhersage</div><canvas id="cv-r" style="height:260px"></canvas></div>
-   <div class="plot-box"><div class="plot-title">QQ-Plot der ${good?'Quantilresiduen':'Residuen'}</div><canvas id="cv-q" style="height:260px"></canvas></div>
+   <div class="plot-box"><div class="plot-title">Streudiagramm</div><canvas id="cv-s" style="height:260px"></canvas><div class="hint">Folgen die Punkte der Linie? Passt das Band überall, oder reicht es in unmögliche Werte?</div></div>
+   <div class="plot-box"><div class="plot-title">Residuen gegen Vorhersage</div><canvas id="cv-r" style="height:260px"></canvas><div class="hint">Gesucht ist eine Wolke ohne Struktur. Siehst du einen Bogen, einen Trichter, Streifen oder einzelne Punkte weit außerhalb?</div></div>
+   <div class="plot-box"><div class="plot-title">QQ-Plot der ${good?'Quantilresiduen':'Residuen'}</div><canvas id="cv-q" style="height:260px"></canvas><div class="hint">Punkte im grauen Band sind mit der angenommenen Verteilung vereinbar. Wo verlassen sie das Band: an einem Ende, an beiden oder in der Mitte?</div></div>
   </div>
   <div class="hint" style="border-top:none;margin:-.5rem 0 .6rem">Farbiges Band: <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Bereich, in dem eine einzelne neue Beobachtung mit vorgegebener Wahrscheinlichkeit liegt.">Prädiktionsintervall</a>, hier liegen laut Modell 95 % der Einzelwerte.${good?' Residuen als Quantilresiduen, bei passendem Modell annähernd standardnormalverteilt.':''}</div>
-  <div class="sec-h"><span class="circ">③</span> Deine Diagnose: Woran liegt es?</div>
+  <div class="sec-h"><span class="circ">③</span> Deine Diagnose: Woran liegt es?</div>${c.ans?'':'<p class="lead">Klicke die Ursache an, die am besten zu Geschichte und Diagrammen passt.</p>'}
   <div class="quiz">${CAUSES.map(id=>`<button class="opt${c.ans?(id===c.id?' good':id===c.ans?' bad':''):''}" data-id="${id}" ${c.ans?'disabled style="opacity:'+(id===c.id||id===c.ans?1:.4)+'"':''}>${nm(id)}</button>`).join('')}</div>
   ${c.ans?`<div class="verdict ${c.ans===c.id?'ok':'no'}" style="margin-top:.7rem"><strong>${c.ans===c.id?'Richtig':'Nicht ganz. Die Ursache'}: ${c.cause}.</strong> ${c.look}</div>
   <div class="sec-h"><span class="circ">④</span> Was hier hilft</div>
@@ -796,6 +848,7 @@ function render3(){
    <tr><td class="nm">Prädiktionsintervall (95 %) bei x&nbsp;=&nbsp;1</td><td>${rng(M,1)}</td><td>${rng(G,1)}</td></tr>
    <tr><td class="nm">Prädiktionsintervall (95 %) bei x&nbsp;=&nbsp;9</td><td>${rng(M,9)}</td><td>${rng(G,9)}</td></tr></tbody></table></div>
   <div class="table-expl"><strong><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-konfidenzintervall" target="_blank" rel="noopener" title="Bereich aus einem Verfahren, das bei 95 % der Wiederholungen den wahren Parameterwert einschließt.">Konfidenzintervall</a>:</strong> Wie genau ist der Zusammenhang geschätzt? <strong><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Bereich, in dem eine einzelne neue Beobachtung mit vorgegebener Wahrscheinlichkeit liegt.">Prädiktionsintervall</a>:</strong> Wo liegen laut Modell 95 % der einzelnen Personen mit diesem x-Wert? Das entspricht dem farbigen Band im Streudiagramm. Es ist eine Näherung, denn die Unsicherheit der geschätzten Parameter ist nicht eingerechnet.</div>
+  ${done.length===6?`<div class="verdict ok" style="margin-top:.85rem"><div class="task-lbl">Antwort auf die Leitfrage</div><strong>Der p-Wert war sechsmal gleich, die Lösung jedes Mal eine andere:</strong> eine Verteilung für Anzahlen, eine robuste Schätzung, ein gekrümmter Zusammenhang, eine modellierte Streuung, ein zusätzlicher Prädiktor, eine Verteilung für positive, schiefe Werte. Welche davon passt, zeigen die Daten und ihre Entstehung, nicht der Test.</div>`:''}
   ${K<5?'<button class="big-btn" id="btn-next">Nächster Fall →</button>':''}`:''}`;
   b.querySelectorAll('.quiz .opt').forEach(q=>q.onclick=()=>{c.ans=q.dataset.id;c.mode='good';render3();});
   if(c.ans){$('m-n').onclick=()=>{c.mode='naive';render3();};$('m-g').onclick=()=>{c.mode='good';render3();};if($('btn-next'))$('btn-next').onclick=()=>{K++;render3();$('main').scrollTop=0;};}
@@ -828,7 +881,7 @@ const sg=x=>1/(1+Math.exp(-x)),rngI=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i)
 function discr(k,p,w){const m=k.reduce((s,v,i)=>s+v*p[i],0);return{m,sd:Math.sqrt(k.reduce((s,v,i)=>s+(v-m)**2*p[i],0)),k,p,w:w||.72};}
 // at(j): Verteilung der Gruppe j = 0, 1, 2 (niedriger, mittlerer, hoher Mittelwert)
 const D={
- count:{n:'Anzahl',ex:'Kopfschmerztage, Fehler',lo:0,hi:Infinity,ax:[-5,18],st:5,dec:1,at:j=>{const m=[1,4,9][j],k=rngI(0,30);return discr(k,k.map(i=>Math.exp(i*Math.log(m)-m-lgam(i+1))));},
+ count:{n:'Anzahl',ex:'Kopfschmerzattacken, Fehler',lo:0,hi:Infinity,ax:[-5,18],st:5,dec:1,at:j=>{const m=[1,4,9][j],k=rngI(0,30);return discr(k,k.map(i=>Math.exp(i*Math.log(m)-m-lgam(i+1))));},
   v:['ganze Zahlen ab 0','wächst mit dem Mittelwert','Negativ-Binomial, im einfachsten Fall Poisson','glmmTMB(y ~ x, family = nbinom2)'],
   t:'Eine Anzahl ist nie negativ, und ihre Streuung wächst mit dem Mittelwert. Beides weißt du vorher.'},
  pos:{n:'Zeit oder Geldbetrag',ex:'Reaktionszeit, Einkommen',lo:0,hi:Infinity,ax:[-900,3600],st:1000,dec:0,at:j=>{const m=[400,800,1500][j],k=4,t=m/k;return{m,sd:m/Math.sqrt(k),f:x=>x<=0?0:Math.exp((k-1)*Math.log(x)-x/t-k*Math.log(t)-lgam(k))};},

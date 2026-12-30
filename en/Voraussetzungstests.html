@@ -172,6 +172,12 @@ canvas.clk{cursor:pointer}
 .verdict{background:var(--panel);border:1px solid var(--grid);border-left:3px solid var(--a5);padding:.75rem .95rem;margin-bottom:.85rem;font-size:.92rem;line-height:1.6}
 .verdict.ok{border-left-color:var(--a3)}
 .verdict.no{border-left-color:var(--a1)}
+.task{border:1.5px solid var(--a2);background:var(--panel);padding:.85rem 1.05rem;margin-bottom:1.3rem}
+.task-lbl{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--a2);margin-bottom:.25rem}
+.task-q{font-size:1.15rem;line-height:1.45;font-weight:600;color:var(--ink);margin-bottom:.65rem}
+.task ol{margin:0;padding-left:1.35rem;font-size:.92rem;line-height:1.65;color:var(--ink2)}
+.task ol strong{color:var(--ink)}
+.verdict .task-lbl{color:var(--a3)}
 .statline{font-family:'DM Mono',monospace;font-size:.82rem;color:var(--ink2);line-height:1.7}
 .statline b{color:var(--ink);font-weight:500}
 .case-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem;margin-bottom:.85rem}
@@ -269,10 +275,7 @@ canvas.clk{cursor:pointer}
         <input type="range" id="sl-sr" min="0" max="8" step="1" value="6">
       </div>
     </div>
-    <div class="scard">
-      <div class="scard-title">Try it out</div>
-      <div class="sb-note"><strong>1.</strong> Increase N. When does the switch start to work, and is it then better than Welch?<br><strong>2.</strong> Set the ratio to 1 : 1. What happens to the problem?</div>
-    </div>
+
   </div>
 
   <div class="side-panel" id="side3">
@@ -281,14 +284,7 @@ canvas.clk{cursor:pointer}
       <div class="statline" id="score"></div>
       <button class="opt" style="margin-top:.5rem;width:100%" onclick="resetCases()">Reset all cases</button>
     </div>
-    <div class="scard">
-      <div class="scard-title">How to proceed</div>
-      <div class="sb-note"><strong>1.</strong> Pick a case. At first you only see the test output.<br><strong>2.</strong> Look at the data and read how they came about.<br><strong>3.</strong> Make a diagnosis.<br><strong>4.</strong> Compare the standard model with the suitable model.</div>
-    </div>
-    <div class="scard">
-      <div class="scard-title">Reading the charts</div>
-      <div class="sb-note"><strong>Scatter plot:</strong> Do the points follow the line, and does the band fit everywhere?<br><strong>Residuals:</strong> You want a cloud without structure. An arc, a funnel or two stripes are clues.<br><strong>QQ plot:</strong> Points inside the grey band are compatible with the assumed distribution.</div>
-    </div>
+
   </div>
 
   <div class="side-panel" id="side4">
@@ -312,7 +308,29 @@ canvas.clk{cursor:pointer}
     A study asks whether the mean completion time of a task differs from the norm of 20 minutes. <strong>In truth, the completion time does not differ; there is no effect.</strong> The times are clearly skewed, though: nobody finishes in under 10 minutes, and some people take very long. A t-test is planned, and Shapiro-Wilk is supposed to check normality first. Does that help?
   </div>
 
-  <div class="sec-h"><span class="circ">①</span> A violated assumption does not mean a wrong result</div>
+  <div class="task">
+    <div class="task-lbl">Key question</div>
+    <div class="task-q">Does Shapiro-Wilk tell me whether I can trust the p-value of the t-test?</div>
+    <ol>
+      <li>Read the table: which result would be correct for which test?</li>
+      <li>In the sidebar, set <strong>N = 10</strong>, then <strong>N = 200</strong>. Each time, compare the two percentages below the slider.</li>
+      <li>For both N, ask yourself: does the t-test keep to its 5%? And would Shapiro-Wilk have given you the right warning?</li>
+    </ol>
+  </div>
+
+  <div class="sec-h"><span class="circ">①</span> Two tests, two questions</div>
+  <p class="lead">In a real study, you do not know the truth. Here we do, because the data are simulated. That is why we can say for both tests which result is correct.</p>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th></th><th style="color:var(--a2)">Shapiro-Wilk</th><th style="color:var(--a1)">t-test</th></tr></thead>
+    <tbody>
+      <tr><td class="nm">What is tested?</td><td class="l">H₀: The times are normally distributed.</td><td class="l">H₀: The mean time is 20 minutes.</td></tr>
+      <tr><td class="nm">What do we know from the simulation?</td><td class="l">H₀ is <strong>false</strong>. The times are skewed.</td><td class="l">H₀ is <strong>true</strong>. The mean is 20 minutes.</td></tr>
+      <tr><td class="nm">So a significant result is …</td><td class="l"><strong style="color:var(--a3)">correct.</strong> The test has detected the skew.</td><td class="l"><strong style="color:var(--a1)">a Type I error.</strong> The test reports a difference that does not exist.</td></tr>
+      <tr><td class="nm">How often should it occur?</td><td class="l">As often as possible (power)</td><td class="l">In 5% of studies</td></tr>
+      <tr><td class="nm">Name in the charts</td><td class="l"><strong style="color:var(--a2)">Alarm</strong></td><td class="l"><strong style="color:var(--a1)">Damage</strong>, if the share clearly deviates from 5%</td></tr>
+    </tbody></table></div>
+
+  <div class="sec-h"><span class="circ">②</span> A violated assumption does not mean a wrong result</div>
   <p class="lead">The t-test assumes that the <strong>errors</strong> are normally distributed, that is, the deviations of the individual values from the true mean. The mean and the estimated variance are then independent, and without a true effect the t-value follows a t distribution exactly. Shapiro-Wilk looks for deviations from this assumption. But it does not say how far this moves the <strong>t-value</strong> away from the t distribution. That is what determines whether the p-value is right. Increase N with the slider: the individual values stay skewed, the t-values approach the t distribution.</p>
   <div class="two-col">
     <div class="plot-box">
@@ -327,26 +345,25 @@ canvas.clk{cursor:pointer}
     </div>
   </div>
 
-  <div class="sec-h"><span class="circ">②</span> That is why it fails twice</div>
+  <div class="sec-h"><span class="circ">③</span> That is why it fails twice</div>
   <p class="lead">Two things happen as N grows: Shapiro-Wilk detects the skew ever more reliably (blue). At the same time, the t-values approach the t distribution and the Type I error approaches 5% (red). <strong>So the alarm gets louder while the damage disappears.</strong></p>
   <div class="plot-box">
     <canvas id="cv-pow" style="height:420px"></canvas>
     <div class="hint">Top: share of studies in which Shapiro-Wilk is significant (p &lt; .05). Bottom: share of studies in which the t-test is significant although there is no difference. The target is 5%; within the green band (up to 7.5%) the deviation is usually considered harmless. Red zone: the damage is larger, but the test finds the skew in fewer than 80% of studies. Purple zone: the test almost always raises the alarm, but the damage is harmless.</div>
   </div>
-  <div class="verdict"><strong>Small N:</strong> The t-test does not keep to the 5%, but Shapiro-Wilk often misses the skew. “Not significant” does not mean “normally distributed”.<br><strong>Large N:</strong> Shapiro-Wilk always raises the alarm, but for the t-test the skew has become almost meaningless.</div>
-
-  <div class="sec-h"><span class="circ">③</span> Other violations, same problem</div>
+  <div class="sec-h"><span class="circ">④</span> Other violations, same problem</div>
   <p class="lead">Whether a violation does harm depends on its type and on the design. The alarm of the assumption test does not tell you.</p>
   <div class="dtable-wrap"><table class="dtable" id="other">
     <thead><tr><th rowspan="2">Violation</th><th colspan="2">Test raises alarm</th><th colspan="2">Type I error (target&nbsp;5%)</th><th rowspan="2">What does it mean?</th></tr><tr><th>N&nbsp;=&nbsp;20</th><th>N&nbsp;=&nbsp;200</th><th>N&nbsp;=&nbsp;20</th><th>N&nbsp;=&nbsp;200</th></tr></thead>
     <tbody>
-      <tr><td class="nm">Coarsely graded scale</td><td>16%</td><td>100%</td><td class="ok">5.2%</td><td class="ok">5.0%</td><td class="l">Harmless, alarm all the same</td></tr>
-      <tr><td class="nm">Skew, two groups of equal size</td><td>70%</td><td>100%</td><td class="ok">4.2%</td><td class="ok">5.0%</td><td class="l">The skew cancels out in the difference</td></tr>
-      <tr><td class="nm">Individual outliers</td><td>37%</td><td>98%</td><td class="ok">4.0%</td><td class="ok">4.8%</td><td class="l">The Type I error stays low, but the t-test loses power</td></tr>
-      <tr><td class="nm">Unequal variances, groups of equal size</td><td>31%</td><td>100%</td><td class="ok">5.4%</td><td class="ok">5.0%</td><td class="l">The design protects you</td></tr>
-      <tr><td class="nm">Unequal variances, groups 1&nbsp;:&nbsp;3</td><td>21%</td><td>100%</td><td class="no">15.7%</td><td class="no">15.2%</td><td class="l">Even a large N does not help here, but Welch does: tab <span class="circ" style="font-size:1.5em">②</span></td></tr>
+      <tr><td class="nm">Coarsely graded scale</td><td>15%</td><td>100%</td><td class="ok">5.1%</td><td class="ok">5.0%</td><td class="l">Harmless, alarm all the same</td></tr>
+      <tr><td class="nm">Skew, two groups of equal size</td><td>70%</td><td>100%</td><td class="ok">4.4%</td><td class="ok">5.0%</td><td class="l">The skew cancels out in the difference</td></tr>
+      <tr><td class="nm">Individual outliers</td><td>36%</td><td>98%</td><td class="ok">4.1%</td><td class="ok">4.8%</td><td class="l">The Type I error stays low, but the t-test loses power</td></tr>
+      <tr><td class="nm">Unequal variances, groups of equal size</td><td>31%</td><td>100%</td><td class="ok">5.5%</td><td class="ok">5.1%</td><td class="l">The design protects you</td></tr>
+      <tr><td class="nm">Unequal variances, groups 1&nbsp;:&nbsp;3</td><td>21%</td><td>100%</td><td class="no">15.8%</td><td class="no">15.1%</td><td class="l">Even a large N does not help here, but Welch does: tab <span class="circ" style="font-size:1.5em">②</span></td></tr>
     </tbody></table></div>
   <div class="table-expl">N = all people combined. The check uses Shapiro-Wilk, or Levene for unequal variances. Step width 0.5 SD. Outliers: 5% of values with five times the spread. Unequal variances: SD 2 : 1; with unequal groups, the smaller one varies more. Two groups are compared using Student's t-test.</div>
+  <div class="verdict ok"><div class="task-lbl">Answer to the key question</div><strong>No.</strong> Shapiro-Wilk says something about the distribution of the values, but nothing about whether the p-value of the t-test is right.<br><strong>Small N:</strong> With N = 10, the t-test falsely reports a difference in 9.9% of studies instead of 5%. Yet Shapiro-Wilk notices the skew in only 44% of studies. “Not significant” does not mean “normally distributed”.<br><strong>Large N:</strong> With N = 200, Shapiro-Wilk practically always raises the alarm, although the t-test is almost exactly right at 5.4%.</div>
 
   <div class="sec-h">Concepts</div>
   <div class="lcard-grid">
@@ -362,6 +379,17 @@ canvas.clk{cursor:pointer}
   <div class="story-box">
     <div class="story-lbl">📋 Levene first, then decide?</div>
     You compare 8 people in a therapy group with 24 in a control group. Student's t-test or Welch's t-test? Many textbooks and statistics programs suggest letting <strong>Levene's test</strong> decide. This turns it into a switch: its p-value determines which t-test is reported.
+  </div>
+
+  <div class="task">
+    <div class="task-lbl">Key question</div>
+    <div class="task-q">Do we need Levene's test at all if we can simply use Welch's t-test?</div>
+    <ol>
+      <li><strong>Equal spread:</strong> Click on 1 : 1 in the chart. Which strategies keep to the 5%?</li>
+      <li><strong>Unequal spread:</strong> Click on 2 : 1 and 3 : 1. Which line stays at 5%?</li>
+      <li><strong>More people:</strong> Increase N in the sidebar. When does the switch start to work, and is it then better than Welch?</li>
+      <li><strong>Groups of equal size:</strong> Set the ratio of group sizes to 1 : 1. What happens to the problem?</li>
+    </ol>
   </div>
 
   <div class="sec-h"><span class="circ">①</span> What does this mean in practice?</div>
@@ -380,6 +408,7 @@ canvas.clk{cursor:pointer}
     <div class="hint">Horizontal: spread of the small group relative to the large one. In the middle (1 : 1) both vary equally. Click in the chart to choose a ratio. Both groups are normally distributed with the same mean; 6000 simulated studies per point. Levene in its median variant (Brown-Forsythe).</div>
   </div>
   <div class="verdict" id="verdict2"></div>
+  <div class="verdict ok"><div class="task-lbl">Answer to the key question</div><strong>No.</strong> Welch keeps approximately to the 5% whether the spread is equal or unequal, without you having to check anything first. The switch is often worse at small N and only just as good at large N. If both groups are the same size, all three strategies are close together. Only with tiny groups does Welch become inaccurate too, but then Levene is of no help either.</div>
   <div class="quote">“To make the preliminary test on variances is rather like putting to sea in a rowing boat to find out whether conditions are sufficiently calm for an ocean liner to leave port!”<span>George Box (1953), Biometrika 40, p. 333</span></div>
 
   <div class="sec-h"><span class="circ">③</span> The worst switch: “not normally distributed, so U test”</div>
@@ -396,9 +425,9 @@ canvas.clk{cursor:pointer}
   <div><a class="xlink" style="margin:0 0 .6rem" href="U_Test.html" target="_blank">→ The U Test Paradox: when the t-test and the U test contradict each other</a></div>
   <div class="sec-h">Concepts</div>
   <div class="lcard-grid">
-    <div class="lcard"><div class="lcard-h">Welch as the default</div><div class="lcard-body">If the variances are equal, Welch usually loses hardly any power compared with Student. If they are unequal, Welch keeps the error rate much closer to its target. So there is little to decide, and the preliminary test becomes unnecessary. In R, Welch is already the default: <code>t.test(y ~ group)</code>. Welch is no guarantee: with tiny groups, or strongly skewed data and unequal group sizes, it becomes inaccurate too. What helps then is a more suitable likelihood, not a preliminary test.</div></div>
+    <div class="lcard"><div class="lcard-h">Welch as the default</div><div class="lcard-body">If the variances are equal, Welch usually loses hardly any power compared with Student; the loss is noticeable only when groups are both very small and unequal in size. If they are unequal, Welch keeps the error rate much closer to its target. So there is little to decide, and the preliminary test becomes unnecessary. In R, Welch is already the default: <code>t.test(y ~ group)</code>. Welch is no guarantee: with tiny groups, or strongly skewed data and unequal group sizes, it becomes inaccurate too. What helps then is a more suitable likelihood, not a preliminary test.</div></div>
     <div class="lcard"><div class="lcard-h">What instead of the U test?</div><div class="lcard-body"><strong>Keep the question and adapt the model.</strong> Welch is often enough because, with a sufficiently large N, its t-value approximately follows a t distribution (tab 1). Otherwise: a bootstrap interval for the mean difference, a Student-t likelihood for outliers, gamma, log-normal or negative binomial for skewed values and counts, an ordinal model for ratings. These models provide effect sizes and can be extended with covariates and interactions. Bootstrap and permutation tests are also called “nonparametric”, but they are not the same as rank tests: they can keep the mean difference as their statistic.</div></div>
-    <div class="lcard"><div class="lcard-h">“But doesn't the U test compare medians?”</div><div class="lcard-body">Only if both distributions have the same shape and spread and are merely shifted. But then the median, mean and mode shift <strong>by exactly the same amount</strong>, and the t-test tests the same difference. If the assumption does not hold, the U test tests neither medians nor means. Regarding the spread, it is also stricter than Welch, which allows unequal variances. And anyone trying to back it up with yet another test, such as Kolmogorov-Smirnov, is back at square one: not significant does not mean equal.</div></div>
+    <div class="lcard"><div class="lcard-h">“But doesn't the U test compare medians?”</div><div class="lcard-body">Only if both distributions have the same shape and spread and are merely shifted. But then the median, mean and mode shift <strong>by exactly the same amount</strong>, and the t-test tests the same difference. If the assumption does not hold, the U test generally tests neither medians nor means. Regarding the spread, it is also stricter than Welch, which allows unequal variances. And anyone trying to back it up with yet another test, such as Kolmogorov-Smirnov, is back at square one: not significant does not mean equal.</div></div>
     <div class="lcard"><div class="lcard-h">Unequal variances are a finding</div><div class="lcard-body">If the therapy group varies more than the control group afterwards, the therapy may <strong>not work equally for everyone</strong>. That is interesting in its own right and not just a nuisance. You can also include the spread directly in the model, for example with <code>glmmTMB(y ~ group, dispformula = ~ group)</code>.</div></div>
     <div class="lcard"><div class="lcard-h">What about regressions?</div><div class="lcard-body">The same principle: instead of running Breusch-Pagan first, you can plan for heteroscedasticity-robust standard errors (<a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-hc3" target="_blank" rel="noopener">HC3</a>) from the outset, or model the spread as well. <a class="xlink" href="OLS_Regression.html" target="_blank" style="margin-top:0;padding:.15rem .5rem">→ OLS Regression</a></div></div>
   </div>
@@ -410,6 +439,18 @@ canvas.clk{cursor:pointer}
     <div class="story-lbl">📋 Six studies, one test result</div>
     Six studies with N = 100 each run the same linear regression and check the residuals with Shapiro-Wilk. All six get <strong>the same result</strong>. Each time the test says “not normally distributed”. It does not say why. And that is what determines what to do.
   </div>
+
+  <div class="task">
+    <div class="task-lbl">Key question</div>
+    <div class="task-q">Six times the same p-value: what is the cause in each case, and what helps?</div>
+    <ol>
+      <li><strong>Pick a case:</strong> Click on a case and then on “Look at the data”.</li>
+      <li><strong>Read the story:</strong> What was measured? Which values are possible at all? What else could influence the values?</li>
+      <li><strong>Check the charts:</strong> Go through them from left to right. Below each one you will find what to look for.</li>
+      <li><strong>Make a diagnosis:</strong> Click on the cause that fits the story and the charts. You will then see the solution.</li>
+      <li><strong>Compare the models:</strong> Switch between the standard model and the suitable model. What changes?</li>
+    </ol>
+  </div>
   <div class="sec-h"><span class="circ">①</span> What the test reports</div>
   <div class="case-grid" id="case-grid"></div>
   <div id="case-body"></div>
@@ -419,13 +460,23 @@ canvas.clk{cursor:pointer}
 <div class="mod-panel" id="mod4">
   <div class="story-box">
     <div class="story-lbl">📋 You already know most of it beforehand</div>
-    In tab 3, in most cases the charts revealed what was going on. But much of it was clear before the first value came in: headache days are counted, reaction times are never negative. Instead of asking afterwards “Is the assumption violated?”, ask beforehand: <strong>“How do these data come about?”</strong>
+    In tab 3, in most cases the charts revealed what was going on. But much of it was clear before the first value came in: headache attacks are counted, reaction times are never negative. Instead of asking afterwards “Is the assumption violated?”, ask beforehand: <strong>“How do these data come about?”</strong>
+  </div>
+
+  <div class="task">
+    <div class="task-lbl">Key question</div>
+    <div class="task-q">How do I find a suitable model if no assumption test helps me with that?</div>
+    <ol>
+      <li>Answer the four questions, ideally for a study of your own.</li>
+      <li>In the sidebar, choose what you are measuring and compare the two charts: can the normal model fit?</li>
+      <li>Use the table to find the natural likelihood.</li>
+    </ol>
   </div>
 
   <div class="sec-h"><span class="circ">①</span> Four questions before data collection</div>
   <div class="two-col" style="margin-bottom:.85rem">
     <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">Which values are possible?</div><div class="lcard-body">Only whole numbers? A lower limit at zero? An end to the scale?<br><strong>This determines which distributions are options.</strong></div></div>
-    <div class="lcard" style="border-top:3px solid var(--a2)"><div class="lcard-h">Does the spread change with the mean?</div><div class="lcard-body">Where there are more headache days on average, they usually vary more as well.<br><strong>This belongs in the model, not in a preliminary test.</strong></div></div>
+    <div class="lcard" style="border-top:3px solid var(--a2)"><div class="lcard-h">Does the spread change with the mean?</div><div class="lcard-body">Where there are more headache attacks on average, their number usually varies more as well.<br><strong>This belongs in the model, not in a preliminary test.</strong></div></div>
     <div class="lcard" style="border-top:3px solid var(--a4)"><div class="lcard-h" style="color:var(--a4)">Are the values independent?</div><div class="lcard-body">Children in classes or several measurements per person are not. Shapiro-Wilk and Levene do not check this.<br><strong>This determines the model structure:</strong> <a class="glo-link" href="MLM_interactive.html" target="_blank">multilevel models</a>.</div></div>
     <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">What else influences the values?</div><div class="lcard-body">In the gym from tab 3, training experience was missing. No assumption test tells you which predictor is missing, and it is easy to miss in the charts too.<br><strong>This determines which predictors are options.</strong> A DAG helps you work out which of them belong in the model (<a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Golem_Builder.html" target="_blank" rel="noopener">Golem Builder</a>).</div></div>
   </div>
@@ -461,7 +512,7 @@ canvas.clk{cursor:pointer}
     <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">What an assumption test tells you</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>THAT</strong> there is a problem.</div><div class="lcard-body">And even that only with limitations: at small N it misses the problem, at large N it also reports trivialities (tab 1). Nor does its p-value show how strong a detected deviation is. As a switch, it easily leads to the wrong procedure (tab 2).</div></div>
     <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">What you need to know</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>WHAT</strong> the problem is.</div><div class="lcard-body">No assumption test will tell you that, whichever one you use. Behind the same p-value there can be six different causes that need six different solutions (tab 3).</div></div>
   </div>
-  <div class="verdict ok" style="font-size:1rem"><strong>So be clear about how your data come about instead of blindly following an assumption test.</strong> If you only know <em>that</em> something is wrong, you reach for the emergency exit, such as the <a class="glo-link" href="U_Test.html" target="_blank">U test</a>, and often end up answering a different question. If you know <em>what</em> is wrong, you can model it.</div>
+  <div class="verdict ok" style="font-size:1rem"><div class="task-lbl">Answer to the key question</div><strong>So be clear about how your data come about instead of blindly following an assumption test.</strong> If you only know <em>that</em> something is wrong, you reach for the emergency exit, such as the <a class="glo-link" href="U_Test.html" target="_blank">U test</a>, and often end up answering a different question. If you know <em>what</em> is wrong, you can model it.</div>
 </div>
 
 </div></div>
@@ -475,7 +526,7 @@ canvas.clk{cursor:pointer}
     <p class="help-p">Alarm is the share of significant assumption tests. Here it counts as reliable from 80%, the usual target for power. Damage is the actual Type I error of the t-test at a nominal 5%. It equals the share of 95% confidence intervals that miss the true value. It counts as substantial outside 2.5 to 7.5% (Bradley's liberal criterion, 1978).</p>
     <p class="help-p">In the table, for two groups, Shapiro-Wilk checks the deviations from the respective group mean. Both groups have the same distribution shape.</p>
     <div class="help-sh">What the p-value depends on</div>
-    <p class="help-p">The p-value compares the t-value with its distribution under H₀, that is, with the t-values expected across many studies without a true effect. This is a <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="The distribution a statistic (e.g. the mean) would have across very many samples of the same size.">sampling distribution</a> too. With normally distributed errors it is exactly a t distribution, because the mean and the variance are then independent. With skewed errors, the two remain dependent even at large N. The approximation still improves because the estimated spread fluctuates less and less.</p>
+    <p class="help-p">The p-value compares the t-value with its distribution under H₀, that is, with the t-values expected across many studies without a true effect. This is a <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-stichprobenverteilung" target="_blank" rel="noopener" title="The distribution a statistic (e.g. the mean) would have across very many samples of the same size.">sampling distribution</a> too. With normally distributed errors it is exactly a t distribution, because the mean and the variance are then independent. With skewed errors, the two remain dependent even at large N. The approximation still improves because the sampling distribution of the mean approaches a normal distribution and the estimated spread fluctuates less and less.</p>
     <div class="help-sh">The tests</div>
     <span class="help-formula">Shapiro-Wilk   H₀: data come from a normal distribution
 Levene         H₀: all groups have the same variance
@@ -593,8 +644,8 @@ function clipTo(c,x,y,w,h,f){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();f()
 
 // ══ TAB 1 ═══════════════════════════════════════════════════════════
 // Example: 10 + Exp(mean 10) minutes, i.e. mean 20, SD 10, skewness 2; one-sample t-test against 20.
-// [N, share Shapiro-Wilk significant, Type I error of the t-test]; simulation in R, alarm 4000–20000, damage 20000–40000 studies each N
-const SIM=[[8,.3325,.1055],[10,.4463,.0988],[12,.5419,.0943],[15,.6764,.0897],[20,.8376,.0824],[30,.9673,.0757],[50,.9995,.0651],[100,1,.0577],[200,1,.0557],[500,1,.0532],[1000,1,.0517]];
+// [N, share Shapiro-Wilk significant, Type I error of the t-test]; simulation in R, alarm at least 20000, damage at least 600000 studies each N
+const SIM=[[8,.3363,.1058],[10,.4448,.0993],[12,.5396,.0940],[15,.6772,.0884],[20,.8349,.0814],[30,.9672,.0729],[50,.9994,.0648],[100,1,.0582],[200,1,.0543],[500,1,.0521],[1000,1,.0510]];
 // distribution of the t-values (density × 1000) for each N in SIM, bin centres −6.125 to 4.125 in steps of 0.25; simulation in R, 100000–200000 studies each N
 const TD=[
  [5,6,8,9,10,12,14,16,20,24,27,34,39,47,57,70,84,98,124,148,181,214,258,299,341,368,375,342,276,193,118,66,37,19,10,4,2,1,1,0,0,0],
@@ -671,9 +722,10 @@ function drawTwo(){
   if(!two){txt(c,'Simulation running …',(L+R)/2,(T+B)/2,C.ink3,'center','13px ');vd.textContent='Simulation running …';return;}
   [['st',C.a1],['we',C.a3],['sw',C.a2]].forEach(([k,col])=>{line(c,two.map((r,i)=>[X(i),Y(r[k])]),col,2.5);two.forEach((r,i)=>dot(c,X(i),Y(r[k]),i===S2.s?6:3.5,col));});
   const r=two[S2.s],n1=n12();
-  let e;if(Math.abs(r.sw-.05)>.02&&Math.abs(r.we-.05)<Math.abs(r.sw-.05))e='The switch offers no protection here: it inherits part of the distortion from Student because Levene often misses the unequal variances.';
-  else if(Math.abs(r.sw-.05)<=.015&&Math.abs(r.we-.05)<=.015)e=SR[S2.s]===1?'With equal variances, all three strategies are close together. Welch has practically no disadvantage.':'Here the switch works. But it is no better than Welch without a preliminary test, so the detour gains nothing.';
-  else e='The switch has no clear advantage over Welch. With groups this small, Welch is only an approximation too.';
+  let e;if(Math.abs(r.we-.05)>.015)e=`With only ${n1} people in the small group, Welch is inaccurate too, because the group's spread can hardly be estimated. For the same reason, Levene cannot be relied on either.`;
+  else if(Math.abs(r.sw-.05)>.02&&Math.abs(r.we-.05)<Math.abs(r.sw-.05))e='The switch offers no protection here: whenever Levene does not detect the unequal variances, Student is used after all, and its distortion comes through.';
+  else if(Math.abs(r.sw-.05)<=.015&&Math.abs(r.we-.05)<=.015)e=SR[S2.s]===1?'With equal variances, all three strategies are close together. Welch keeps to the 5% too, so the preliminary test is superfluous.':'Here the switch works. But it is no better than Welch without a preliminary test, so the detour gains nothing.';
+  else e='The switch is further away from the 5% than Welch. So the preliminary test offers no advantage here either.';
   vd.innerHTML=`<div class="statline" style="margin-bottom:.35rem">Selected case: ${n1} + ${N2[S2.n]-n1} people, SD small : large = ${SRL[S2.s]}, no real effect</div>Out of 1000 teams, the following mistakenly report an effect: <strong style="color:var(--a1)">${Math.round(r.st*1000)}</strong> with Student, <strong style="color:var(--a2)">${Math.round(r.sw*1000)}</strong> with Levene as a switch, <strong style="color:var(--a3)">${Math.round(r.we*1000)}</strong> with Welch. The limit would be 50. Levene is significant ${SR[S2.s]===1?"in "+pct(r.lv)+" of studies although the variances are equal":(r.lv<.8?"in only ":"in ")+pct(r.lv)+" of studies"}.<br>${e}`;}
 function sync2(){$('n2-val').textContent=`${N2[S2.n]} (${n12()} + ${N2[S2.n]-n12()})`;$('sr-val').textContent=SRL[S2.s];document.querySelectorAll('#ratio-btns .opt').forEach(b=>b.classList.toggle('act',+b.dataset.r===S2.r));}
 [1,2,3,5].forEach(r=>{const b=document.createElement('button');b.className='opt';b.dataset.r=r;b.textContent='1 : '+r;b.onclick=()=>{S2.r=r;sync2();runTwo();};$('ratio-btns').appendChild(b);});
@@ -698,8 +750,8 @@ const qgam=(p,a)=>{let lo=0,hi=a+20*Math.sqrt(a)+20;for(let i=0;i<70;i++){const 
 const safeZ=p=>PhiInv(Math.min(1-1e-9,Math.max(1e-9,p)));
 // Seeds chosen so that Shapiro-Wilk of the linear residuals gives p = .004 in all cases (N = 100)
 const CASES=[
- {id:'count',seed:1282,xl:'Stress (0–10)',yl:'Headache days per month',dec:1,
-  story:'One hundred people rate their stress (0 to 10) and count on how many days of the month they had a headache.',
+ {id:'count',seed:1282,xl:'Stress (0–10)',yl:'Headache attacks per month',dec:1,
+  story:'One hundred people rate their stress (0 to 10) and count how many headache attacks they had in one month.',
   gen:(R,x)=>rpois(R,Math.exp(-.1+.2*x)),
   fit(d){const X=lin(d.x);let eta=d.y.map(v=>Math.log(v+.5)),f;for(let i=0;i<30;i++){const mu=eta.map(Math.exp);f=wls(X,d.y.map((v,j)=>eta[j]+(v-mu[j])/mu[j]),mu);eta=f.fit;}
     const m=x=>Math.exp(f.b[0]+f.b[1]*x),R=mkRng(99),se=Math.sqrt(f.V[1][1]);
@@ -707,7 +759,7 @@ const CASES=[
       eff:`× ${fmt(Math.exp(f.b[1]),2)} per point [${fmt(Math.exp(f.b[1]-1.96*se),2)}; ${fmt(Math.exp(f.b[1]+1.96*se),2)}]`};},
   cause:'Count data',look:'Only whole numbers, never below zero, and the spread grows with the mean.',
   sol:'<strong>A different likelihood.</strong> For counts, the mean and variance are linked, and the Poisson distribution captures exactly that. If the data vary more than Poisson allows, negative binomial is the natural extension.',
-  wrong:'Robust standard errors or the bootstrap only correct the uncertainty of the line. The model still predicts negative headache days afterwards.',mname:'Poisson model',r:'glm(days ~ stress, family = poisson(link = "log"))'},
+  wrong:'Robust standard errors or the bootstrap only correct the uncertainty of the line. The model still predicts a negative number of attacks afterwards.',mname:'Poisson model',r:'glm(attacks ~ stress, family = poisson(link = "log"))'},
  {id:'outl',seed:338000,xl:'Study time in hours',yl:'Test score (0–100)',dec:0,
   story:'One hundred students report their study time and take a test scored from 0 to 100 points.',
   gen:(R,x,i)=>40+4*x+6*R.n()*(i<2?.3:1)-(i<2?24+3*R.u():0),
@@ -778,14 +830,14 @@ function render3(){
   const M=c.naive,G=c.good,rng=(m,x)=>{const u=f=>x=>fmt(f(x),m.step?0:c.dec);return `${u(m.lo)(x)} to ${u(m.hi)(x)}`+(m.lo2?`<br>Experienced: ${u(m.lo2)(x)} to ${u(m.hi2)(x)}`:'');};
   b.innerHTML=`<div class="sec-h"><span class="circ">②</span> What the data show</div>
   <div class="story-box"><div class="story-lbl">How the data came about</div>${c.story}</div>
-  ${c.ans?`<div class="seg"><button class="opt${good?'':' act'}" id="m-n">Standard model (straight line, normal distribution)</button><button class="opt${good?' act':''}" id="m-g">${c.mname}</button></div>`:''}
+  ${c.ans?`<div class="seg"><button class="opt${good?'':' act'}" id="m-n">Standard model (straight line, normal distribution)</button><button class="opt${good?' act':''}" id="m-g">${c.mname}</button></div><p class="lead">Switch between the two models: does the pattern in the residuals disappear? Does the band fit the points better?</p>`:''}
   <div class="three-col">
-   <div class="plot-box"><div class="plot-title">Scatter plot</div><canvas id="cv-s" style="height:260px"></canvas></div>
-   <div class="plot-box"><div class="plot-title">Residuals vs. prediction</div><canvas id="cv-r" style="height:260px"></canvas></div>
-   <div class="plot-box"><div class="plot-title">QQ plot of the ${good?'quantile residuals':'residuals'}</div><canvas id="cv-q" style="height:260px"></canvas></div>
+   <div class="plot-box"><div class="plot-title">Scatter plot</div><canvas id="cv-s" style="height:260px"></canvas><div class="hint">Do the points follow the line? Does the band fit everywhere, or does it extend into impossible values?</div></div>
+   <div class="plot-box"><div class="plot-title">Residuals vs. prediction</div><canvas id="cv-r" style="height:260px"></canvas><div class="hint">You want a cloud without structure. Can you see an arc, a funnel, stripes or individual points far outside?</div></div>
+   <div class="plot-box"><div class="plot-title">QQ plot of the ${good?'quantile residuals':'residuals'}</div><canvas id="cv-q" style="height:260px"></canvas><div class="hint">Points inside the grey band are compatible with the assumed distribution. Where do they leave the band: at one end, at both ends or in the middle?</div></div>
   </div>
   <div class="hint" style="border-top:none;margin:-.5rem 0 .6rem">Coloured band: <a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Range in which a single new observation is expected to fall with a given probability.">prediction interval</a>; according to the model, 95% of individual values lie here.${good?' Residuals shown as quantile residuals, approximately standard normal if the model fits.':''}</div>
-  <div class="sec-h"><span class="circ">③</span> Your diagnosis: what is the cause?</div>
+  <div class="sec-h"><span class="circ">③</span> Your diagnosis: what is the cause?</div>${c.ans?'':'<p class="lead">Click on the cause that best fits the story and the charts.</p>'}
   <div class="quiz">${CAUSES.map(id=>`<button class="opt${c.ans?(id===c.id?' good':id===c.ans?' bad':''):''}" data-id="${id}" ${c.ans?'disabled style="opacity:'+(id===c.id||id===c.ans?1:.4)+'"':''}>${nm(id)}</button>`).join('')}</div>
   ${c.ans?`<div class="verdict ${c.ans===c.id?'ok':'no'}" style="margin-top:.7rem"><strong>${c.ans===c.id?'Correct':'Not quite. The cause'}: ${c.cause}.</strong> ${c.look}</div>
   <div class="sec-h"><span class="circ">④</span> What helps here</div>
@@ -796,6 +848,7 @@ function render3(){
    <tr><td class="nm">Prediction interval (95%) at x&nbsp;=&nbsp;1</td><td>${rng(M,1)}</td><td>${rng(G,1)}</td></tr>
    <tr><td class="nm">Prediction interval (95%) at x&nbsp;=&nbsp;9</td><td>${rng(M,9)}</td><td>${rng(G,9)}</td></tr></tbody></table></div>
   <div class="table-expl"><strong><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-konfidenzintervall" target="_blank" rel="noopener" title="Range from a method that captures the true parameter value in 95% of repeated samples.">Confidence interval</a>:</strong> How precisely is the relationship estimated? <strong><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Range in which a single new observation is expected to fall with a given probability.">Prediction interval</a>:</strong> Where do 95% of individual people with this x value lie, according to the model? This corresponds to the coloured band in the scatter plot. It is an approximation because the uncertainty of the estimated parameters is not included.</div>
+  ${done.length===6?`<div class="verdict ok" style="margin-top:.85rem"><div class="task-lbl">Answer to the key question</div><strong>The p-value was the same six times, the solution was different each time:</strong> a distribution for counts, a robust estimate, a curved relationship, a modelled spread, an additional predictor, a distribution for positive, skewed values. Which one fits is shown by the data and how they came about, not by the test.</div>`:''}
   ${K<5?'<button class="big-btn" id="btn-next">Next case →</button>':''}`:''}`;
   b.querySelectorAll('.quiz .opt').forEach(q=>q.onclick=()=>{c.ans=q.dataset.id;c.mode='good';render3();});
   if(c.ans){$('m-n').onclick=()=>{c.mode='naive';render3();};$('m-g').onclick=()=>{c.mode='good';render3();};if($('btn-next'))$('btn-next').onclick=()=>{K++;render3();$('main').scrollTop=0;};}
@@ -828,7 +881,7 @@ const sg=x=>1/(1+Math.exp(-x)),rngI=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i)
 function discr(k,p,w){const m=k.reduce((s,v,i)=>s+v*p[i],0);return{m,sd:Math.sqrt(k.reduce((s,v,i)=>s+(v-m)**2*p[i],0)),k,p,w:w||.72};}
 // at(j): distribution of group j = 0, 1, 2 (low, medium, high mean)
 const D={
- count:{n:'Count',ex:'headache days, errors',lo:0,hi:Infinity,ax:[-5,18],st:5,dec:1,at:j=>{const m=[1,4,9][j],k=rngI(0,30);return discr(k,k.map(i=>Math.exp(i*Math.log(m)-m-lgam(i+1))));},
+ count:{n:'Count',ex:'headache attacks, errors',lo:0,hi:Infinity,ax:[-5,18],st:5,dec:1,at:j=>{const m=[1,4,9][j],k=rngI(0,30);return discr(k,k.map(i=>Math.exp(i*Math.log(m)-m-lgam(i+1))));},
   v:['whole numbers from 0','grows with the mean','Negative binomial, in the simplest case Poisson','glmmTMB(y ~ x, family = nbinom2)'],
   t:'A count is never negative, and its spread grows with the mean. You know both beforehand.'},
  pos:{n:'Time or amount of money',ex:'reaction time, income',lo:0,hi:Infinity,ax:[-900,3600],st:1000,dec:0,at:j=>{const m=[400,800,1500][j],k=4,t=m/k;return{m,sd:m/Math.sqrt(k),f:x=>x<=0?0:Math.exp((k-1)*Math.log(x)-x/t-k*Math.log(t)-lgam(k))};},
