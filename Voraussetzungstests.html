@@ -305,33 +305,29 @@ canvas.clk{cursor:pointer}
 <div class="mod-panel active" id="mod1">
   <div class="story-box">
     <div class="story-lbl">📋 Ein Beispiel: Bearbeitungszeiten</div>
-    Eine Studie fragt, ob die mittlere Bearbeitungszeit einer Aufgabe vom Normwert 20 Minuten abweicht. <strong>In Wahrheit weicht die Bearbeitungszeit nicht ab, es gibt keinen Effekt.</strong> Die Zeiten sind aber deutlich schief: Unter 10 Minuten schafft es niemand, einige brauchen sehr lange. Geplant ist ein t-Test, und vorher soll Shapiro-Wilk die Normalverteilung prüfen. Hilft das?
+    Eine Studie fragt, ob die mittlere Bearbeitungszeit einer Aufgabe vom Normwert 20 Minuten abweicht. <strong>In Wahrheit weicht die Bearbeitungszeit nicht ab, es gibt keinen Effekt.</strong> Die Zeiten sind aber deutlich schief: Unter 10 Minuten schafft es niemand, einige brauchen sehr lange. Geplant ist ein t-Test, und vorher soll Shapiro-Wilk die Normalverteilung prüfen.
   </div>
 
   <div class="task">
     <div class="task-lbl">Leitfrage</div>
-    <div class="task-q">Sagt mir Shapiro-Wilk, ob ich dem p-Wert des t-Tests trauen kann?</div>
+    <div class="task-q">Warnt mich Shapiro-Wilk zuverlässig, wenn der t-Test zu oft falsch liegt?</div>
     <ol>
-      <li>Lies die Tabelle: Welches Ergebnis wäre bei welchem Test richtig?</li>
-      <li>Stelle in der Leiste <strong>N = 10</strong> ein, danach <strong>N = 200</strong>. Vergleiche jedes Mal die beiden Prozentwerte unter dem Regler.</li>
-      <li>Frag dich bei beiden N: Hält der t-Test seine 5 % ein? Und hätte Shapiro-Wilk dich richtig gewarnt?</li>
+      <li>Stelle in der Leiste erst <strong>N = 10</strong> und dann <strong>N = 200</strong> ein.</li>
+      <li>Vergleiche jedes Mal, wie oft Shapiro-Wilk warnt und wie oft der t-Test falsch liegt.</li>
     </ol>
   </div>
 
   <div class="sec-h"><span class="circ">①</span> Zwei Tests, zwei Fragen</div>
-  <p class="lead">In einer echten Studie kennst du die Wahrheit nicht. Hier kennen wir sie, weil die Daten simuliert sind. Deshalb lässt sich für beide Tests sagen, welches Ergebnis richtig ist.</p>
   <div class="dtable-wrap"><table class="dtable">
     <thead><tr><th></th><th style="color:var(--a2)">Shapiro-Wilk</th><th style="color:var(--a1)">t-Test</th></tr></thead>
     <tbody>
-      <tr><td class="nm">Was wird getestet?</td><td class="l">H₀: Die Zeiten sind normalverteilt.</td><td class="l">H₀: Die mittlere Zeit beträgt 20 Minuten.</td></tr>
-      <tr><td class="nm">Was wissen wir aus der Simulation?</td><td class="l">H₀ ist <strong>falsch</strong>. Die Zeiten sind schief.</td><td class="l">H₀ ist <strong>wahr</strong>. Der Mittelwert ist 20 Minuten.</td></tr>
-      <tr><td class="nm">Ein signifikantes Ergebnis ist also …</td><td class="l"><strong style="color:var(--a3)">richtig.</strong> Der Test hat die Schiefe erkannt.</td><td class="l"><strong style="color:var(--a1)">ein Fehler 1. Art.</strong> Der Test meldet einen Unterschied, den es nicht gibt.</td></tr>
-      <tr><td class="nm">Wie oft sollte es vorkommen?</td><td class="l">Möglichst oft (Power)</td><td class="l">In 5 % der Studien</td></tr>
-      <tr><td class="nm">Name in den Diagrammen</td><td class="l"><strong style="color:var(--a2)">Alarm</strong></td><td class="l"><strong style="color:var(--a1)">Schaden</strong>, wenn der Anteil deutlich von 5 % abweicht</td></tr>
+      <tr><td class="nm">Prüft, ob …</td><td>die Zeiten normalverteilt sind</td><td>der Mittelwert 20 Minuten beträgt</td></tr>
+      <tr><td class="nm">Wahrheit in der Simulation</td><td>Nein, sie sind schief</td><td>Ja, genau 20 Minuten</td></tr>
+      <tr><td class="nm">Signifikant ist hier also …</td><td><strong style="color:var(--a3)">richtig</strong></td><td><strong style="color:var(--a1)">falsch</strong> (Fehler 1. Art)</td></tr>
     </tbody></table></div>
 
   <div class="sec-h"><span class="circ">②</span> Verletzte Annahme heißt nicht falsches Ergebnis</div>
-  <p class="lead">Der t-Test nimmt an, dass die <strong>Fehler</strong> normalverteilt sind, also die Abweichungen der einzelnen Werte vom wahren Mittelwert. Dann sind Mittelwert und geschätzte Varianz unabhängig, und der t-Wert folgt ohne echten Effekt exakt einer t-Verteilung. Shapiro-Wilk sucht nach Abweichungen von dieser Annahme. Er sagt aber nicht, wie weit sich der <strong>t-Wert</strong> dadurch von der t-Verteilung entfernt. Genau davon hängt ab, ob der p-Wert stimmt. Erhöhe N mit dem Regler: Die Einzelwerte bleiben schief, die t-Werte nähern sich der t-Verteilung.</p>
+  <p class="lead">Der t-Test nimmt an, dass die <strong>Fehler</strong> normalverteilt sind, also die Abweichungen der einzelnen Werte vom wahren Mittelwert. Shapiro-Wilk sucht nach Abweichungen von dieser Annahme. Ob der p-Wert stimmt, hängt aber davon ab, wie weit sich die <strong>t-Werte</strong> dadurch von der t-Verteilung entfernen. Erhöhe N mit dem Regler: Die Einzelwerte bleiben schief, die t-Werte nähern sich der t-Verteilung.</p>
   <div class="two-col">
     <div class="plot-box">
       <div class="plot-title">Einzelwerte — darauf schaut Shapiro-Wilk</div>
@@ -363,7 +359,7 @@ canvas.clk{cursor:pointer}
       <tr><td class="nm">Ungleiche Varianzen, Gruppen 1&nbsp;:&nbsp;3</td><td>21 %</td><td>100 %</td><td class="no">15,8 %</td><td class="no">15,1 %</td><td class="l">Hier hilft auch ein großes N nicht, sondern Welch: Tab <span class="circ" style="font-size:1.5em">②</span></td></tr>
     </tbody></table></div>
   <div class="table-expl">N = alle Personen zusammen. Geprüft wird mit Shapiro-Wilk, bei ungleichen Varianzen mit Levene. Stufenbreite 0,5 SD. Ausreißer: 5 % der Werte mit fünffacher Streuung. Ungleiche Varianzen: SD 2 : 1, bei ungleichen Gruppen streut die kleine stärker. Zwei Gruppen werden mit dem Student-t-Test verglichen.</div>
-  <div class="verdict ok"><div class="task-lbl">Antwort auf die Leitfrage</div><strong>Nein.</strong> Shapiro-Wilk sagt etwas über die Verteilung der Werte, aber nichts darüber, ob der p-Wert des t-Tests stimmt.<br><strong>Kleines N:</strong> Bei N = 10 meldet der t-Test in 9,9 % statt 5 % der Studien fälschlich einen Unterschied. Shapiro-Wilk bemerkt die Schiefe aber nur in 44 % der Studien. „Nicht signifikant“ heißt nicht „normalverteilt“.<br><strong>Großes N:</strong> Bei N = 200 schlägt Shapiro-Wilk praktisch immer an, obwohl der t-Test mit 5,4 % fast genau richtig liegt.</div>
+  <div class="verdict ok"><div class="task-lbl">Antwort auf die Leitfrage</div><strong>Nein, Shapiro-Wilk warnt nicht zuverlässig.</strong><br><strong>N = 10:</strong> Der t-Test liegt zu oft falsch (9,9 % statt 5 %), aber Shapiro-Wilk warnt nur in 44 % der Studien.<br><strong>N = 200:</strong> Der t-Test ist in Ordnung (5,4 %), aber Shapiro-Wilk warnt praktisch immer.</div>
 
   <div class="sec-h">Konzepte</div>
   <div class="lcard-grid">
@@ -378,17 +374,16 @@ canvas.clk{cursor:pointer}
 <div class="mod-panel" id="mod2">
   <div class="story-box">
     <div class="story-lbl">📋 Erst Levene, dann entscheiden?</div>
-    Du vergleichst 8 Personen in einer Therapiegruppe mit 24 in einer Kontrollgruppe. Student-t-Test oder Welch-t-Test? Viele Lehrbücher und Statistikprogramme legen nahe, das den <strong>Levene-Test</strong> entscheiden zu lassen. Er wird damit zur Weiche: Sein p-Wert bestimmt, welcher t-Test berichtet wird.
+    Du vergleichst 8 Personen in einer Therapiegruppe mit 24 in einer Kontrollgruppe. Viele Lehrbücher und Statistikprogramme legen nahe, den <strong>Levene-Test</strong> entscheiden zu lassen, ob du den Student-t-Test oder den Welch-t-Test berichtest. Sein p-Wert wird damit zur Weiche.
   </div>
 
   <div class="task">
     <div class="task-lbl">Leitfrage</div>
     <div class="task-q">Brauchen wir den Levene-Test überhaupt, wenn wir direkt den Welch-t-Test verwenden können?</div>
     <ol>
-      <li><strong>Gleiche Streuung:</strong> Klicke im Diagramm auf 1 : 1. Welche Strategien halten die 5 % ein?</li>
-      <li><strong>Ungleiche Streuung:</strong> Klicke auf 2 : 1 und 3 : 1. Welche Linie bleibt bei 5 %?</li>
-      <li><strong>Mehr Personen:</strong> Erhöhe N in der Leiste. Ab wann funktioniert die Weiche, und ist sie dann besser als Welch?</li>
-      <li><strong>Gleich große Gruppen:</strong> Stelle das Verhältnis der Gruppengrößen auf 1 : 1. Was wird aus dem Problem?</li>
+      <li>Klicke im Diagramm nacheinander auf <strong>1 : 1</strong>, <strong>2 : 1</strong> und <strong>3 : 1</strong>. Achte darauf, welche Linie bei 5 % bleibt.</li>
+      <li>Erhöhe in der Leiste <strong>N</strong> und vergleiche die Weiche (blau) mit Welch (grün).</li>
+      <li>Stelle das Verhältnis der <strong>Gruppengrößen</strong> auf 1 : 1 und vergleiche noch einmal.</li>
     </ol>
   </div>
 
@@ -408,7 +403,7 @@ canvas.clk{cursor:pointer}
     <div class="hint">Waagerecht: Streuung der kleinen Gruppe im Verhältnis zur großen. In der Mitte (1 : 1) streuen beide gleich. Klick ins Diagramm wählt ein Verhältnis. Beide Gruppen sind normalverteilt mit gleichem Mittelwert, 6000 simulierte Studien pro Punkt. Levene in der Median-Variante (Brown-Forsythe).</div>
   </div>
   <div class="verdict" id="verdict2"></div>
-  <div class="verdict ok"><div class="task-lbl">Antwort auf die Leitfrage</div><strong>Nein.</strong> Welch hält die 5 % bei gleicher wie bei ungleicher Streuung annähernd ein, ohne dass du vorher etwas prüfen musst. Die Weiche ist bei kleinem N oft schlechter und bei großem N nur genauso gut. Sind beide Gruppen gleich groß, liegen alle drei Strategien nah beieinander. Nur bei winzigen Gruppen wird auch Welch ungenau, aber dann hilft Levene ebenso wenig.</div>
+  <div class="verdict ok"><div class="task-lbl">Antwort auf die Leitfrage</div><strong>Nein, wir können direkt den Welch-t-Test verwenden.</strong> Er hält die 5 % bei gleicher wie bei ungleicher Streuung annähernd ein. Die Weiche ist bei kleinem N oft schlechter und bei großem N nur genauso gut. Sind beide Gruppen gleich groß, liegen alle drei Strategien nah beieinander. Nur bei winzigen Gruppen wird auch Welch ungenau, aber dann hilft Levene ebenso wenig.</div>
   <div class="quote">“To make the preliminary test on variances is rather like putting to sea in a rowing boat to find out whether conditions are sufficiently calm for an ocean liner to leave port!”<span>George Box (1953), Biometrika 40, S. 333</span></div>
 
   <div class="sec-h"><span class="circ">③</span> Die schlechteste Weiche: „nicht normalverteilt, also U-Test“</div>
@@ -442,13 +437,12 @@ canvas.clk{cursor:pointer}
 
   <div class="task">
     <div class="task-lbl">Leitfrage</div>
-    <div class="task-q">Sechsmal derselbe p-Wert: Woran liegt es jeweils, und was hilft?</div>
+    <div class="task-q">Verrät mir der p-Wert von Shapiro-Wilk, was ich tun muss?</div>
     <ol>
-      <li><strong>Fall wählen:</strong> Klicke auf einen Fall und dann auf „Daten ansehen“.</li>
-      <li><strong>Geschichte lesen:</strong> Was wurde gemessen? Welche Werte sind überhaupt möglich? Was könnte die Werte noch beeinflussen?</li>
-      <li><strong>Diagramme prüfen:</strong> Geh sie von links nach rechts durch. Unter jedem steht, worauf du achten kannst.</li>
-      <li><strong>Diagnose stellen:</strong> Klicke die Ursache an, die zu Geschichte und Diagrammen passt. Danach siehst du die Auflösung.</li>
-      <li><strong>Modelle vergleichen:</strong> Schalte zwischen Standardmodell und passendem Modell um. Was ändert sich?</li>
+      <li>Klicke auf einen Fall und dann auf „Daten ansehen“.</li>
+      <li>Lies, wie die Daten entstanden sind, und geh die drei Diagramme durch. Unter jedem steht, worauf du achten kannst.</li>
+      <li>Klicke die Ursache an, die dazu passt.</li>
+      <li>Vergleiche das Standardmodell mit dem passenden Modell. Nach allen sechs Fällen erscheint die Antwort.</li>
     </ol>
   </div>
   <div class="sec-h"><span class="circ">①</span> Was der Test ausgibt</div>
@@ -465,11 +459,11 @@ canvas.clk{cursor:pointer}
 
   <div class="task">
     <div class="task-lbl">Leitfrage</div>
-    <div class="task-q">Wie finde ich ein passendes Modell, wenn mir kein Voraussetzungstest dabei hilft?</div>
+    <div class="task-q">Wie finde ich ein passendes Modell ohne Voraussetzungstest?</div>
     <ol>
       <li>Beantworte die vier Fragen, am besten für eine eigene Studie.</li>
-      <li>Wähle in der Leiste, was du misst, und vergleiche die beiden Diagramme: Kann das Normalmodell passen?</li>
-      <li>Lies in der Tabelle ab, welche Likelihood naheliegt.</li>
+      <li>Wähle in der Leiste, was du misst, und vergleiche die beiden Diagramme.</li>
+      <li>Lies in der Tabelle die naheliegende Likelihood ab.</li>
     </ol>
   </div>
 
@@ -512,7 +506,7 @@ canvas.clk{cursor:pointer}
     <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">Was dir ein Voraussetzungstest sagt</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>DASS</strong> es ein Problem gibt.</div><div class="lcard-body">Und selbst das nur eingeschränkt: Bei kleinem N übersieht er es, bei großem N meldet er auch Belangloses (Tab 1). Wie stark eine gefundene Abweichung ist, zeigt sein p-Wert ebenfalls nicht. Als Weiche führt er leicht zum falschen Verfahren (Tab 2).</div></div>
     <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">Was du wissen musst</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>WAS</strong> das Problem ist.</div><div class="lcard-body">Das sagt dir kein Voraussetzungstest, egal welcher. Hinter demselben p-Wert können sechs verschiedene Ursachen stecken, die sechs verschiedene Lösungen brauchen (Tab 3).</div></div>
   </div>
-  <div class="verdict ok" style="font-size:1rem"><div class="task-lbl">Antwort auf die Leitfrage</div><strong>Mach dir deshalb klar, wie deine Daten entstehen, statt blind einem Voraussetzungstest zu folgen.</strong> Wer nur weiß, <em>dass</em> etwas nicht stimmt, greift zum Notausgang, etwa zum <a class="glo-link" href="U_Test.html" target="_blank">U-Test</a>, und beantwortet damit oft eine andere Frage. Wer weiß, <em>was</em> nicht stimmt, kann es modellieren.</div>
+  <div class="verdict ok" style="font-size:1rem"><div class="task-lbl">Antwort auf die Leitfrage</div><strong>Indem du dir klarmachst, wie deine Daten entstehen, statt blind einem Voraussetzungstest zu folgen.</strong> Wer nur weiß, <em>dass</em> etwas nicht stimmt, greift zum Notausgang, etwa zum <a class="glo-link" href="U_Test.html" target="_blank">U-Test</a>, und beantwortet damit oft eine andere Frage. Wer weiß, <em>was</em> nicht stimmt, kann es modellieren.</div>
 </div>
 
 </div></div>
@@ -848,7 +842,7 @@ function render3(){
    <tr><td class="nm">Prädiktionsintervall (95 %) bei x&nbsp;=&nbsp;1</td><td>${rng(M,1)}</td><td>${rng(G,1)}</td></tr>
    <tr><td class="nm">Prädiktionsintervall (95 %) bei x&nbsp;=&nbsp;9</td><td>${rng(M,9)}</td><td>${rng(G,9)}</td></tr></tbody></table></div>
   <div class="table-expl"><strong><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-konfidenzintervall" target="_blank" rel="noopener" title="Bereich aus einem Verfahren, das bei 95 % der Wiederholungen den wahren Parameterwert einschließt.">Konfidenzintervall</a>:</strong> Wie genau ist der Zusammenhang geschätzt? <strong><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Bereich, in dem eine einzelne neue Beobachtung mit vorgegebener Wahrscheinlichkeit liegt.">Prädiktionsintervall</a>:</strong> Wo liegen laut Modell 95 % der einzelnen Personen mit diesem x-Wert? Das entspricht dem farbigen Band im Streudiagramm. Es ist eine Näherung, denn die Unsicherheit der geschätzten Parameter ist nicht eingerechnet.</div>
-  ${done.length===6?`<div class="verdict ok" style="margin-top:.85rem"><div class="task-lbl">Antwort auf die Leitfrage</div><strong>Der p-Wert war sechsmal gleich, die Lösung jedes Mal eine andere:</strong> eine Verteilung für Anzahlen, eine robuste Schätzung, ein gekrümmter Zusammenhang, eine modellierte Streuung, ein zusätzlicher Prädiktor, eine Verteilung für positive, schiefe Werte. Welche davon passt, zeigen die Daten und ihre Entstehung, nicht der Test.</div>`:''}
+  ${done.length===6?`<div class="verdict ok" style="margin-top:.85rem"><div class="task-lbl">Antwort auf die Leitfrage</div><strong>Nein, der p-Wert verrät nicht, was zu tun ist.</strong> Er war sechsmal gleich, die Lösung jedes Mal eine andere: eine Verteilung für Anzahlen, eine robuste Schätzung, ein gekrümmter Zusammenhang, eine modellierte Streuung, ein zusätzlicher Prädiktor, eine Verteilung für positive, schiefe Werte. Welche davon passt, zeigen die Daten und ihre Entstehung, nicht der Test.</div>`:''}
   ${K<5?'<button class="big-btn" id="btn-next">Nächster Fall →</button>':''}`:''}`;
   b.querySelectorAll('.quiz .opt').forEach(q=>q.onclick=()=>{c.ans=q.dataset.id;c.mode='good';render3();});
   if(c.ans){$('m-n').onclick=()=>{c.mode='naive';render3();};$('m-g').onclick=()=>{c.mode='good';render3();};if($('btn-next'))$('btn-next').onclick=()=>{K++;render3();$('main').scrollTop=0;};}

@@ -305,33 +305,29 @@ canvas.clk{cursor:pointer}
 <div class="mod-panel active" id="mod1">
   <div class="story-box">
     <div class="story-lbl">📋 An example: completion times</div>
-    A study asks whether the mean completion time of a task differs from the norm of 20 minutes. <strong>In truth, the completion time does not differ; there is no effect.</strong> The times are clearly skewed, though: nobody finishes in under 10 minutes, and some people take very long. A t-test is planned, and Shapiro-Wilk is supposed to check normality first. Does that help?
+    A study asks whether the mean completion time of a task differs from the norm of 20 minutes. <strong>In truth, the completion time does not differ; there is no effect.</strong> The times are clearly skewed, though: nobody finishes in under 10 minutes, and some people take very long. A t-test is planned, and Shapiro-Wilk is supposed to check normality first.
   </div>
 
   <div class="task">
     <div class="task-lbl">Key question</div>
-    <div class="task-q">Does Shapiro-Wilk tell me whether I can trust the p-value of the t-test?</div>
+    <div class="task-q">Does Shapiro-Wilk reliably warn me when the t-test is wrong too often?</div>
     <ol>
-      <li>Read the table: which result would be correct for which test?</li>
-      <li>In the sidebar, set <strong>N = 10</strong>, then <strong>N = 200</strong>. Each time, compare the two percentages below the slider.</li>
-      <li>For both N, ask yourself: does the t-test keep to its 5%? And would Shapiro-Wilk have given you the right warning?</li>
+      <li>In the sidebar, first set <strong>N = 10</strong> and then <strong>N = 200</strong>.</li>
+      <li>Each time, compare how often Shapiro-Wilk gives a warning and how often the t-test is wrong.</li>
     </ol>
   </div>
 
   <div class="sec-h"><span class="circ">①</span> Two tests, two questions</div>
-  <p class="lead">In a real study, you do not know the truth. Here we do, because the data are simulated. That is why we can say for both tests which result is correct.</p>
   <div class="dtable-wrap"><table class="dtable">
     <thead><tr><th></th><th style="color:var(--a2)">Shapiro-Wilk</th><th style="color:var(--a1)">t-test</th></tr></thead>
     <tbody>
-      <tr><td class="nm">What is tested?</td><td class="l">H₀: The times are normally distributed.</td><td class="l">H₀: The mean time is 20 minutes.</td></tr>
-      <tr><td class="nm">What do we know from the simulation?</td><td class="l">H₀ is <strong>false</strong>. The times are skewed.</td><td class="l">H₀ is <strong>true</strong>. The mean is 20 minutes.</td></tr>
-      <tr><td class="nm">So a significant result is …</td><td class="l"><strong style="color:var(--a3)">correct.</strong> The test has detected the skew.</td><td class="l"><strong style="color:var(--a1)">a Type I error.</strong> The test reports a difference that does not exist.</td></tr>
-      <tr><td class="nm">How often should it occur?</td><td class="l">As often as possible (power)</td><td class="l">In 5% of studies</td></tr>
-      <tr><td class="nm">Name in the charts</td><td class="l"><strong style="color:var(--a2)">Alarm</strong></td><td class="l"><strong style="color:var(--a1)">Damage</strong>, if the share clearly deviates from 5%</td></tr>
+      <tr><td class="nm">Tests whether …</td><td>the times are normally distributed</td><td>the mean is 20 minutes</td></tr>
+      <tr><td class="nm">Truth in the simulation</td><td>No, they are skewed</td><td>Yes, exactly 20 minutes</td></tr>
+      <tr><td class="nm">So here, significant is …</td><td><strong style="color:var(--a3)">correct</strong></td><td><strong style="color:var(--a1)">wrong</strong> (Type I error)</td></tr>
     </tbody></table></div>
 
   <div class="sec-h"><span class="circ">②</span> A violated assumption does not mean a wrong result</div>
-  <p class="lead">The t-test assumes that the <strong>errors</strong> are normally distributed, that is, the deviations of the individual values from the true mean. The mean and the estimated variance are then independent, and without a true effect the t-value follows a t distribution exactly. Shapiro-Wilk looks for deviations from this assumption. But it does not say how far this moves the <strong>t-value</strong> away from the t distribution. That is what determines whether the p-value is right. Increase N with the slider: the individual values stay skewed, the t-values approach the t distribution.</p>
+  <p class="lead">The t-test assumes that the <strong>errors</strong> are normally distributed, that is, the deviations of the individual values from the true mean. Shapiro-Wilk looks for deviations from this assumption. But whether the p-value is right depends on how far this moves the <strong>t-values</strong> away from the t distribution. Increase N with the slider: the individual values stay skewed, the t-values approach the t distribution.</p>
   <div class="two-col">
     <div class="plot-box">
       <div class="plot-title">Individual values — what Shapiro-Wilk looks at</div>
@@ -363,7 +359,7 @@ canvas.clk{cursor:pointer}
       <tr><td class="nm">Unequal variances, groups 1&nbsp;:&nbsp;3</td><td>21%</td><td>100%</td><td class="no">15.8%</td><td class="no">15.1%</td><td class="l">Even a large N does not help here, but Welch does: tab <span class="circ" style="font-size:1.5em">②</span></td></tr>
     </tbody></table></div>
   <div class="table-expl">N = all people combined. The check uses Shapiro-Wilk, or Levene for unequal variances. Step width 0.5 SD. Outliers: 5% of values with five times the spread. Unequal variances: SD 2 : 1; with unequal groups, the smaller one varies more. Two groups are compared using Student's t-test.</div>
-  <div class="verdict ok"><div class="task-lbl">Answer to the key question</div><strong>No.</strong> Shapiro-Wilk says something about the distribution of the values, but nothing about whether the p-value of the t-test is right.<br><strong>Small N:</strong> With N = 10, the t-test falsely reports a difference in 9.9% of studies instead of 5%. Yet Shapiro-Wilk notices the skew in only 44% of studies. “Not significant” does not mean “normally distributed”.<br><strong>Large N:</strong> With N = 200, Shapiro-Wilk practically always raises the alarm, although the t-test is almost exactly right at 5.4%.</div>
+  <div class="verdict ok"><div class="task-lbl">Answer to the key question</div><strong>No, Shapiro-Wilk does not warn reliably.</strong><br><strong>N = 10:</strong> The t-test is wrong too often (9.9% instead of 5%), but Shapiro-Wilk gives a warning in only 44% of studies.<br><strong>N = 200:</strong> The t-test is fine (5.4%), but Shapiro-Wilk practically always gives a warning.</div>
 
   <div class="sec-h">Concepts</div>
   <div class="lcard-grid">
@@ -378,17 +374,16 @@ canvas.clk{cursor:pointer}
 <div class="mod-panel" id="mod2">
   <div class="story-box">
     <div class="story-lbl">📋 Levene first, then decide?</div>
-    You compare 8 people in a therapy group with 24 in a control group. Student's t-test or Welch's t-test? Many textbooks and statistics programs suggest letting <strong>Levene's test</strong> decide. This turns it into a switch: its p-value determines which t-test is reported.
+    You compare 8 people in a therapy group with 24 in a control group. Many textbooks and statistics programs suggest letting <strong>Levene's test</strong> decide whether you report Student's t-test or Welch's t-test. This turns its p-value into a switch.
   </div>
 
   <div class="task">
     <div class="task-lbl">Key question</div>
     <div class="task-q">Do we need Levene's test at all if we can simply use Welch's t-test?</div>
     <ol>
-      <li><strong>Equal spread:</strong> Click on 1 : 1 in the chart. Which strategies keep to the 5%?</li>
-      <li><strong>Unequal spread:</strong> Click on 2 : 1 and 3 : 1. Which line stays at 5%?</li>
-      <li><strong>More people:</strong> Increase N in the sidebar. When does the switch start to work, and is it then better than Welch?</li>
-      <li><strong>Groups of equal size:</strong> Set the ratio of group sizes to 1 : 1. What happens to the problem?</li>
+      <li>In the chart, click on <strong>1 : 1</strong>, <strong>2 : 1</strong> and <strong>3 : 1</strong> in turn. Watch which line stays at 5%.</li>
+      <li>Increase <strong>N</strong> in the sidebar and compare the switch (blue) with Welch (green).</li>
+      <li>Set the ratio of <strong>group sizes</strong> to 1 : 1 and compare again.</li>
     </ol>
   </div>
 
@@ -408,7 +403,7 @@ canvas.clk{cursor:pointer}
     <div class="hint">Horizontal: spread of the small group relative to the large one. In the middle (1 : 1) both vary equally. Click in the chart to choose a ratio. Both groups are normally distributed with the same mean; 6000 simulated studies per point. Levene in its median variant (Brown-Forsythe).</div>
   </div>
   <div class="verdict" id="verdict2"></div>
-  <div class="verdict ok"><div class="task-lbl">Answer to the key question</div><strong>No.</strong> Welch keeps approximately to the 5% whether the spread is equal or unequal, without you having to check anything first. The switch is often worse at small N and only just as good at large N. If both groups are the same size, all three strategies are close together. Only with tiny groups does Welch become inaccurate too, but then Levene is of no help either.</div>
+  <div class="verdict ok"><div class="task-lbl">Answer to the key question</div><strong>No, we can simply use Welch's t-test.</strong> It keeps approximately to the 5% whether the spread is equal or unequal. The switch is often worse at small N and only just as good at large N. If both groups are the same size, all three strategies are close together. Only with tiny groups does Welch become inaccurate too, but then Levene is of no help either.</div>
   <div class="quote">“To make the preliminary test on variances is rather like putting to sea in a rowing boat to find out whether conditions are sufficiently calm for an ocean liner to leave port!”<span>George Box (1953), Biometrika 40, p. 333</span></div>
 
   <div class="sec-h"><span class="circ">③</span> The worst switch: “not normally distributed, so U test”</div>
@@ -442,13 +437,12 @@ canvas.clk{cursor:pointer}
 
   <div class="task">
     <div class="task-lbl">Key question</div>
-    <div class="task-q">Six times the same p-value: what is the cause in each case, and what helps?</div>
+    <div class="task-q">Does the p-value of Shapiro-Wilk tell me what to do?</div>
     <ol>
-      <li><strong>Pick a case:</strong> Click on a case and then on “Look at the data”.</li>
-      <li><strong>Read the story:</strong> What was measured? Which values are possible at all? What else could influence the values?</li>
-      <li><strong>Check the charts:</strong> Go through them from left to right. Below each one you will find what to look for.</li>
-      <li><strong>Make a diagnosis:</strong> Click on the cause that fits the story and the charts. You will then see the solution.</li>
-      <li><strong>Compare the models:</strong> Switch between the standard model and the suitable model. What changes?</li>
+      <li>Click on a case and then on “Look at the data”.</li>
+      <li>Read how the data came about and go through the three charts. Below each one you will find what to look for.</li>
+      <li>Click on the cause that fits.</li>
+      <li>Compare the standard model with the suitable model. The answer appears after all six cases.</li>
     </ol>
   </div>
   <div class="sec-h"><span class="circ">①</span> What the test reports</div>
@@ -465,10 +459,10 @@ canvas.clk{cursor:pointer}
 
   <div class="task">
     <div class="task-lbl">Key question</div>
-    <div class="task-q">How do I find a suitable model if no assumption test helps me with that?</div>
+    <div class="task-q">How do I find a suitable model without an assumption test?</div>
     <ol>
       <li>Answer the four questions, ideally for a study of your own.</li>
-      <li>In the sidebar, choose what you are measuring and compare the two charts: can the normal model fit?</li>
+      <li>In the sidebar, choose what you are measuring and compare the two charts.</li>
       <li>Use the table to find the natural likelihood.</li>
     </ol>
   </div>
@@ -512,7 +506,7 @@ canvas.clk{cursor:pointer}
     <div class="lcard" style="border-top:3px solid var(--a1)"><div class="lcard-h" style="color:var(--a1)">What an assumption test tells you</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>THAT</strong> there is a problem.</div><div class="lcard-body">And even that only with limitations: at small N it misses the problem, at large N it also reports trivialities (tab 1). Nor does its p-value show how strong a detected deviation is. As a switch, it easily leads to the wrong procedure (tab 2).</div></div>
     <div class="lcard" style="border-top:3px solid var(--a3)"><div class="lcard-h" style="color:var(--a3)">What you need to know</div><div style="font-size:1.25rem;line-height:1.4;margin-bottom:.35rem"><strong>WHAT</strong> the problem is.</div><div class="lcard-body">No assumption test will tell you that, whichever one you use. Behind the same p-value there can be six different causes that need six different solutions (tab 3).</div></div>
   </div>
-  <div class="verdict ok" style="font-size:1rem"><div class="task-lbl">Answer to the key question</div><strong>So be clear about how your data come about instead of blindly following an assumption test.</strong> If you only know <em>that</em> something is wrong, you reach for the emergency exit, such as the <a class="glo-link" href="U_Test.html" target="_blank">U test</a>, and often end up answering a different question. If you know <em>what</em> is wrong, you can model it.</div>
+  <div class="verdict ok" style="font-size:1rem"><div class="task-lbl">Answer to the key question</div><strong>By being clear about how your data come about instead of blindly following an assumption test.</strong> If you only know <em>that</em> something is wrong, you reach for the emergency exit, such as the <a class="glo-link" href="U_Test.html" target="_blank">U test</a>, and often end up answering a different question. If you know <em>what</em> is wrong, you can model it.</div>
 </div>
 
 </div></div>
@@ -848,7 +842,7 @@ function render3(){
    <tr><td class="nm">Prediction interval (95%) at x&nbsp;=&nbsp;1</td><td>${rng(M,1)}</td><td>${rng(G,1)}</td></tr>
    <tr><td class="nm">Prediction interval (95%) at x&nbsp;=&nbsp;9</td><td>${rng(M,9)}</td><td>${rng(G,9)}</td></tr></tbody></table></div>
   <div class="table-expl"><strong><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-konfidenzintervall" target="_blank" rel="noopener" title="Range from a method that captures the true parameter value in 95% of repeated samples.">Confidence interval</a>:</strong> How precisely is the relationship estimated? <strong><a class="glo-link" href="https://www.bayes-thinking-lab.uni-osnabrueck.de/en/Glossar.html#gl-praediktionsintervall" target="_blank" rel="noopener" title="Range in which a single new observation is expected to fall with a given probability.">Prediction interval</a>:</strong> Where do 95% of individual people with this x value lie, according to the model? This corresponds to the coloured band in the scatter plot. It is an approximation because the uncertainty of the estimated parameters is not included.</div>
-  ${done.length===6?`<div class="verdict ok" style="margin-top:.85rem"><div class="task-lbl">Answer to the key question</div><strong>The p-value was the same six times, the solution was different each time:</strong> a distribution for counts, a robust estimate, a curved relationship, a modelled spread, an additional predictor, a distribution for positive, skewed values. Which one fits is shown by the data and how they came about, not by the test.</div>`:''}
+  ${done.length===6?`<div class="verdict ok" style="margin-top:.85rem"><div class="task-lbl">Answer to the key question</div><strong>No, the p-value does not tell you what to do.</strong> It was the same six times, but the solution was different each time: a distribution for counts, a robust estimate, a curved relationship, a modelled spread, an additional predictor, a distribution for positive, skewed values. Which one fits is shown by the data and how they came about, not by the test.</div>`:''}
   ${K<5?'<button class="big-btn" id="btn-next">Next case →</button>':''}`:''}`;
   b.querySelectorAll('.quiz .opt').forEach(q=>q.onclick=()=>{c.ans=q.dataset.id;c.mode='good';render3();});
   if(c.ans){$('m-n').onclick=()=>{c.mode='naive';render3();};$('m-g').onclick=()=>{c.mode='good';render3();};if($('btn-next'))$('btn-next').onclick=()=>{K++;render3();$('main').scrollTop=0;};}
